@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Laranjeiras 2030 · Modelo interativo</title>
+<meta name="claude:search" content="Modelo 3D interativo e esquemático do Estádio das Laranjeiras. Permite rodar, aproximar e alternar entre o projeto da OUC, com cerca de 7 mil lugares, e a versão com o campo rebaixado 3 m, com cerca de 12 mil lugares. As arquibancadas aparecem cheias de torcedores animados a saltar, com camisas listradas em grená, branco e verde, e por todas as arquibancadas há bandeirinhas de faixas vermelha, branca e verde a ondular. Um botão mostra o estádio com ou sem torcida. Visualizador de estádio com botões de vistas.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#eef0ea;--ink:#16181a;--mut:#5b6066;--card:rgba(255,255,255,.92);--line:#d5d8d2;--acc:#1e468c;--mar:#8a1538}
+@media (prefers-color-scheme:dark){:root{--bg:#15181b;--ink:#f1f2ee;--mut:#a9aeb3;--card:rgba(28,31,35,.92);--line:#3a3f45;--acc:#8fb2ee;--mar:#e58aa3}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.top{position:fixed;left:12px;right:12px;top:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;pointer-events:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;pointer-events:auto;backdrop-filter:blur(6px);max-width:min(560px,100%);box-sizing:border-box}
+h1{font-size:16px;margin:0 0 6px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+button.opt{display:inline-flex;align-items:center;gap:8px;padding-left:9px}
+button.opt::before{content:"";box-sizing:border-box;width:18px;height:18px;border:2px solid var(--mut);border-radius:4px;display:inline-grid;place-items:center;font-size:13px;font-weight:700;line-height:1;flex:none}
+button.opt[aria-pressed=true]{background:transparent;border-color:var(--acc);color:var(--ink)}
+button.opt[aria-pressed=true]::before{content:"\2713";background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.top .card{padding:7px 9px;max-width:min(600px,100%)}
+.top .sep{width:1px;align-self:stretch;background:var(--line);margin:0 3px}
+.top h1{font-size:13px;margin:0 0 4px}
+.top button{font-size:10.5px;padding:3px 7px 3px 5px;white-space:nowrap}
+.top button.opt{gap:4px}
+  .top button.opt::before{width:12px;height:12px;font-size:9px;border-width:1.5px}
+.top .seg{gap:4px}
+.top .card #info{margin:4px 0 0;font-size:9.5px;line-height:1.3}
+.bot .card{padding:7px 9px;max-width:min(400px,100%)}
+.bot button{font-size:10.5px;padding:3px 6px;white-space:nowrap}
+.bot .seg{gap:3px}
+.bot .card .note{font-size:9.5px;line-height:1.3;margin:4px 0 0}
+.card{position:relative}
+.card .min{position:absolute;top:5px;right:6px;width:22px;height:22px;padding:0;border-radius:6px;font-size:14px;line-height:1;display:grid;place-items:center;color:var(--mut)}
+.top .card,.bot .card{padding-right:34px}
+.card.closed{padding:4px 32px 4px 9px}
+.card.closed>*:not(.min):not(.lbl){display:none}
+.card .lbl{display:none;font-size:10.5px;font-weight:600}
+.card.closed .lbl{display:block;line-height:22px}
+.card.closed .min{top:4px}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#info{margin:8px 0 0;color:var(--mut);font-size:14px}
+#info b{color:var(--ink)}
+.bot{position:fixed;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;pointer-events:none}
+.note{font-size:12px;color:var(--mut);margin:6px 0 0}
+#msg{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);font-weight:800;font-size:44px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .25s}
+#msg.on{opacity:1}
+#score{margin:6px 0 0;font-weight:600}
+#load{position:fixed;inset:0;display:grid;place-items:center;color:var(--mut)}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Modelo 3D do Estádio das Laranjeiras"></canvas>
+<div id="load">A carregar o modelo…</div>
+<div class="top">
+  <div class="card">
+    <button class="min" aria-expanded="true" aria-label="Minimizar opções">−</button><span class="lbl">Opções</span>
+    <h1>Laranjeiras 2030 · Modelo interativo</h1>
+    <div class="seg" role="group" aria-label="Versão">
+      <button id="b-ouc" class="opt" aria-pressed="false">Projeto atual (da OUC)</button>
+      <button id="b-reb" class="opt" aria-pressed="true">Projeto atual + campo rebaixado</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button id="b-com" class="opt" aria-pressed="true">Com torcida</button>
+      <button id="b-sem" class="opt" aria-pressed="false">Sem torcida</button>
+    </div>
+    <p id="info"></p>
+  </div>
+</div>
+<div class="bot">
+  <div class="card">
+    <button class="min" aria-expanded="true" aria-label="Minimizar vistas">−</button><span class="lbl">Vistas</span>
+    <div class="seg" role="group" aria-label="Vistas">
+      <button data-v="fachada">Fachada</button>
+      <button data-v="aerea">Aérea</button>
+      <button data-v="praca">Praça</button>
+      <button data-v="lateral">Lateral</button>
+      <button data-v="social">Social</button>
+      <button data-v="sul">Sul</button>
+      <button data-v="campo">Campo</button>
+      <button data-v="gol">Gol</button>
+      <button data-v="saltos">Piscina</button>
+      <button data-v="bar">Bar</button>
+      <button id="fs" aria-pressed="false">⛶ Tela cheia</button>
+      <button id="fp" aria-pressed="false">🚶 Primeira pessoa</button>
+    </div>
+    <p class="note">Arraste para rodar · dois dedos ou roda do rato para aproximar · modelo esquemático, valores estimados · cada boneco é um torcedor.</p>
+  </div>
+</div>
+<div id="pad" hidden>
+  <div class="row"><button data-k="up" aria-label="Subir um piso">⤒ Subir</button><button data-k="f" aria-label="Andar em frente">▲</button><button data-k="down" aria-label="Descer um piso">⤓ Descer</button></div>
+  <div class="row"><button data-k="l" aria-label="Virar à esquerda">◀</button><button data-k="b" aria-label="Andar para trás">▼</button><button data-k="r" aria-label="Virar à direita">▶</button></div>
+  <p>Setas ou WASD para andar e virar · arraste para olhar · Shift corre</p>
+</div>
+<style>
+#pad{position:fixed;right:12px;bottom:12px;z-index:6;background:rgba(20,24,28,.82);color:#fff;border-radius:14px;padding:10px;font:13px system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#pad .row{display:flex;gap:6px;justify-content:center;margin-bottom:6px}
+#pad button{min-width:58px;height:48px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer;touch-action:none}
+#pad button:active,#pad button.on{background:rgba(255,255,255,.34)}
+#pad p{margin:2px 0 0;max-width:230px;font-size:11.5px;line-height:1.35;opacity:.85;text-align:center}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const INFO={
+ ouc:'<b>≈ 7.000 sentados.</b> Populares 6.300, Social 700. A área à volta do campo fica sem uso.',
+ reb:'<b>≈ 12.000 sentados.</b> Campo a −3 m: +8 filas no anel e +6 abaixo da Social; Social ≈ 2.400–2.700. Mesma altura.'};
+const VIEWS={fachada:[[33,-168,23],[14,-20,15]],aerea:[[-3,-185,115],[-3,5,0]],praca:[[20,-72.5,-1.2],[4,-58,0.8]],lateral:[[-75,-5,22],[0,0,-1]],social:[[46.5,-5,5.5],[-10,5,-1]],sul:[[6,70.5,13],[0,0,-1]],campo:[[0,-30,0],[0,60,5]],gol:[[-46,20,14.5],[-9,29,0]],saltos:[[17,123,23],[-4.3,143,12.5]],bar:[[-29,175.5,12.6],[-32.4,183.5,11]]};
+const cv=document.getElementById('c');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,logarithmicDepthBuffer:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene();
+const dark=matchMedia('(prefers-color-scheme:dark)');
+function bg(){S.background=new THREE.Color(dark.matches?0x15181b:0xeef0ea)} bg(); dark.addEventListener('change',()=>{bg();draw()});
+const cam=new THREE.PerspectiveCamera(45,1,0.5,3000); cam.up.set(0,0,1);
+const ctl=new THREE.OrbitControls(cam,cv); ctl.enableDamping=false; ctl.maxPolarAngle=Math.PI/2-0.02; ctl.minDistance=2; ctl.maxDistance=420;
+ctl.addEventListener('change',()=>{if(!anim)draw()});
+function draw(){R.render(S,cam)}
+let anim=!matchMedia('(prefers-reduced-motion:reduce)').matches;const U={t:{value:0}};
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();draw()}
+addEventListener('resize',size);
+function view(k){const v=VIEWS[k];let e=v[0].slice();if(k==='campo'&&cur==='reb')e[2]=-1.3;else if(k==='campo')e[2]=1.7;
+ if(k==='aerea'&&innerWidth<innerHeight){e=[-3,-300,190]}
+ cam.position.set(...e);ctl.target.set(...v[1]);ctl.update();draw()}
+const L=new THREE.Vector3(-0.35,-0.5,0.8).normalize();
+function build(d){
+ const g=new THREE.Group(),pos=[],col=[];
+ const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3(),n=new THREE.Vector3();
+ for(const [f,P] of d.p){
+  a.set(...P[0]);b.set(...P[1]);c.set(...P[P.length-1]);
+  n.copy(b).sub(a).cross(c.clone().sub(a)).normalize();
+  const s=0.78+0.22*Math.abs(n.dot(L));
+  for(let i=1;i<P.length-1;i++){pos.push(...P[0],...P[i],...P[i+1]);for(let k=0;k<3;k++)col.push(f[0]/255*s,f[1]/255*s,f[2]/255*s)}
+ }
+ const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));G.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+ g.add(new THREE.Mesh(G,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide})));
+ if(d.a&&d.a.length){const G2={};for(const [f,P] of d.a){const k=f.join(',');const ap=G2[k]||(G2[k]={f,ap:[]});for(let i=1;i<P.length-1;i++)ap.ap.push(...P[0],...P[i],...P[i+1])}
+  for(const k in G2){const {f,ap}=G2[k];const AG=new THREE.BufferGeometry();AG.setAttribute('position',new THREE.Float32BufferAttribute(ap,3));
+   g.add(new THREE.Mesh(AG,new THREE.MeshBasicMaterial({color:new THREE.Color(f[0]/255,f[1]/255,f[2]/255),transparent:true,opacity:f[3],side:THREE.DoubleSide,depthWrite:false})))}}
+ const lp=[],lc=[];
+ for(const [f,P] of d.l){for(let i=0;i<P.length-1;i++){lp.push(...P[i],...P[i+1]);for(let k=0;k<2;k++)lc.push(f[0]/255,f[1]/255,f[2]/255)}}
+ const LG=new THREE.BufferGeometry();LG.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));LG.setAttribute('color',new THREE.Float32BufferAttribute(lc,3));
+ g.add(new THREE.LineSegments(LG,new THREE.LineBasicMaterial({vertexColors:true})));
+ const sg=new THREE.SphereGeometry(1,10,8),hemi=new THREE.Vector3();
+ const im=new THREE.InstancedMesh(sg,new THREE.MeshLambertMaterial(),d.b.length),m=new THREE.Matrix4();
+ d.b.forEach(([f,p,r],i)=>{m.makeScale(r,r,r);m.setPosition(p[0],p[1],p[2]);im.setMatrixAt(i,m);im.setColorAt(i,new THREE.Color(f[0]/255,f[1]/255,f[2]/255))});
+ g.add(im);g.userData.crowd=crowd(d.f);g.add(g.userData.crowd);return g}
+const SH=[[138,21,56],[0,110,64],[245,245,240],[138,21,56],[0,110,64]],SK=[[236,196,160],[198,146,104],[140,96,66],[92,62,44]];
+function crowd(F){
+ const bx=(w,dp,ht,z,part)=>{const g=new THREE.BoxGeometry(w,dp,ht);g.translate(0,0,z);const n=g.attributes.position.count;g.setAttribute('part',new THREE.Float32BufferAttribute(new Array(n).fill(part),1));return g};
+ const parts=[bx(0.3,0.44,0.95,0.475,0),bx(0.22,0.22,0.25,1.09,1),bx(0.1,0.1,0.55,1.2,2),bx(0.1,0.1,0.55,1.2,3)];
+ parts[2].translate(0,0.27,0);parts[3].translate(0,-0.27,0);
+ const pos=[],nor=[],prt=[],idx=[];let base=0;
+ for(const g of parts){pos.push(...g.attributes.position.array);nor.push(...g.attributes.normal.array);prt.push(...g.attributes.part.array);for(const i of g.index.array)idx.push(i+base);base+=g.attributes.position.count}
+ const G=new THREE.InstancedBufferGeometry();G.setIndex(idx);
+ G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));G.setAttribute('part',new THREE.Float32BufferAttribute(prt,1));
+ const n=F.length,o=new Float32Array(n*4),ph=new Float32Array(n*3),c1=new Float32Array(n*3),c2=new Float32Array(n*3);
+ F.forEach((f,i)=>{o.set(f,i*4);ph[i*3]=Math.random()*6.283;ph[i*3+1]=0.55+Math.random()*0.45;ph[i*3+2]=Math.random();
+  const s=SH[Math.floor(Math.random()*SH.length)],k=SK[Math.floor(Math.random()*SK.length)];for(let j=0;j<3;j++){c1[i*3+j]=s[j]/255;c2[i*3+j]=k[j]/255}});
+ G.setAttribute('io',new THREE.InstancedBufferAttribute(o,4));G.setAttribute('ip',new THREE.InstancedBufferAttribute(ph,3));G.setAttribute('ic',new THREE.InstancedBufferAttribute(c1,3));G.setAttribute('ik',new THREE.InstancedBufferAttribute(c2,3));
+ G.instanceCount=n;
+ const M=new THREE.ShaderMaterial({uniforms:U,vertexShader:`
+  #include <common>
+  #include <logdepthbuf_pars_vertex>
+  attribute vec4 io;attribute vec3 ip;attribute vec3 ic;attribute vec3 ik;attribute float part;uniform float t;varying vec3 vc;varying vec3 vl;varying vec3 vk;varying float vp;varying float vs;
+  void main(){
+   vl=position;vp=part;vk=ik;
+   float s=sin(t*(5.0+ip.z*2.5)+ip.x);float j=max(s,0.0)*0.42*ip.y;
+   vec3 p=position;
+   float up=step(1.5,part)*step(0.0,s)*step(0.35,ip.z);            // braços no ar durante o salto
+   if(part>1.5){p.z=mix(p.z-0.62,p.z,up);}
+   float a=io.w+3.14159;float c=cos(a),sn=sin(a);
+   vec3 w=vec3(p.x*c-p.y*sn,p.x*sn+p.y*c,p.z)+vec3(io.xy,io.z+j);
+   vec3 nn=vec3(normal.x*c-normal.y*sn,normal.x*sn+normal.y*c,normal.z);
+   float sh=0.72+0.28*abs(dot(nn,normalize(vec3(-0.35,-0.5,0.8))));
+   vc=ic;vs=sh;
+   gl_Position=projectionMatrix*viewMatrix*vec4(w,1.0);
+   #include <logdepthbuf_vertex>
+  }`,fragmentShader:`
+  #include <logdepthbuf_pars_fragment>
+  varying vec3 vc;varying vec3 vl;varying vec3 vk;varying float vp;varying float vs;
+  void main(){
+   vec3 GR=vec3(0.50,0.07,0.20),VD=vec3(0.0,0.40,0.24),BR=vec3(0.96,0.96,0.94);
+   vec3 c=vk;                                               // cabeça e braços: pele
+   if(vp<0.5){
+    bool away=vc.g>0.9&&vc.r>0.9;                           // cerca de 1 em 5 com camisa branca
+    if(vl.z<0.42){c=away?GR:BR;}                            // calção
+    else if(away){c=BR; if(vl.z>0.66&&vl.z<0.74)c=mod(vl.y+0.22,0.44)<0.22?GR:VD;}   // branca com faixa no peito
+    else{float u=mod(vl.y+0.224,0.147);c=u<0.058?GR:(u<0.073?BR:(u<0.131?VD:BR));}    // listras verticais grená, branca, verde
+   }else if(vp>1.5&&vl.z>1.33){bool away=vc.g>0.9&&vc.r>0.9;c=away?BR:GR;}          // mangas
+   gl_FragColor=vec4(c*vs,1.0);
+  #include <logdepthbuf_fragment>
+  }`});
+ const m=new THREE.Mesh(G,M);m.frustumCulled=false;
+ // bandeirinhas vermelho-branco-verde (faixas horizontais)
+ let cnt=0;for(let i=0;i<n;i++){if(Math.abs(o[i*4+3]-1.5708)<0.3&&o[i*4]>-15.5&&o[i*4]<13.5&&Math.random()<0.6)cnt++}   // mesmo número de bandeiras de antes
+ const all=Array.from({length:n},(_,i)=>i);for(let i=0;i<cnt;i++){const j=i+Math.floor(Math.random()*(n-i));const t=all[i];all[i]=all[j];all[j]=t}
+ const sel=all.slice(0,cnt);                                 // espalhadas por todas as arquibancadas
+ const fp=[],fc=[],fi=[];let vb=0;const quad=(y0,y1,z0,z1,c)=>{fp.push(0,y0,z0,0,y1,z0,0,y1,z1,0,y0,z1);for(let k=0;k<4;k++)fc.push(c[0]/255,c[1]/255,c[2]/255);fi.push(vb,vb+1,vb+2,vb,vb+2,vb+3);vb+=4};
+ quad(0.25,0.29,1.15,2.5,[230,226,214]);
+ const ST=[[206,41,57],[255,255,255],[71,112,80]],NS=6,Y0=0.29,FW=0.9;
+ for(let s=0;s<3;s++)for(let q=0;q<NS;q++)quad(Y0+FW*q/NS,Y0+FW*(q+1)/NS,2.5-0.2*(s+1),2.5-0.2*s,ST[s]);
+ const FG=new THREE.InstancedBufferGeometry();FG.setIndex(fi);FG.setAttribute('position',new THREE.Float32BufferAttribute(fp,3));FG.setAttribute('col',new THREE.Float32BufferAttribute(fc,3));
+ const fo=new Float32Array(sel.length*4),fph=new Float32Array(sel.length*3);
+ sel.forEach((i,k)=>{fo.set(o.subarray(i*4,i*4+4),k*4);fph.set(ph.subarray(i*3,i*3+3),k*3)});
+ FG.setAttribute('io',new THREE.InstancedBufferAttribute(fo,4));FG.setAttribute('ip',new THREE.InstancedBufferAttribute(fph,3));FG.instanceCount=sel.length;
+ const FM=new THREE.ShaderMaterial({uniforms:U,side:THREE.DoubleSide,vertexShader:`
+  #include <common>
+  #include <logdepthbuf_pars_vertex>
+  attribute vec4 io;attribute vec3 ip;attribute vec3 col;uniform float t;varying vec3 vc;
+  void main(){
+   float s=sin(t*(5.0+ip.z*2.5)+ip.x);float j=max(s,0.0)*0.42*ip.y;
+   vec3 p=position;float hgt=p.z-1.15;
+   float d=max(p.y-0.29,0.0);
+   float ph=t*(2.2+ip.z*2.6)+ip.x*3.0;                   // cada bandeira com o seu ritmo e o seu momento
+   float th=sin(ph)*(0.45+ip.y*0.55)+sin(ph*0.37+ip.x)*0.2-cos(ph)*0.35*d;                    // o mastro roda de um lado para o outro; o pano vem atrasado
+   p.x+=sin(t*7.0+ip.x+d*6.0)*0.08*d;
+   float dy=p.y-0.27,dz=p.z-1.15;float ct=cos(th),st=sin(th);
+   p.y=0.27+dy*ct+dz*st;p.z=1.15-dy*st+dz*ct;
+   float a=io.w+3.14159;float c=cos(a),sn=sin(a);
+   vec3 w=vec3(p.x*c-p.y*sn,p.x*sn+p.y*c,p.z)+vec3(io.xy,io.z+j);
+   vc=col*(0.9+0.1*sin(t*7.0+ip.x+d*6.0));
+   gl_Position=projectionMatrix*viewMatrix*vec4(w,1.0);
+   #include <logdepthbuf_vertex>
+  }`,fragmentShader:`
+  #include <logdepthbuf_pars_fragment>
+  varying vec3 vc;void main(){gl_FragColor=vec4(vc,1.0);
+  #include <logdepthbuf_fragment>
+  }`});
+ const fm=new THREE.Mesh(FG,FM);fm.frustumCulled=false;
+ const gr=new THREE.Group();gr.add(m);gr.add(fm);return gr}
+// gente na praça: de pé em grupos, sentada, na fila do chope e a circular (posições vêm do modelo; a animação é feita aqui)
+function people(F){
+ const bx=(w,dp,ht,x,y,z,part)=>{const g=new THREE.BoxGeometry(w,dp,ht);g.translate(x,y,z);const n=g.attributes.position.count;g.setAttribute('part',new THREE.Float32BufferAttribute(new Array(n).fill(part),1));return g};
+ const parts=[bx(0.3,0.44,0.95,0,0,0.475,0),bx(0.22,0.22,0.25,0,0,1.09,1),bx(0.1,0.1,0.55,0,0.27,1.2,2),bx(0.1,0.1,0.55,0,-0.27,1.2,3),bx(0.09,0.09,0.14,0.3,-0.27,0.86,4)];
+ const pos=[],nor=[],prt=[],idx=[];let base=0;
+ for(const g of parts){pos.push(...g.attributes.position.array);nor.push(...g.attributes.normal.array);prt.push(...g.attributes.part.array);for(const i of g.index.array)idx.push(i+base);base+=g.attributes.position.count}
+ const G=new THREE.InstancedBufferGeometry();G.setIndex(idx);
+ G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));G.setAttribute('part',new THREE.Float32BufferAttribute(prt,1));
+ const n=F.length,o=new Float32Array(n*4),q=new Float32Array(n*4),ph=new Float32Array(n*4),c1=new Float32Array(n*3),c2=new Float32Array(n*3);
+ F.forEach((f,i)=>{o.set(f.slice(0,4),i*4);const len=Math.hypot(f[5]-f[0],f[6]-f[1])||1;q.set([f[4],f[5],f[6],(0.9+Math.random()*0.5)/(2*len)],i*4);
+  ph.set([Math.random()*6.283,f[7],f[8],Math.random()],i*4);const k=SK[Math.floor(Math.random()*SK.length)];for(let j=0;j<3;j++){c1[i*3+j]=f[9+j]/255;c2[i*3+j]=k[j]/255}});
+ G.setAttribute('io',new THREE.InstancedBufferAttribute(o,4));G.setAttribute('iq',new THREE.InstancedBufferAttribute(q,4));G.setAttribute('ip',new THREE.InstancedBufferAttribute(ph,4));
+ G.setAttribute('ic',new THREE.InstancedBufferAttribute(c1,3));G.setAttribute('ik',new THREE.InstancedBufferAttribute(c2,3));G.instanceCount=n;
+ const M=new THREE.ShaderMaterial({uniforms:U,vertexShader:`
+  #include <common>
+  #include <logdepthbuf_pars_vertex>
+  attribute vec4 io;attribute vec4 iq;attribute vec4 ip;attribute vec3 ic;attribute vec3 ik;attribute float part;uniform float t;
+  varying vec3 vc;varying vec3 vl;varying vec3 vk;varying float vp;varying float vs;varying float vf;
+  void main(){
+   vl=position;vp=part;vk=ik;vc=ic;vf=ip.y;
+   vec3 p=position;float m=iq.x,ph=ip.x,j=0.0,zo=0.0,th=io.w;vec2 b=io.xy;
+   if(part>1.5&&part<3.5)p.z-=0.62;                                          // braços para baixo
+   if(ip.z>0.5){float lift=smoothstep(0.55,0.95,sin(t*0.9+ph*3.0));          // copo na mão: de vez em quando leva-o à boca
+    if(part>2.5&&part<3.5){p.z+=0.30+0.22*lift;p.x+=0.16;}
+    if(part>3.5)p.z+=0.22*lift;
+   }else if(part>3.5)p=vec3(0.0,0.0,0.5);
+   if(m<0.5){th+=sin(t*0.7+ph)*0.22;
+    if(ip.w>0.72){float s=sin(t*5.0+ph),bu=step(0.3,sin(t*0.35+ph));j=max(s,0.0)*0.22*bu;if(part>1.5&&part<2.5)p.z+=0.62*step(0.0,s)*bu;}   // alguns cantam e saltam
+   }else if(m<1.5){zo=-0.58;th+=sin(t*0.6+ph)*0.12;                          // sentados
+   }else if(m<2.5){float k=smoothstep(-0.4,0.4,sin(t*0.45+floor(io.x*0.25)));b+=vec2(cos(th),sin(th))*0.24*k;th+=sin(t*0.8+ph)*0.1;   // a fila avança e recua um passo
+   }else{float f=fract(t*iq.w+ph*0.16),k=f<0.5?f*2.0:2.0-f*2.0;vec2 d=iq.yz-io.xy;b=io.xy+d*k;th=atan(d.y,d.x)+(f<0.5?0.0:3.14159);zo=abs(sin(t*7.0+ph))*0.06;}   // a andar de um lado para o outro
+   p*=1.42;
+   float c=cos(th),sn=sin(th);
+   vec3 w=vec3(p.x*c-p.y*sn,p.x*sn+p.y*c,p.z)+vec3(b,io.z+zo+j);
+   vec3 nn=vec3(normal.x*c-normal.y*sn,normal.x*sn+normal.y*c,normal.z);
+   vs=0.72+0.28*abs(dot(nn,normalize(vec3(-0.35,-0.5,0.8))));
+   gl_Position=projectionMatrix*viewMatrix*vec4(w,1.0);
+   #include <logdepthbuf_vertex>
+  }`,fragmentShader:`
+  #include <logdepthbuf_pars_fragment>
+  varying vec3 vc;varying vec3 vl;varying vec3 vk;varying float vp;varying float vs;varying float vf;
+  void main(){
+   vec3 GR=vec3(0.50,0.07,0.20),VD=vec3(0.0,0.40,0.24),BR=vec3(0.96,0.96,0.94);
+   vec3 c=vk;
+   if(vp<0.5){
+    if(vl.z<0.45)c=vec3(0.17,0.19,0.25);                                     // calças
+    else if(vf>0.5){float u=mod(vl.y+0.224,0.147);c=u<0.058?GR:(u<0.073?BR:(u<0.131?VD:BR));}   // camisa tricolor
+    else c=vc;
+   }else if(vp>1.5&&vp<3.5){if(vl.z>1.33)c=vf>0.5?GR:vc;}
+   else if(vp>3.5)c=vl.z>0.905?vec3(0.98,0.97,0.92):vec3(0.93,0.70,0.16);    // chope com espuma
+   gl_FragColor=vec4(c*vs,1.0);
+  #include <logdepthbuf_fragment>
+  }`});
+ const m=new THREE.Mesh(G,M);m.frustumCulled=false;return m}
+// saltador na torre de saltos ornamentais: salta com cambalhotas, entra na água e volta à plataforma; auréola e legenda com o nome
+let DV=null;
+function diver(){
+ const L=c=>new THREE.MeshLambertMaterial({color:c,emissive:c,emissiveIntensity:0.5}),B=(w,d,h,x,y,z,m)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,d,h),m);b.position.set(x,y,z-0.95);return b};
+ const skin=L(0xc8926a),fig=new THREE.Group();
+ fig.add(B(0.42,0.24,0.62,0,0,1.14,skin),B(0.24,0.24,0.26,0,0,1.58,skin),B(0.16,0.18,0.85,-0.11,0,0.43,skin),B(0.16,0.18,0.85,0.11,0,0.43,skin),
+  B(0.11,0.11,0.62,-0.2,0,1.86,skin),B(0.11,0.11,0.62,0.2,0,1.86,skin),B(0.44,0.26,0.26,0,0,0.83,L(0x8a1538)),B(0.44,0.27,0.07,0,0,0.83,L(0x006e40)),B(0.25,0.25,0.07,0,0,1.69,L(0x3a2a20)));
+ const halo=new THREE.Mesh(new THREE.TorusGeometry(0.17,0.014,8,28),new THREE.MeshBasicMaterial({color:0xffd23c}));halo.position.set(0,0,1.98-0.95);fig.add(halo);
+ const g=new THREE.Group();g.add(fig);g.scale.setScalar(1.5);
+ const c=document.createElement('canvas');c.width=768;c.height=128;const x=c.getContext('2d');
+ x.font='bold 58px system-ui,Segoe UI,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=9;x.lineJoin='round';x.strokeStyle='rgba(60,10,25,0.95)';x.strokeText('Fernando Telles Ribeiro',384,66);x.fillStyle='#ffffff';x.fillText('Fernando Telles Ribeiro',384,66);
+ const lab=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));lab.scale.set(4.2,0.7,1);lab.renderOrder=20;
+ const sp=new THREE.Mesh(new THREE.RingGeometry(0.75,1,28),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));sp.position.set(-4.3,0,6.2);
+ S.add(g,lab,sp);DV={g,fig,lab,sp};tickDiver(0)}
+function tickDiver(t){if(!DV)return;const {g,fig,lab,sp}=DV,X=-4.3,Y0=139.9,ZP=16.2+1.43,TF=1.95,u=t%7.5;let y=Y0,z=ZP,rot=0,vis=true;
+ if(u>=2){const f=u-2;if(f<TF){y=Y0+0.6+2.1*f;z=ZP+4*f-4.9*f*f;rot=-2*Math.PI*2.5*f/TF}else if(u<5.2)vis=false}
+ else if(u>1.3)z=ZP-0.22*Math.sin((u-1.3)/0.7*Math.PI);                                  // flexão antes do salto
+ g.visible=vis;g.position.set(X,y,z);fig.rotation.x=rot;lab.position.set(X,y,z-2.1);lab.visible=vis;
+ const s=u-2-TF;if(s>=0&&s<1.4){sp.visible=true;sp.position.y=Y0+0.6+2.1*TF;sp.scale.setScalar(0.6+3.2*s);sp.material.opacity=0.85*(1-s/1.4)}else sp.visible=false}
+// dois amigos no deque do bar da piscina, junto ao corrimão, de copo de whisky na mão, com auréola e o nome por cima
+let BAR=[];
+function nameLabel(txt){const c=document.createElement('canvas');c.width=768;c.height=128;const x=c.getContext('2d');
+ x.font='bold 58px system-ui,Segoe UI,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=9;x.lineJoin='round';x.strokeStyle='rgba(60,10,25,0.95)';x.strokeText(txt,384,66);x.fillStyle='#ffffff';x.fillText(txt,384,66);
+ const l=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));l.scale.set(4.2,0.7,1);l.renderOrder=20;return l}
+function barGuy(o){
+ const L=c=>new THREE.MeshLambertMaterial({color:c,emissive:c,emissiveIntensity:0.5}),B=(w,d,h,x,y,z,m,p)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,d,h),m);b.position.set(x,y,z);(p||g).add(b);return b};
+ const g=new THREE.Group(),skin=L(o.skin),top=L(o.top),leg=L(o.leg);
+ for(const sx of [-0.11,0.11]){if(o.shorts){B(0.17,0.19,0.4,sx,0,0.66,leg);B(0.14,0.16,0.46,sx,0,0.23,skin)}else B(0.17,0.19,0.86,sx,0,0.43,leg);B(0.17,0.27,0.07,sx,0.04,0.035,L(o.shoe))}
+ B(0.44,0.25,0.62,0,0,1.15,top);B(0.24,0.24,0.26,0,0,1.59,skin);
+ B(0.12,0.12,0.6,-0.28,0,1.14,top);B(0.11,0.11,0.1,-0.28,0,0.79,skin);                 // braço esquerdo caído
+ B(0.12,0.12,0.32,0.28,0,1.29,top);                                                    // braço direito dobrado, com o copo
+ const fa=new THREE.Group();fa.position.set(0.28,0,1.13);g.add(fa);B(0.11,0.3,0.11,0,0.15,0,o.longSleeve?top:skin,fa);B(0.11,0.1,0.11,0,0.33,0,skin,fa);
+ B(0.085,0.085,0.11,0,0.36,0.11,L(0xe9eef0),fa);B(0.07,0.07,0.055,0,0.36,0.09,L(0xb86a1c),fa);                                   // copo com whisky
+ if(o.hat){B(0.46,0.46,0.03,0,0,1.735,L(0xf4f2ea));B(0.27,0.27,0.13,0,0,1.81,L(0xf4f2ea));B(0.275,0.275,0.035,0,0,1.765,L(0x2a2a2e))}
+ else B(0.25,0.25,0.06,0,0,1.74,L(o.hair));
+ if(o.moustache)B(0.15,0.03,0.035,0,0.125,1.535,L(0x3a2a22));
+ if(o.glasses){for(const sx of [-0.055,0.055])B(0.07,0.02,0.045,sx,0.125,1.625,L(0x1c1c20));B(0.04,0.015,0.012,0,0.125,1.63,L(0x1c1c20))}
+ if(o.tie){B(0.05,0.02,0.34,0,0.13,1.25,L(o.tie))}
+ if(o.sweater){const sw=L(o.sweater);B(0.46,0.3,0.07,0,-0.01,1.45,sw);B(0.36,0.05,0.42,0,-0.15,1.2,sw);for(const sx of [-0.07,0.07])B(0.07,0.04,0.2,sx,0.14,1.36,sw)}   // camisola pelos ombros, a cair para trás
+ const halo=new THREE.Mesh(new THREE.TorusGeometry(0.17,0.014,8,28),new THREE.MeshBasicMaterial({color:0xffd23c}));halo.position.set(0,0,o.hat?2.02:1.93);g.add(halo);
+ g.scale.setScalar(1.4);g.position.set(o.x,o.y,o.z);g.rotation.z=o.rot;
+ const lab=nameLabel(o.name);lab.position.set(o.x,o.y,o.z+1.4*2.05+0.5+(o.up||0));S.add(g,lab);BAR.push({g,fa,ph:o.ph,rot:o.rot,turn:o.turn})}
+function barScene(){
+ barGuy({name:'Luiz Carlos Costa Leite',x:-33.5,y:183.45,z:9.3,rot:Math.PI+0.3,turn:0.5,skin:0xd9a47c,top:0xf6f4ee,leg:0xf6f4ee,shoe:0xe8e4da,longSleeve:true,hat:true,moustache:true,tie:0xb9c2cc,ph:0,up:0.8});
+ barGuy({name:'Marcio Telles Ribeiro',x:-31.3,y:183.45,z:9.3,rot:Math.PI-0.3,turn:-0.5,skin:0xd9a47c,top:0xf08fb0,leg:0xd8c8a8,shoe:0x6a4a30,shorts:true,glasses:true,hair:0x5a4638,sweater:0x24406e,ph:3.1});
+ tickBar(0)}
+function tickBar(t){for(const b of BAR){const u=(t+b.ph)%6.2;b.fa.rotation.x=u<1.6?1.05*Math.sin(u/1.6*Math.PI):0;
+  const k=0.5+0.5*Math.sin(t*0.55+b.ph);b.g.rotation.z=b.rot+b.turn*k*k+0.04*Math.sin(t*2.3+b.ph)}}   // viram-se um para o outro a conversar e voltam a olhar a piscina
+// partida Fluminense x Boca Juniors: o gol de John Kennedy na final da Libertadores de 2023 (98:35 a 98:41), em repetição.
+// Posições medidas em seis fotogramas da transmissão (homografia pelas linhas do campo); x positivo = lado oposto à câmara, y = sentido do ataque.
+let MT=null,SCB=null;
+// placar no telão (as duas faces): Fluminense 1 x 1 Boca; passa a 2 x 1 depois do gol e volta a 1 x 1 quando o lance recomeça
+function scoreboard(){const c=document.createElement('canvas');c.width=1024;c.height=200;const tx=new THREE.CanvasTexture(c),g=new THREE.Group();
+ // face do campo: placar. Face da avenida: chamada para ser sócio (fica sempre visível)
+ const c2=document.createElement('canvas');c2.width=1024;c2.height=200;const y=c2.getContext('2d');y.fillStyle='#7a1230';y.fillRect(0,0,1024,200);y.fillStyle='#006e40';y.fillRect(0,0,1024,14);y.fillRect(0,186,1024,14);
+ y.textBaseline='middle';y.textAlign='center';y.fillStyle='#fff';y.font='800 96px system-ui,Arial,sans-serif';y.fillText('SEJA SÓCIO',512,82);y.font='600 38px system-ui,Arial,sans-serif';y.fillStyle='#ffe9b0';y.fillText('Faça parte do Fluminense',512,152);
+ for(const [th,dy,t,p] of [[-0.098,-0.26,new THREE.CanvasTexture(c2),S],[-0.098+Math.PI,0.2,tx,g]]){const m=new THREE.Mesh(new THREE.PlaneGeometry(16.2,3.0),new THREE.MeshBasicMaterial({map:t}));m.rotation.set(Math.PI/2,th,0);m.position.set(1.59,-58.92+dy,7.2);p.add(m)}
+ S.add(g);SCB={c,tx,g,n:''};setScore(1,'BOCA')}
+function setScore(n,opp,o=1){if(!SCB||SCB.n===n+opp+o)return;SCB.n=n+opp+o;const x=SCB.c.getContext('2d');x.fillStyle='#10161a';x.fillRect(0,0,1024,200);
+ x.textBaseline='middle';x.textAlign='center';x.fillStyle='#fff';x.font='700 60px system-ui,Arial,sans-serif';x.fillText('FLUMINENSE',215,104);x.fillText(opp,878,104,262);
+ x.fillStyle='#ffd84a';x.font='800 112px system-ui,Arial,sans-serif';x.fillText(n+' x '+o,610,106);
+ x.fillStyle='#8a1538';x.fillRect(0,0,1024,12);x.fillStyle='#006e40';x.fillRect(0,188,1024,12);SCB.tx.needsUpdate=true}
+function match(){
+ const L=c=>new THREE.MeshLambertMaterial({color:c,emissive:c,emissiveIntensity:0.5}),M={};const mat=c=>M[c]||(M[c]=L(c));
+ let G=new THREE.Group(),P=[];
+ function player(kit,K,C,name){
+  const g=new THREE.Group(),B=(w,d,h,x,y,z,c,p)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,d,h),mat(c));b.position.set(x,y,z);(p||g).add(b);return b};
+  const skin=kit.skin||[0xd9a47c,0xb07a52,0x7a4f34,0xc8926a][P.length%4],legs=[];
+  for(const sx of [-0.1,0.1]){const l=new THREE.Group();l.position.set(sx,0,0.86);g.add(l);B(0.16,0.18,0.3,0,0,-0.13,kit.shorts,l);B(0.13,0.15,0.22,0,0,-0.38,skin,l);B(0.14,0.16,0.3,0,0,-0.63,kit.socks,l);B(0.15,0.26,0.08,0,0.04,-0.82,0x1c1c20,l);legs.push(l)}
+  if(kit.stripes){const w=0.42/5;kit.stripes.forEach((c,i)=>B(w+0.001,0.24,0.56,-0.21+w*(i+0.5),0,1.14,c))}
+  else{B(0.42,0.24,0.56,0,0,1.14,kit.shirt);if(kit.band)B(0.43,0.25,0.13,0,0,1.2,kit.band)}
+  B(0.23,0.23,0.25,0,0,1.56,skin);B(0.24,0.24,0.06,0,0,1.7,kit.hair||0x1c1410);
+  const arms=[];for(const sx of [-0.27,0.27]){const a=new THREE.Group();a.position.set(sx,0,1.4);g.add(a);B(0.11,0.11,0.24,0,0,-0.12,kit.sleeve||kit.shirt,a);B(0.1,0.1,0.3,0,0,-0.39,skin,a);arms.push(a)}
+  g.scale.setScalar(1.15);G.add(g);let lab=null;if(name){lab=nameLabel(name);lab.scale.set(3.2,0.53,1);G.add(lab)}
+  const n=P.length,E=K[K.length-1],p={g,legs,arms,K,C:C||null,lab,ph:(n*2.399)%6.283,a:Math.PI/2};
+  if(C){p.t0=6.55+(n*0.37)%0.5;p.t1=Math.min(12.6,p.t0+Math.hypot(C[0]-E[1],C[1]-E[2])/6.3)}
+  P.push(p);return p}
+ const GR=0x8a1538,VD=0x006e40,BR=0xf5f5f0,FLU={stripes:[GR,BR,VD,BR,GR],sleeve:GR,shorts:BR,socks:BR},AZ=0x17377a,BOCA={shirt:AZ,band:0xf2c21a,shorts:AZ,socks:AZ},CZ=0x2a2a30;
+ player({shirt:CZ,shorts:CZ,socks:CZ},[[0,0,-41],[6.9,0,-38.5]],[0,-38]);                                        // Fábio
+ const DB=player(FLU,[[0,-15.0,8.2],[0.7,-15.2,10.1],[1.9,-14.5,16.8],[2.7,-14.4,18.3],[4.3,-13.8,19.6],[6.9,-13.4,22]],[-15,49.5],'Diogo Barbosa');
+ const JK=player({...FLU,hair:0xe8dcae},[[0,-19.6,30.5],[0.7,-19.4,29.0],[1.9,-18.6,25.5],[2.7,-17.7,24.5],[4.3,-13.3,28.3],[5.5,-8.9,34.0],[6.25,-8.7,34.7],[6.9,-7.1,38.1]],[-10,55.6],'John Kennedy');
+ const KE=player(FLU,[[0,-1.0,27.0],[0.7,-3.5,27.8],[1.9,-10.3,30.7],[2.7,-12.9,31.8],[4.3,-13.0,36.7],[6.25,-13.3,41.4],[6.9,-12.6,43.8]],[-8.2,55.0],'Keno');
+ player(FLU,[[0,5.0,32.0],[1.9,5.5,32.3],[2.7,6.7,32.5],[4.3,8.0,33.9],[6.25,7.7,37.1],[6.9,6.9,39.1]],[-6.5,53.2]);
+ player(FLU,[[0,15,13.5],[0.7,14.4,14.8],[1.9,12.4,17.9],[2.7,12.0,19.2],[4.3,11.5,22],[6.9,11,26]],[-4.8,50.5]);
+ player(FLU,[[0,-21.6,11.6],[0.7,-21.4,11.9],[1.9,-20.2,12.5],[2.7,-19.6,12.8],[6.9,-18.5,15]],[-7,50]);
+ player(FLU,[[0,-25.3,-1.6],[0.7,-25.1,-1.0],[6.9,-24,4]],[-12,42]);
+ player(FLU,[[0,-32,28.6],[1.9,-31.8,29.4],[2.7,-31.7,29.5],[4.3,-31.1,31.1],[6.25,-28.6,33.5],[6.9,-27.5,34.5]],[-12.3,54.9]);   // camisa 21
+ player(FLU,[[0,-31.8,22.0],[1.9,-31.5,22.9],[2.7,-31.1,23.5],[4.3,-30.6,24.5],[6.9,-29.5,27]],[-13,52.5]);                         // camisa 45
+ player(FLU,[[0,6,-6],[6.9,5,0]],[-3,36]);                                                                                           // fora dos fotogramas: posição suposta
+ const RO=player({shirt:0xe07a1e,shorts:0xe07a1e,socks:0xe07a1e},[[0,-1.5,49.6],[1.9,-2.6,49.4],[4.3,-2.8,49.1],[5.9,-2.2,48.7],[6.5,0.2,48.5]]);   // Romero
+ for(const K of [
+  [[0,-19.9,32.0],[0.7,-19.7,30.6],[1.9,-19.0,26.3],[2.7,-17.9,25.3],[4.3,-13.7,29.0],[5.5,-9.9,33.7],[6.25,-9.4,35.0],[6.9,-8.6,36.6]],   // marcador do John Kennedy
+  [[0,-4.5,31.0],[1.9,-6.8,31.3],[2.7,-8.0,31.7],[4.3,-9.5,37.0],[6.25,-6.6,39.3],[6.9,-4.4,40.9]],                                          // disputa a bola com o Keno
+  [[0,8.0,29.0],[0.7,7.7,29.8],[1.9,3.7,31.6],[2.7,3.4,32.5],[4.3,2.5,35.9],[6.25,-1.2,37.3],[6.9,-4.5,36.7]],
+  [[0,-25.5,30.5],[1.9,-24.7,31.6],[2.7,-23.9,32.3],[4.3,-20.6,35.1],[6.25,-15.5,38.3],[6.9,-13.0,39.3]],
+  [[0,-12.8,18.5],[0.7,-13.0,19.3],[1.9,-14.2,22.7],[2.7,-14.4,23.8],[4.3,-13.2,26.2],[6.25,-12.0,29.1],[6.9,-10.9,30.5]],
+  [[0,-24.5,16.5],[0.7,-24.1,17.3],[1.9,-21.8,22.2],[2.7,-20.4,22.7],[4.3,-20.3,23.1],[6.9,-19.5,25]],
+  [[0,-21.8,12.8],[0.7,-21.7,13.1],[1.9,-22.6,14.0],[2.7,-20.1,14.4],[6.9,-19.5,17]],
+  [[0,6.0,17.5],[0.7,6.3,18.8],[1.9,6.9,23.2],[2.7,7.0,24.7],[4.3,7.9,26.9],[6.25,7.7,28.4],[6.9,7.6,29]],
+  [[0,-5.5,2.5],[0.7,-5.2,4.6],[1.9,-4.6,11.4],[2.7,-4.0,13.5],[6.9,-3,19]],
+  [[0,-22.5,0.6],[0.7,-22.3,1.2],[6.9,-21,6]]])player(BOCA,K);
+ player({shirt:0xe85a9a,shorts:0x101014,socks:0x101014},[[0,-11,22.4],[0.7,-11.0,22.8],[1.9,-10.6,23.5],[2.7,-11.5,23.4],[4.3,-11.7,25.5],[6.25,-8.9,28.3],[6.9,-8.5,29]]);   // árbitro
+ const ball=new THREE.Mesh(new THREE.SphereGeometry(0.24,14,10),new THREE.MeshLambertMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:0.6}));G.add(ball);
+ // ---- segundo lance: Fluminense 3 x 1 São Paulo (Libertadores 2008). Escanteio do Thiago Neves pela direita, de pé esquerdo,
+ // e cabeçada do Washington na pequena área. Posições lidas de três fotogramas; o que não aparece neles é suposição.
+ const GA=G,PA=P;G=new THREE.Group();P=[];
+ const SP={shirt:BR,band:0xc8102e,shorts:BR,socks:BR},PT=0x141418;
+ player({shirt:CZ,shorts:CZ,socks:CZ},[[0,0,-46],[6.9,0,-44]],[0,-40]);                                           // goleiro do Fluminense
+ const TN=player({...FLU,hair:0xdcc57a},[[0,36.4,54.4],[2.7,36.4,54.4],[3.7,34.3,52.7],[5.0,33.6,51.5],[6.9,32.5,50.5]],[25.5,50.6],'Thiago Neves');
+ const WA=player({...FLU,hair:0x2a2018},[[0,1.2,39.5],[3.7,1.8,40.2],[5.0,3.0,43.6],[5.85,3.9,46.0],[6.9,5.0,47.6]],[23,49],'Washington');
+ player(FLU,[[0,6.2,42.5],[3.7,6.4,43.0],[5.85,6.6,46.3],[6.9,6.8,47]],[21,50.8]);
+ player(FLU,[[0,-1.4,41.5],[3.7,-1.2,42],[5.85,-0.6,46.8],[6.9,-0.4,47.5]],[20.4,48.2]);
+ player(FLU,[[0,8.5,39.5],[3.7,8.3,40],[5.85,7.4,44.2],[6.9,7.2,45]],[22.2,46.6]);
+ player(FLU,[[0,3.4,36.5],[3.7,3.2,37],[5.85,2.2,41.5],[6.9,2.2,42.5]],[19.5,46]);
+ player(FLU,[[0,-4.5,33],[5.85,-4,34.5],[6.9,-3.8,35.5]],[17,44.5]);
+ player(FLU,[[0,10.5,31],[5.85,10,32.5],[6.9,10,33.5]],[20,43.5]);
+ player(FLU,[[0,-7,8],[6.9,-6,12]],[10,36]);
+ player(FLU,[[0,9,3],[6.9,8,7]],[14,33]);
+ const CE=player({shirt:PT,shorts:PT,socks:PT},[[0,0.2,52.0],[3.7,0.8,51.9],[5.85,1.2,51.8],[6.3,1.3,52.0]]);     // goleiro do São Paulo
+ const MK=player(SP,[[0,1.9,40.4],[3.7,2.5,41.1],[5.0,3.5,44.4],[5.85,4.3,46.8],[6.9,4.8,48]]);                    // marcador do Washington
+ for(const K of [
+  [[0,6.9,43.3],[3.7,7.1,43.8],[5.85,7.2,47.0],[6.9,7.2,47.6]],
+  [[0,-0.7,42.4],[3.7,-0.5,42.9],[5.85,0.1,47.5],[6.9,0.2,48]],
+  [[0,7.8,40.5],[3.7,7.6,41],[5.85,6.7,45.0],[6.9,6.6,45.6]],
+  [[0,4.1,37.4],[3.7,3.9,37.9],[5.85,2.9,42.3],[6.9,2.8,43]],
+  [[0,3.9,51.6],[5.85,3.9,51.4],[6.9,3.6,51.6]],                 // no primeiro poste
+  [[0,-3.2,50.6],[5.85,-2.6,50.4],[6.9,-2.4,50.8]],              // no segundo poste
+  [[0,9.5,47.5],[3.7,9.5,47.5],[5.85,8.2,48.2],[6.9,8,48.4]],    // à frente do primeiro poste
+  [[0,-5.2,34.2],[5.85,-4.8,35.6],[6.9,-4.6,36.4]],
+  [[0,-9,21],[6.9,-8,24]]])player(SP,K);
+ player({shirt:PT,shorts:PT,socks:PT},[[0,-10,36.5],[5.85,-9.5,38],[6.9,-9.5,38.5]]);                             // árbitro
+ const ball2=new THREE.Mesh(ball.geometry,ball.material);G.add(ball2);
+ // ---- terceiro lance: Fluminense 1 x 0 Guarani (Brasileirão 2010, última rodada). Washington toca para Carlinhos (camisa 6), que dribla
+ // o lateral junto à linha e cruza de pé esquerdo; Washington resvala, a bola bate num defensor e sobra para Emerson chutar entre as pernas
+ // do goleiro. Posições lidas dos fotogramas; o que não aparece neles é suposição.
+ const GB=G,PB=P;G=new THREE.Group();P=[];
+ const VG=0x1c7a45,GUA={shirt:BR,band:0xd98a8a,shorts:VG,socks:VG},AM=0xd8c020,CAR=0x3a2a20;
+ player({shirt:CZ,shorts:CZ,socks:CZ},[[0,0,-46],[6.9,0,-44]],[0,-40]);
+ const WA3=player({...FLU,hair:0x2a2018},[[0,-7,20],[0.6,-6.5,22.5],[1.5,-6,26.5],[3.9,-5,41.5],[4.9,-3.8,46.6],[6.9,-3,48]],[9,49.5],'Washington');
+ const CA=player({...FLU,hair:CAR,skin:0x7a4f34},[[0,-22,26],[1.5,-24.5,31],[2.3,-26.6,37.6],[2.8,-25.5,40.6],[3.2,-27.8,43.4],[3.9,-27.2,48.4],[5,-26.4,49],[6.9,-24,49.3]],[6,50.6],'Carlinhos');
+ const EM=player({...FLU,hair:CAR,skin:0x7a4f34},[[0,4,30],[1.5,4.5,33.5],[3.9,4.5,41.5],[4.9,3.6,44.6],[5.75,2.75,46.2],[6.9,3.2,48.2]],[12,50],'Emerson');
+ player(FLU,[[0,-12,34],[3.9,-10,41],[6.9,-9,43.5]],[5,47.5]);
+ player(FLU,[[0,10,24],[3.9,11,34],[6.9,11,37]],[13.5,47]);
+ player(FLU,[[0,-15,12],[6.9,-14,24]],[4,43]);
+ player(FLU,[[0,2,10],[6.9,2,22]],[9,44]);
+ player(FLU,[[0,14,2],[6.9,13,11]],[14,40]);
+ player(FLU,[[0,-10,-2],[6.9,-9,7]],[3,36]);
+ player(FLU,[[0,-22,10],[6.9,-22,19]],[-2,40]);
+ const GG=player({shirt:AM,shorts:AM,socks:AM},[[0,0.3,51.8],[3.9,-1.3,51.6],[4.9,-0.6,51.5],[5.75,1.3,51.3],[6.9,1.3,51.3]]);      // goleiro do Guarani
+ const D1=player(GUA,[[0,-25,34],[1.5,-26,36.6],[2.3,-27.2,39.8],[2.8,-26.3,42.0],[3.2,-25.5,43.4],[6.9,-25.3,43.8]]);                 // dá o carrinho e fica no chão
+ player(GUA,[[0,-2,44],[3.9,-1.5,47],[4.9,-1.1,48.3],[6.9,-1,48.6]]);                                                                  // a bola bate nele
+ const D3=player(GUA,[[0,-6,31],[1.5,-6,34.5],[3.9,-5.6,42.6],[4.9,-4.6,47.3],[6.9,-4.2,48.5]]);                                       // marcador do Washington
+ for(const K of [
+  [[0,6,36],[3.9,6.5,43],[5.75,5.6,46],[6.9,5.2,47.6]],
+  [[0,9,45],[4.9,8.5,47.5],[6.9,8,48.2]],
+  [[0,-18,40],[3.2,-21,45],[3.9,-21.6,47],[6.9,-20,48]],
+  [[0,-10,30],[3.9,-9.4,39],[6.9,-9,41.5]],
+  [[0,8,26],[3.9,8,35],[6.9,8,38]],
+  [[0,-2,24],[3.9,-1.5,34],[6.9,-1,37]],
+  [[0,3,5],[6.9,3,11]]])player(GUA,K);
+ player({shirt:PT,shorts:PT,socks:PT},[[0,-12,27],[3.9,-13,38],[6.9,-13,41]]);                                                         // árbitro
+ const ball3=new THREE.Mesh(ball.geometry,ball.material);G.add(ball3);
+ const R=new THREE.Group();R.add(GA,GB,G);S.add(R);MT={G:R,GA,GB,GC:G,P:PA,DB,KE,JK,RO,ball,P2:PB,TN,WA,CE,MK,ball2,P3:P,WA3,CA,EM,GG,D1,D3,ball3};R.visible=torc;tickMatch(5.45)}
+const MT_T=13.4,MT_R=13.4;   // sem regresso às posições: quando a festa acaba, corta direto para o lance seguinte
+function mtPos(p,u){const K=p.K,E=K[K.length-1],ez=k=>{k=Math.min(1,Math.max(0,k));return k*k*(3-2*k)};
+ if(u<=0)return [K[0][1],K[0][2]];
+ if(u<E[0]){let i=1;while(K[i][0]<u)i++;const a=K[i-1],b=K[i],k=(u-a[0])/(b[0]-a[0]);return [a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k]}
+ let q=[E[1],E[2]];if(p.C&&u>p.t0){const k=ez((u-p.t0)/(p.t1-p.t0));q=[E[1]+(p.C[0]-E[1])*k,E[2]+(p.C[1]-E[2])*k]}
+ if(u>MT_R){const k=ez((u-MT_R)/(MT_T-0.3-MT_R));q=[q[0]+(K[0][1]-q[0])*k,q[1]+(K[0][2]-q[1])*k]}
+ return q}
+// os dois lances alternam: Boca (1 x 1 → 2 x 1) e São Paulo (2 x 1 → 3 x 1)
+function tickSP(u){const {P2:P,TN,WA,CE,MK,ball2:ball}=MT,ez=k=>{k=Math.min(1,Math.max(0,k));return k*k*(3-2*k)},bump=(a,b)=>u>a&&u<b?Math.sin((u-a)/(b-a)*Math.PI):0;
+ // bola: parada no quarto de círculo; cobrança aos 3,7 s, fechada para a pequena área; cabeçada aos 5,85 s; passa a linha aos 6,3 s
+ const B0=[33.6,52.1,0.24],B1=[3.95,46.5,2.5],B2=[0.2,52.5,1.85],B3=[0.0,54.3,1.0],B4=[0.0,54.3,0.24];
+ const seg=(A,B,k,H)=>{k=Math.min(1,Math.max(0,k));return [A[0]+(B[0]-A[0])*k,A[1]+(B[1]-A[1])*k,A[2]+(B[2]-A[2])*k+4*H*k*(1-k)]};let b;
+ if(u<3.7)b=B0;else if(u<5.85){const k=(u-3.7)/2.15;b=seg(B0,B1,k,5.2);b[1]-=2.2*Math.sin(k*Math.PI)}
+ else if(u<6.3)b=seg(B1,B2,(u-5.85)/0.45,0.2);else if(u<6.55)b=seg(B2,B3,(u-6.3)/0.25,0);else if(u<7.1)b=seg(B3,B4,(u-6.55)/0.55,0);
+ else if(u<MT_R)b=B4;else b=seg(B4,B0,ez((u-MT_R)/(MT_T-0.3-MT_R)),0);
+ ball.position.set(b[0],b[1],b[2]);const wa=mtPos(WA,u),cel=u>6.55&&u<MT_R;
+ for(const p of P){const q=mtPos(p,u),q0=mtPos(p,u-0.06),vx=(q[0]-q0[0])/0.06,vy=(q[1]-q0[1])/0.06,sp=Math.hypot(vx,vy);
+  let tx=b[0]-q[0],ty=b[1]-q[1];if(cel&&p.C&&p!==WA){tx=wa[0]-q[0];ty=wa[1]-q[1]}else if(cel&&p===WA){tx=1;ty=0.4}
+  if(sp>1.3)p.a=Math.atan2(vy,vx);else if(Math.hypot(tx,ty)>0.6)p.a=Math.atan2(ty,tx);
+  const run=Math.min(1,sp/4),sw=Math.sin(u*(7+sp*0.8)+p.ph)*0.8*run;let z=0,up=0;
+  if(cel&&p.C&&u>p.t0){up=1;if(u>p.t1)z=Math.max(0,Math.sin(u*7+p.ph))*0.35}
+  p.legs[0].rotation.x=sw;p.legs[1].rotation.x=-sw;p.arms[0].rotation.x=up?Math.PI:-sw*0.7;p.arms[1].rotation.x=up?Math.PI:sw*0.7;
+  if(p===TN)p.legs[0].rotation.x+=1.4*bump(3.45,3.95);                                  // cobrança de pé esquerdo
+  if(p===WA)z=Math.max(z,0.8*bump(5.4,6.25));if(p===MK)z=0.6*bump(5.45,6.25);         // Washington sobe mais alto que o marcador
+  if(p===CE){const k=bump(5.95,6.7);z=0.45*k;if(k>0.05)p.arms[0].rotation.x=p.arms[1].rotation.x=Math.PI*Math.min(1,k*1.6)}
+  p.g.position.set(q[0],q[1],z);p.g.rotation.set(0,0,p.a-Math.PI/2);
+  if(p.lab)p.lab.position.set(q[0],q[1],z+2.9)}}
+function tickGU(u){const {P3:P,WA3:WA,CA,EM,GG,D1,D3,ball3:ball}=MT,ez=k=>{k=Math.min(1,Math.max(0,k));return k*k*(3-2*k)},bump=(a,b)=>u>a&&u<b?Math.sin((u-a)/(b-a)*Math.PI):0;
+ // bola: Washington conduz e toca (0,6 s); Carlinhos domina (1,5), dribla e cruza (3,9); resvalo do Washington (4,9); bate no defensor (5,3);
+ // sobra para Emerson (5,75), que chuta rasteiro entre as pernas do goleiro; passa a linha aos 6,3 s
+ const at=(p,t,d)=>{const a=mtPos(p,t),c=mtPos(p,t+0.12),l=Math.hypot(c[0]-a[0],c[1]-a[1])||1;return [a[0]+(c[0]-a[0])/l*d,a[1]+(c[1]-a[1])/l*d,0.24]};
+ const Bw=[-3.6,47.0,1.75],Bd=[-1.0,48.1,0.9],Be=[2.45,47.0,0.24],Bl=[1.05,52.5,0.24],Bn=[0.7,54.2,0.24];
+ const seg=(A,B,k,H)=>{k=Math.min(1,Math.max(0,k));return [A[0]+(B[0]-A[0])*k,A[1]+(B[1]-A[1])*k,A[2]+(B[2]-A[2])*k+4*H*k*(1-k)]};let b;
+ if(u<0.6)b=at(WA,u,0.8);else if(u<1.5)b=seg(at(WA,0.6,0.8),at(CA,1.5,0.9),(u-0.6)/0.9,0);else if(u<3.9)b=at(CA,u,0.9);
+ else if(u<4.9)b=seg(at(CA,3.9,0.9),Bw,(u-3.9)/1.0,2.3);else if(u<5.3)b=seg(Bw,Bd,(u-4.9)/0.4,0.1);else if(u<5.75)b=seg(Bd,Be,(u-5.3)/0.45,0.45);
+ else if(u<6.3)b=seg(Be,Bl,(u-5.75)/0.55,0);else if(u<6.55)b=seg(Bl,Bn,(u-6.3)/0.25,0);else if(u<MT_R)b=Bn;else b=seg(Bn,at(WA,0,0.8),ez((u-MT_R)/(MT_T-0.3-MT_R)),0);
+ ball.position.set(b[0],b[1],b[2]);const em=mtPos(EM,u),cel=u>6.55&&u<MT_R;
+ for(const p of P){const q=mtPos(p,u),q0=mtPos(p,u-0.06),vx=(q[0]-q0[0])/0.06,vy=(q[1]-q0[1])/0.06,sp=Math.hypot(vx,vy);
+  let tx=b[0]-q[0],ty=b[1]-q[1];if(cel&&p.C&&p!==EM){tx=em[0]-q[0];ty=em[1]-q[1]}else if(cel&&p===EM){tx=1;ty=0.3}
+  if(sp>1.3)p.a=Math.atan2(vy,vx);else if(Math.hypot(tx,ty)>0.6)p.a=Math.atan2(ty,tx);
+  const run=Math.min(1,sp/4),sw=Math.sin(u*(7+sp*0.8)+p.ph)*0.8*run;let z=0,up=0,roll=0;
+  if(cel&&p.C&&u>p.t0){up=1;if(u>p.t1)z=Math.max(0,Math.sin(u*7+p.ph))*0.35}
+  p.legs[0].rotation.x=sw;p.legs[1].rotation.x=-sw;p.arms[0].rotation.x=up?Math.PI:-sw*0.7;p.arms[1].rotation.x=up?Math.PI:sw*0.7;
+  if(p===WA){p.legs[1].rotation.x+=1.0*bump(0.4,0.8);z=Math.max(z,0.4*bump(4.6,5.2))}   // toque para o Carlinhos e resvalo de cabeça
+  if(p===D3)z=0.3*bump(4.6,5.2);
+  if(p===CA)p.legs[0].rotation.x+=1.4*bump(3.65,4.1);                                    // cruzamento de pé esquerdo
+  if(p===EM)p.legs[1].rotation.x+=1.4*bump(5.5,5.95);                                    // chute de primeira
+  if(p===D1){const k=ez((u-2.75)/0.4)*(1-ez((u-6.2)/1.0));roll=1.35*k;if(k>0.05){p.legs[0].rotation.x=p.legs[1].rotation.x=0}}   // carrinho: fica no chão
+  if(p===GG&&u>5.6&&u<MT_R){p.a=-Math.PI/2;p.legs[0].rotation.y=-0.45;p.legs[1].rotation.y=0.45}else if(p===GG){p.legs[0].rotation.y=p.legs[1].rotation.y=0}
+  p.g.position.set(q[0],q[1],z);p.g.rotation.set(0,roll,p.a-Math.PI/2);
+  if(p.lab)p.lab.position.set(q[0],q[1],z+2.9)}}
+function tickMatch(t){if(!MT)return;const {G,P,DB,KE,JK,RO,ball}=MT,u=t%MT_T,sc=Math.floor(t/MT_T)%3,gol=u>=6.3&&u<MT_R;G.position.z=(cur==='reb'?-3:0);
+ MT.GA.visible=sc===0;MT.GB.visible=sc===1;MT.GC.visible=sc===2;
+ if(sc===1){setScore(gol?3:2,'SÃO PAULO');tickSP(u);return}if(sc===2){setScore(gol?1:0,'GUARANI',0);tickGU(u);return}setScore(gol?2:1,'BOCA');
+ const ez=k=>{k=Math.min(1,Math.max(0,k));return k*k*(3-2*k)},bump=(a,b)=>u>a&&u<b?Math.sin((u-a)/(b-a)*Math.PI):0;
+ // bola: passe rasteiro do Diogo (0,7 s), devolução de primeira do John Kennedy (1,9), bola levantada do Diogo (2,7),
+ // cabeçada do Keno para trás (4,3), chute de primeira do John Kennedy (5,5), rasteiro no canto do segundo poste (6,3)
+ const d0=mtPos(DB,Math.min(u,0.7)),B0=[d0[0]-0.3,d0[1]+0.85,0.24],B1=[-18.1,25.1,0.24],B2=[-14.2,18.9,0.24],B3=[-13.0,36.5,2.35],B4=[-8.75,34.8,0.4],B5=[3.05,52.5,0.4],B6=[3.2,54.2,0.24];
+ const seg=(A,B,k,H)=>{k=Math.min(1,Math.max(0,k));return [A[0]+(B[0]-A[0])*k,A[1]+(B[1]-A[1])*k,A[2]+(B[2]-A[2])*k+4*H*k*(1-k)]};let b;
+ if(u<0.7)b=B0;else if(u<1.9)b=seg(B0,B1,(u-0.7)/1.2,0);else if(u<2.7)b=seg(B1,B2,(u-1.9)/0.8,0);else if(u<4.3)b=seg(B2,B3,(u-2.7)/1.6,4.6);
+ else if(u<5.5)b=seg(B3,B4,(u-4.3)/1.2,0.75);else if(u<6.3)b=seg(B4,B5,(u-5.5)/0.8,0.12);else if(u<6.55)b=seg(B5,B6,(u-6.3)/0.25,0);
+ else if(u<MT_R)b=B6;else{const s=mtPos(DB,0);b=seg(B6,[s[0]-0.3,s[1]+0.85,0.24],ez((u-MT_R)/(MT_T-0.3-MT_R)),0)}
+ ball.position.set(b[0],b[1],b[2]);const jk=mtPos(JK,u),cel=u>6.55&&u<MT_R;
+ for(const p of P){const q=mtPos(p,u),q0=mtPos(p,u-0.06),vx=(q[0]-q0[0])/0.06,vy=(q[1]-q0[1])/0.06,sp=Math.hypot(vx,vy);
+  let tx=b[0]-q[0],ty=b[1]-q[1];if(cel&&p.C&&p!==JK){tx=jk[0]-q[0];ty=jk[1]-q[1]}else if(cel&&p===JK){tx=0;ty=1}
+  if(sp>1.3)p.a=Math.atan2(vy,vx);else if(Math.hypot(tx,ty)>0.6)p.a=Math.atan2(ty,tx);
+  const run=Math.min(1,sp/4),sw=Math.sin(u*(7+sp*0.8)+p.ph)*0.8*run;let z=0,roll=0,up=0;
+  if(cel&&p.C&&u>p.t0){up=1;if(u>p.t1)z=Math.max(0,Math.sin(u*7+p.ph))*0.35}
+  p.legs[0].rotation.x=sw;p.legs[1].rotation.x=-sw;p.arms[0].rotation.x=up?Math.PI:-sw*0.7;p.arms[1].rotation.x=up?Math.PI:sw*0.7;
+  if(p===DB){p.legs[0].rotation.x+=1.1*bump(0.5,0.9)+1.3*bump(2.5,2.95)}               // passe e bola levantada, de pé esquerdo
+  if(p===JK){p.legs[1].rotation.x+=0.9*bump(1.75,2.1)+1.4*bump(5.3,5.75)}             // devolução e chute, de pé direito
+  if(p===KE)z=Math.max(z,0.7*bump(3.95,4.65));if(P.indexOf(p)===13)z=0.55*bump(3.95,4.65);                  // Keno e o marcador sobem na bola
+  if(p===RO){const k=ez((u-5.95)/0.5)*(1-ez((u-9)/1.2));roll=1.35*k;z=0.3*Math.sin(Math.min(1,Math.max(0,(u-5.95)/0.5))*Math.PI);if(u<MT_R)p.a=-Math.PI/2;if(k>0.05){p.arms[0].rotation.x=p.arms[1].rotation.x=Math.PI*k;p.legs[0].rotation.x=p.legs[1].rotation.x=0}}
+  p.g.position.set(q[0],q[1],z);p.g.rotation.set(0,roll,p.a-Math.PI/2);
+  if(p.lab)p.lab.position.set(q[0],q[1],z+2.9)}}
+function setAnim(v){anim=v}
+// ---- primeira pessoa: anda-se com os botões (ou setas/WASD), olha-se arrastando. Não há paredes nem torcedores a travar:
+// o chão segue-se por um raio para baixo, e "Subir"/"Descer" mudam de piso, para se chegar a todos os lugares.
+const FP={on:false,p:new THREE.Vector3(70,-89.5,0),yaw:2.36,pit:0,k:{},ray:new THREE.Raycaster(),dn:new THREE.Vector3(0,0,-1),drop:0,sv:null,EYE:1.7};
+function fpGround(z0){const m=models[cur]&&models[cur].children[0];if(!m)return null;FP.ray.set(new THREE.Vector3(FP.p.x,FP.p.y,z0),FP.dn);FP.ray.far=60;const h=FP.ray.intersectObject(m,false);return h.length?h[0].point.z:null}
+// avatar: torcedor de camisa tricolor (listras verticais), visto por trás; a câmara segue-o a 3,6 m
+function fpAvatar(){const g=new THREE.Group(),M=c=>new THREE.MeshLambertMaterial({color:c,emissive:c,emissiveIntensity:0.45}),
+ B=(w,d,h,x,y,z,c,p)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,d,h),M(c));b.position.set(x,y,z);(p||g).add(b);return b};
+ const leg=s_=>{const p=new THREE.Group();p.position.set(0,s_*0.11,0.86);B(0.17,0.17,0.46,0,0,-0.23,0x1d2a3a,p);B(0.15,0.15,0.4,0,0,-0.63,0xc99a76,p);B(0.26,0.17,0.1,0.04,0,-0.81,0x222222,p);g.add(p);return p};
+ const arm=s_=>{const p=new THREE.Group();p.position.set(0,s_*0.29,1.42);B(0.14,0.13,0.3,0,0,-0.13,0x8a1538,p);B(0.11,0.11,0.34,0,0,-0.44,0xc99a76,p);g.add(p);return p};
+ const cols=[0x8a1538,0xffffff,0x006e40,0xffffff,0x8a1538];for(let i=0;i<5;i++)B(0.26,0.088,0.62,0,(i-2)*0.088,1.17,cols[i]);
+ B(0.24,0.24,0.26,0,0,1.64,0xc99a76);B(0.26,0.26,0.1,0,0,1.78,0x2a1c14);
+ g.userData={lg:[leg(-1),leg(1)],ar:[arm(-1),arm(1)],ph:0};g.visible=false;S.add(g);FP.av=g}
+function fpCam(){const c=Math.cos(FP.pit),sn=Math.sin(FP.pit),dx=Math.cos(FP.yaw),dy=Math.sin(FP.yaw),D=3.6;
+ if(FP.av){FP.av.position.copy(FP.p);FP.av.rotation.z=FP.yaw}
+ // FP.tp=true volta a mostrar o avatar com a câmara por trás; por agora a vista é a dos olhos
+ if(!FP.tp){if(FP.av)FP.av.visible=false;cam.position.set(FP.p.x,FP.p.y,FP.p.z+FP.EYE);cam.lookAt(FP.p.x+dx*c,FP.p.y+dy*c,FP.p.z+FP.EYE+sn);return}
+ // a câmara encosta-se ao avatar quando há parede ou teto entre os dois, para não ficar do lado de fora
+ const o=new THREE.Vector3(FP.p.x,FP.p.y,FP.p.z+1.6),t=new THREE.Vector3(FP.p.x-dx*c*D,FP.p.y-dy*c*D,Math.max(FP.p.z+0.5,FP.p.z+2.05-sn*D)),v=t.clone().sub(o),len=v.length();v.normalize();
+ const m=models[cur]&&models[cur].children[0];let k=len;if(m){FP.ray.set(o,v);FP.ray.far=len+0.3;const h=FP.ray.intersectObject(m,false);if(h.length)k=Math.max(0.25,h[0].distance-0.3)}
+ FP.cd=FP.cd===undefined?k:(k<FP.cd?k:FP.cd+(k-FP.cd)*0.15);
+ cam.position.copy(o).addScaledVector(v,FP.cd);FP.av.visible=FP.on&&FP.cd>0.9;cam.lookAt(FP.p.x+dx*1.2,FP.p.y+dy*1.2,FP.p.z+1.55+(FP.cd<0.9?sn*1.2:0))}
+function fpTick(dt){const k=FP.k,sp=(k.run?13:5.5)*dt,tr=1.9*dt;
+ if(k.l)FP.yaw+=tr;if(k.r)FP.yaw-=tr;const mv=(k.f?1:0)-(k.b?1:0);
+ if(mv){FP.p.x+=Math.cos(FP.yaw)*sp*mv;FP.p.y+=Math.sin(FP.yaw)*sp*mv}
+ if(k.sl||k.sr){const s_=(k.sl?1:0)-(k.sr?1:0);FP.p.x+=-Math.sin(FP.yaw)*sp*s_;FP.p.y+=Math.cos(FP.yaw)*sp*s_}
+ FP.p.x=Math.max(-240,Math.min(240,FP.p.x));FP.p.y=Math.max(-240,Math.min(240,FP.p.y));
+ const g=fpGround(FP.p.z+(FP.drop>0?-0.35:1.3));if(FP.drop>0)FP.drop--;
+ if(g!==null){const d=g-FP.p.z;FP.p.z+=d>0?Math.min(d,9*dt+0.02):Math.max(d,-14*dt-0.02)}
+ const u=FP.av.userData;if(mv||k.sl||k.sr){u.ph+=dt*(k.run?13:8)}else u.ph=0;const sw=Math.sin(u.ph)*0.6;u.lg[0].rotation.y=sw;u.lg[1].rotation.y=-sw;u.ar[0].rotation.y=-sw;u.ar[1].rotation.y=sw;
+ fpCam()}
+function fpSet(v){FP.on=v;const b=document.getElementById('fp');b.setAttribute('aria-pressed',v);b.textContent=v?'✕ Sair da 1.ª pessoa':'🚶 Primeira pessoa';document.getElementById('pad').hidden=!v;ctl.enabled=!v;if(!FP.av)fpAvatar();FP.av.visible=v;
+ if(v){FP.sv=[cam.position.clone(),ctl.target.clone()];FP.p.set(-47.2,-12,7);FP.yaw=1.2;FP.pit=-0.1;FP.k={};FP.cd=undefined;cam.near=0.15;cam.fov=58;cam.updateProjectionMatrix();const g=fpGround(8.6);   // começa na bancada do Palácio, andar de cima, primeiras filas, virado para o gol do lado Sul
+ if(g!==null)FP.p.z=g;fpCam()}
+ else{cam.near=0.5;cam.fov=45;cam.updateProjectionMatrix();if(FP.sv){cam.position.copy(FP.sv[0]);ctl.target.copy(FP.sv[1]);ctl.update()}}
+ draw()}
+document.getElementById('fp').onclick=()=>fpSet(!FP.on);
+document.querySelectorAll('#pad button').forEach(b=>{const k=b.dataset.k;
+ const dn=e=>{e.preventDefault();if(k==='up'){FP.p.z+=3.3}else if(k==='down'){FP.drop=3}else{FP.k[k]=true;b.classList.add('on')}},up=()=>{FP.k[k]=false;b.classList.remove('on')};
+ b.addEventListener('pointerdown',dn);for(const ev of ['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,up);
+ b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')dn(e)});b.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' ')up()})});
+const FPK={ArrowUp:'f',KeyW:'f',ArrowDown:'b',KeyS:'b',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',KeyQ:'sl',KeyE:'sr',ShiftLeft:'run',ShiftRight:'run'};
+addEventListener('keydown',e=>{if(!FP.on)return;if(e.code==='PageUp'){FP.p.z+=3.3;e.preventDefault()}else if(e.code==='PageDown'){FP.drop=3;e.preventDefault()}else if(e.code==='Escape'&&!document.fullscreenElement)fpSet(false);else if(FPK[e.code]){FP.k[FPK[e.code]]=true;e.preventDefault()}});
+addEventListener('keyup',e=>{if(FPK[e.code])FP.k[FPK[e.code]]=false});
+addEventListener('blur',()=>{FP.k={}});
+(()=>{let d=null;cv.addEventListener('pointerdown',e=>{if(!FP.on)return;d=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{if(!FP.on||!d)return;FP.yaw-=(e.clientX-d[0])*0.0045;FP.pit=Math.max(-1.2,Math.min(1.2,FP.pit-(e.clientY-d[1])*0.0045));d=[e.clientX,e.clientY]});
+ for(const ev of ['pointerup','pointercancel'])cv.addEventListener(ev,()=>{d=null})})();
+let last=0;function loop(ms){const dt=Math.min(0.05,(ms-last)/1000||0);last=ms;if(FP.on)fpTick(dt);if(anim){U.t.value=ms/1000;tickDiver(ms/1000);tickBar(ms/1000);tickMatch(ms/1000)}draw();requestAnimationFrame(loop)}
+const bc=document.getElementById('b-com'),bs=document.getElementById('b-sem');let torc=true;
+function setTorc(v){torc=v;if(SCB)SCB.g.visible=v;bc.setAttribute('aria-pressed',v);bs.setAttribute('aria-pressed',!v);for(const n in models)models[n].userData.crowd.visible=v;if(MT)MT.G.visible=v;draw()}
+bc.onclick=()=>setTorc(true);bs.onclick=()=>setTorc(false);
+S.add(new THREE.HemisphereLight(0xffffff,0x667755,1.0));
+// inscrições na mureta do topo, viradas para o campo
+function addTxt(L){for(const [t,px,py,pz,tx,ty] of L){const c=document.createElement('canvas');c.width=640;c.height=128;const x=c.getContext('2d');x.fillStyle='#8a1538';x.font='700 84px system-ui,Arial,sans-serif';x.textBaseline='middle';x.textAlign='center';x.fillText(t,320,68,620);
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(5.0,1.0),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true}));
+  m.matrixAutoUpdate=false;m.matrix.makeBasis(new THREE.Vector3(tx,ty,0),new THREE.Vector3(0,0,1),new THREE.Vector3(ty,-tx,0));m.matrix.setPosition(px,py,pz);S.add(m)}}
+// letreiro no volume de betão da praça
+{const c=document.createElement('canvas');c.width=1024;c.height=128;const x=c.getContext('2d');x.fillStyle='#2b2926';x.font='700 84px system-ui,Arial,sans-serif';x.textBaseline='middle';x.textAlign='center';x.fillText('Estádio de Laranjeiras',512,68);
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(10.5,1.3),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true}));m.rotation.set(Math.PI/2,-0.098,0);m.position.set(45.1,-63.32,6.3);S.add(m)}
+let models={},cur='reb';
+function show(k){cur=k;if(MT)MT.G.position.z=(k==='reb'?-3:0);for(const n in models)models[n].visible=(n===k);
+ document.getElementById('b-ouc').setAttribute('aria-pressed',k==='ouc');document.getElementById('b-reb').setAttribute('aria-pressed',k==='reb');
+ document.getElementById('info').innerHTML=INFO[k];draw()}
+document.getElementById('b-ouc').onclick=()=>show('ouc');
+document.getElementById('b-reb').onclick=()=>show('reb');
+document.querySelectorAll('.card .min').forEach(b=>b.onclick=()=>{const c=b.parentElement,cl=c.classList.toggle('closed');b.textContent=cl?'+':'−';b.setAttribute('aria-expanded',!cl);const n=c.querySelector('.lbl').textContent.toLowerCase();b.setAttribute('aria-label',(cl?'Mostrar ':'Minimizar ')+n)});
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{if(FP.on)fpSet(false);view(b.dataset.v)});
+// tela cheia: entra e sai com o mesmo botão (ou com Esc); se o navegador não deixar, o botão avisa
+(()=>{const b=document.getElementById('fs'),el=document.documentElement,on=()=>document.fullscreenElement||document.webkitFullscreenElement,
+ req=el.requestFullscreen||el.webkitRequestFullscreen,ex=document.exitFullscreen||document.webkitExitFullscreen;
+ const upd=()=>{const f=!!on();b.textContent=f?'✕ Sair da tela cheia':'⛶ Tela cheia';b.setAttribute('aria-pressed',f);size()};
+ if(!req){b.hidden=true;return}
+ b.onclick=()=>{try{const p=on()?ex.call(document):req.call(el);if(p&&p.catch)p.catch(()=>{b.textContent='Tela cheia indisponível aqui';b.disabled=true})}catch(e){b.textContent='Tela cheia indisponível aqui';b.disabled=true}};
+ document.addEventListener('fullscreenchange',upd);document.addEventListener('webkitfullscreenchange',upd)})();
+fetch('scene.json').then(r=>r.json()).then(d=>{
+ for(const k of ['ouc','reb']){models[k]=build(d[k]);if(d.g&&d.g.length)models[k].userData.crowd.add(people(d.g));S.add(models[k])}addTxt(d.reb.t);diver();barScene();match();scoreboard();
+ document.getElementById('load').remove();size();show('reb');view('fachada');setAnim(anim);requestAnimationFrame(loop);
+}).catch(e=>{document.getElementById('load').textContent='Não foi possível carregar o modelo.'});
+</script>
+</body>
+</html>
