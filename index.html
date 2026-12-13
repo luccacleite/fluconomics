@@ -346,8 +346,7 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
     <a class="brand" href="#topo" aria-label="Fluconomics, início"><svg viewBox="0 0 32 32" aria-hidden="true"><text x="1" y="24" font-family="Laranjeiras, Impact, sans-serif" font-size="25" fill="var(--title)">F</text><text x="12" y="30" font-family="Laranjeiras, Impact, sans-serif" font-size="25" fill="var(--verde)" stroke="var(--paper)" stroke-width="1.6" paint-order="stroke">C</text></svg><b style="font-weight:400"><span style="color:var(--title)">Flu</span><span style="color:var(--verde)">conomics</span></b></a>
     <ul>
       <li><a class="txt" href="#topo" id="navI" aria-controls="imenu">Início</a></li>
-      <li><a class="txt" href="#diagnostico">Diagnóstico</a></li>
-      <li><a class="txt" href="#comparacao">Comparação</a></li>
+      <li><a class="txt" href="#diagnostico" id="navD" aria-controls="dmenu">Diagnóstico</a></li>
       <li><a href="#L" id="navL" aria-controls="lmenu">L·n</a></li>
       <li><a href="#K" id="navK" aria-controls="kmenu">K</a></li>
       <li><a href="#H">H</a></li>
@@ -362,6 +361,10 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
     <a href="#topo">Início</a>
     <a href="#simulador">Simulador</a>
     <a href="#modelo">O modelo</a>
+  </div>
+  <div id="dmenu" class="vmenu" hidden>
+    <a href="#diagnostico">Diagnóstico do Fluminense</a>
+    <a href="#comparacao">Comparação com outros clubes</a>
   </div>
   <div id="kmenu" class="vmenu" hidden>
     <a href="#K"><b>K</b> Capital físico: estrutura e elenco</a>
@@ -451,7 +454,7 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
               </tbody>
             </table>
           </div>
-          <p class="cap">Fluminense, Vasco e Palmeiras: mesmos números da página <a href="#comparacao">Comparação</a> (receita estrutural, sem transferências nem premiação; K = imobilizado + intangível). No Flamengo, a premiação foi retirada por estimativa: o balanço junta direitos de transmissão e premiações numa linha de R$ 612 mi, e a nota que os separa não foi lida. No São Paulo a premiação ficou dentro de Y, porque o balanço também a junta aos direitos de transmissão (R$ 245,1 mi) e não achamos soma confiável dos prêmios: o Y dele está um pouco favorecido. Câmbio médio de 2025 pela PTAX: US$ 1 = R$ 5,58. Os clubes da MLS não publicam balanço; a receita é estimativa de imprensa, e a do LAFC é do ano anterior. Público: média de pagantes como mandante na Série A de 2025 (ge) para os cinco brasileiros; MLS 2025 de outra fonte. A relativo é o resíduo do modelo comum sem H, com α de 0,25 a 0,45: junta tudo o que K e o público não explicam, incluindo o tamanho do mercado e o contrato de TV da liga, e sobe quando o K contábil é baixo, como no Vasco e no São Paulo. Leia como ordem de grandeza. As bolinhas com iniciais usam só as cores de cada clube, não os escudos. O simulador não usa o A relativo: só precisa de Y e dos expoentes.</p>
+          <p class="cap">Fluminense, Vasco e Palmeiras: mesmos números da <a href="#comparacao">Comparação</a>, na página Diagnóstico (receita estrutural, sem transferências nem premiação; K = imobilizado + intangível). No Flamengo, a premiação foi retirada por estimativa: o balanço junta direitos de transmissão e premiações numa linha de R$ 612 mi, e a nota que os separa não foi lida. No São Paulo a premiação ficou dentro de Y, porque o balanço também a junta aos direitos de transmissão (R$ 245,1 mi) e não achamos soma confiável dos prêmios: o Y dele está um pouco favorecido. Câmbio médio de 2025 pela PTAX: US$ 1 = R$ 5,58. Os clubes da MLS não publicam balanço; a receita é estimativa de imprensa, e a do LAFC é do ano anterior. Público: média de pagantes como mandante na Série A de 2025 (ge) para os cinco brasileiros; MLS 2025 de outra fonte. A relativo é o resíduo do modelo comum sem H, com α de 0,25 a 0,45: junta tudo o que K e o público não explicam, incluindo o tamanho do mercado e o contrato de TV da liga, e sobe quando o K contábil é baixo, como no Vasco e no São Paulo. Leia como ordem de grandeza. As bolinhas com iniciais usam só as cores de cada clube, não os escudos. O simulador não usa o A relativo: só precisa de Y e dos expoentes.</p>
         </details>
       </figure>
     </div>
@@ -2553,8 +2556,7 @@ table.cost.fit{min-width:0}
 (function(){
   var PAGES=[
     {id:'inicio',els:['topo','simulador','modelo'],name:'Início'},
-    {id:'diagnostico',els:['diagnostico'],name:'Diagnóstico'},
-    {id:'comparacao',els:['comparacao'],name:'Comparação'},
+    {id:'diagnostico',els:['diagnostico','comparacao'],name:'Diagnóstico e comparação'},
     {id:'L',els:['L'],name:'Torcida (L e n)'},
     {id:'K',els:['K'],name:'Capital físico (K)'},
     {id:'H',els:['H'],name:'Capital humano (H)'},
@@ -2595,7 +2597,7 @@ table.cost.fit{min-width:0}
     var id=a.getAttribute('href').slice(1); var i=pageOf(id); if(i<0) return;
     e.preventDefault(); show(i,id,true);
   });
-  [['navI','imenu'],['navK','kmenu'],['navL','lmenu'],['navA','amenu']].forEach(function(pr){
+  [['navI','imenu'],['navD','dmenu'],['navK','kmenu'],['navL','lmenu'],['navA','amenu']].forEach(function(pr){
     var k=document.getElementById(pr[0]), m=document.getElementById(pr[1]), nv=document.querySelector('nav'), t=null;
     if(!k||!m) return;
     function open(){ clearTimeout(t); document.querySelectorAll('.vmenu').forEach(function(o){ if(o!==m) o.hidden=true; }); m.hidden=false; var r=k.getBoundingClientRect(), n=nv.getBoundingClientRect();
