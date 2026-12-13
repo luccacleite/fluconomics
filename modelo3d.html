@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Laranjeiras 2030 · Modelo interativo</title>
 <meta name="claude:search" content="Modelo 3D interativo e esquemático do Estádio das Laranjeiras. Permite rodar, aproximar e alternar entre o projeto da OUC, com cerca de 7 mil lugares, e a versão com o campo rebaixado 3 m, com cerca de 12 mil lugares. As arquibancadas aparecem cheias de torcedores animados a saltar, com camisas listradas em grená, branco e verde, e por todas as arquibancadas há bandeirinhas de faixas vermelha, branca e verde a ondular. Um botão mostra o estádio com ou sem torcida. Visualizador de estádio com botões de vistas.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#eef0ea;--ink:#16181a;--mut:#5b6066;--card:rgba(255,255,255,.92);--line:#d5d8d2;--acc:#1e468c;--mar:#8a1538}
 @media (prefers-color-scheme:dark){:root{--bg:#15181b;--ink:#f1f2ee;--mut:#a9aeb3;--card:rgba(28,31,35,.92);--line:#3a3f45;--acc:#8fb2ee;--mar:#e58aa3}}
@@ -90,6 +90,8 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </div>
 <div id="fpmsg" role="status" hidden>Invasão de campo! Os seguranças levam você de volta para a torcida.</div>
 <div id="fptoast" role="status" hidden></div>
+<button id="fpx" hidden aria-label="Sair da primeira pessoa">✕ Sair</button>
+<div id="joy" hidden aria-label="Manípulo: arraste para andar e virar"><i></i></div>
 <div id="pad" hidden>
   <div class="row"><button data-k="up" aria-label="Subir um piso">⤒ Subir</button><button data-k="f" aria-label="Andar em frente">▲</button><button data-k="down" aria-label="Descer um piso">⤓ Descer</button></div>
   <div class="row"><button data-k="l" aria-label="Virar à esquerda">◀</button><button data-k="b" aria-label="Andar para trás">▼</button><button data-k="r" aria-label="Virar à direita">▶</button></div>
@@ -109,6 +111,30 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #fpmsg{position:fixed;left:50%;top:14%;transform:translateX(-50%);z-index:6;background:#e8c81e;color:#1a1a1a;font:700 15px system-ui,sans-serif;padding:10px 16px;border-radius:10px;max-width:86vw;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 #fptoast{position:fixed;left:50%;bottom:26%;transform:translateX(-50%);z-index:6;background:rgba(20,24,28,.88);color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:10px;max-width:80vw;text-align:center}
 #pad #beer{min-width:190px}
+/* ---- telemóvel e tablet (ecrã de toque): em primeira pessoa somem os painéis; fica um manípulo à esquerda, os botões de ação à direita e "Sair" em cima */
+#fpx,#joy{display:none}
+body.touch .top button,body.touch .bot button{font-size:13px;padding:8px 11px}
+body.touch .top button.opt::before{width:15px;height:15px;font-size:11px}
+body.touch .top h1{font-size:14px} body.touch .top .card #info{font-size:11.5px}
+body.touch .bot .card .note{display:none}
+body.touch .card .min{width:32px;height:32px;font-size:18px}
+body.touch .top .card,body.touch .bot .card{padding-right:46px}
+body.touch .top{top:calc(10px + env(safe-area-inset-top))} body.touch .bot{bottom:calc(10px + env(safe-area-inset-bottom))}
+body.touch.fpon .top,body.touch.fpon .bot{display:none}
+body.touch.fpon #fpx{display:block;position:fixed;z-index:7;right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(255,255,255,.4);background:rgba(20,24,28,.72);color:#fff;font:600 15px system-ui,sans-serif}
+body.touch.fpon #joy{display:block;position:fixed;z-index:6;left:calc(18px + env(safe-area-inset-left));bottom:calc(22px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(20,24,28,.38);border:2px solid rgba(255,255,255,.45);touch-action:none;user-select:none;-webkit-user-select:none}
+#joy i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.82);box-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:none}
+body.touch #pad{right:calc(12px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom));background:none;padding:0;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+body.touch #pad[hidden]{display:none}
+body.touch #pad p,body.touch #pad button[data-k="f"],body.touch #pad button[data-k="b"],body.touch #pad button[data-k="l"],body.touch #pad button[data-k="r"]{display:none}
+body.touch #pad .row{margin:0;gap:8px;justify-content:flex-end}
+body.touch #pad .row:nth-child(1){order:9;flex-direction:column}
+body.touch #pad .row:nth-child(2){display:none}
+body.touch #pad button{height:52px;min-width:104px;border-radius:26px;background:rgba(20,24,28,.72);border-color:rgba(255,255,255,.4);font-size:15px}
+body.touch #pad #hooprow{background:rgba(20,24,28,.72);border-radius:16px;padding:8px;max-width:200px}
+body.touch #pad #beer,body.touch #pad #shoot{min-width:0;width:100%}
+body.touch #fptoast{bottom:auto;top:calc(70px + env(safe-area-inset-top))}
+body.touch #fpmsg{top:calc(70px + env(safe-area-inset-top))}
 #pad #hooprow{align-items:center;flex-wrap:wrap;max-width:240px}
 #pad #shoot{min-width:150px}
 #pad #pts{font-weight:700;min-width:60px;text-align:center}
@@ -569,6 +595,7 @@ function tickMatch(t){if(!MT)return;const {G,P,DB,KE,JK,RO,ball}=MT,u=t%MT_T,sc=
 function setAnim(v){anim=v}
 // ---- primeira pessoa: anda-se com os botões (ou setas/WASD), olha-se arrastando. Não há paredes nem torcedores a travar:
 // o chão segue-se por um raio para baixo, e "Subir"/"Descer" mudam de piso, para se chegar a todos os lugares.
+const TOUCH=matchMedia('(pointer:coarse)').matches||new URLSearchParams(location.search).has('touch');if(TOUCH)document.body.classList.add('touch');
 const FP={on:false,p:new THREE.Vector3(70,-89.5,0),yaw:2.36,pit:0,k:{},ray:new THREE.Raycaster(),dn:new THREE.Vector3(0,0,-1),drop:0,sv:null,EYE:1.7};
 function fpGround(z0){const m=models[cur]&&models[cur].children[0];if(!m)return null;FP.ray.set(new THREE.Vector3(FP.p.x,FP.p.y,z0),FP.dn);FP.ray.far=60;const h=FP.ray.intersectObject(m,false);return h.length?h[0].point.z:null}
 // avatar: torcedor de camisa tricolor (listras verticais), visto por trás; a câmara segue-o a 3,6 m
@@ -626,9 +653,10 @@ function fpBeer(){if(!FP.on)return;if(!BEER.cup)beerCup();const b=document.getEl
  BEER.n++;BEER.sips=4;BEER.liq.scale.y=1;BEER.foam.position.y=0.056;BEER.foam.visible=true;BEER.cup.visible=true;BEER.lift=0;b.textContent='🍺 Beber um gole';
  fpToast('Cerveja comprada. Saúde! ('+BEER.n+(BEER.n>1?' cervejas':' cerveja')+' hoje)')}
 document.getElementById('beer').onclick=fpBeer;addEventListener('keydown',e=>{if(FP.on&&e.code==='KeyB'&&!e.repeat)fpBeer()});
-function fpBeerTick(dt){document.getElementById('beerrow').hidden=!beerNear();   // o botão só aparece junto aos bares; fora deles bebe-se com a tecla B
+function fpBeerTick(dt){document.getElementById('beerrow').hidden=!(beerNear()||(TOUCH&&BEER.sips>0));   // em ecrã de toque não há tecla B: o botão fica enquanto houver cerveja no copo
+    // o botão só aparece junto aos bares; fora deles bebe-se com a tecla B
  if(BEER.tt>0&&(BEER.tt-=dt)<=0)document.getElementById('fptoast').hidden=true;
- if(BEER.cup){BEER.lift=Math.max(0,BEER.lift-dt*1.4);const k=Math.sin(BEER.lift*Math.PI);BEER.cup.position.set(0.07-0.05*k,-0.15+0.09*k,-0.5+0.14*k);BEER.cup.rotation.x=0.9*k;if(!BEER.sips&&BEER.lift<=0)BEER.cup.visible=false}}
+ if(BEER.cup){BEER.lift=Math.max(0,BEER.lift-dt*1.4);const k=Math.sin(BEER.lift*Math.PI);const hs=Math.min(1,cam.aspect/1.5);BEER.cup.scale.setScalar(hs);BEER.cup.position.set((0.07-0.05*k)*hs-(TOUCH?0.03:0),-0.15+0.09*k,-0.5+0.14*k);BEER.cup.rotation.x=0.9*k;if(!BEER.sips&&BEER.lift<=0)BEER.cup.visible=false}}
 // ---- basquete na quadra do ginásio: segurar o botão (ou Espaço) faz a força subir e descer; soltar arremessa para a cesta mais próxima.
 // A faixa verde da barra é a força certa para a distância. Vale 3 pontos de trás da linha dos 6,6 m, 2 de dentro.
 const BK={GZ:6,cx:55.25,hoops:[[55.25,89.42,89.2],[55.25,121.58,121.8]],st:'hand',chg:false,ph:0,pw:0,pts:0,made:0,shots:0,p:new THREE.Vector3(),v:new THREE.Vector3(),t:0,nb:0,val:2,ok:false,ball:null,hand:null,V0:4.5,V1:13};
@@ -648,7 +676,7 @@ function bkHud(){document.getElementById('pts').textContent=BK.pts+' pts · '+BK
 function bkTick(dt){const inC=bkIn(),row=document.getElementById('hooprow');row.hidden=!inC;if(!BK.ball){if(!inC)return;bkInit()}
  BK.hand.visible=inC&&BK.st==='hand';
  if(inC&&BK.st==='hand'){const I=bkIdeal(),k=(I.v-BK.V0)/(BK.V1-BK.V0),w=0.32/(BK.V1-BK.V0),z=document.getElementById('pwz');z.style.left=Math.max(0,(k-w)*100)+'%';z.style.width=(2*w*100)+'%';
-  if(BK.chg){BK.ph+=dt/0.9;const u=BK.ph%2;BK.pw=u<1?u:2-u}else BK.pw=0;document.getElementById('pwv').style.left='calc('+(BK.pw*100)+'% - 1px)';BK.hand.position.y=-0.16+0.05*BK.pw}
+  if(BK.chg){BK.ph+=dt/0.9;const u=BK.ph%2;BK.pw=u<1?u:2-u}else BK.pw=0;document.getElementById('pwv').style.left='calc('+(BK.pw*100)+'% - 1px)';BK.hand.position.y=-0.16+0.05*BK.pw;const hs=Math.min(1,cam.aspect/1.5);BK.hand.scale.setScalar(hs);BK.hand.position.x=-0.1*hs-(TOUCH?0.02:0)}
  if(BK.st!=='fly')return;const p=BK.p,v=BK.v,h=BK.h,rz=BK.GZ+3.05;let left=dt;
  while(left>0){const st=Math.min(left,0.012);left-=st;const pz=p.z,py=p.y;v.z-=9.8*st;p.addScaledVector(v,st);
   if(!BK.sc&&pz>rz&&p.z<=rz&&Math.hypot(p.x-h[0],p.y-h[1])<0.2){BK.sc=true;BK.pts+=BK.val;BK.made++;v.x*=0.15;v.y*=0.15;bkHud();fpToast('Cesta! +'+BK.val+' pontos')}
@@ -658,8 +686,8 @@ function bkTick(dt){const inC=bkIn(),row=document.getElementById('hooprow');row.
  if(BK.t>5||BK.nb>=3||(BK.sc&&BK.nb>=1)){BK.st='hand';BK.ball.visible=false;if(!BK.sc&&BK.t<5.5)fpToast(BK.shots%3?'Errou. Solte na faixa verde.':'Quase. Tente de novo.')}}
 (()=>{const b=document.getElementById('shoot');b.addEventListener('pointerdown',e=>{e.preventDefault();bkDown()});for(const ev of ['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,bkUp);
  addEventListener('keydown',e=>{if(FP.on&&e.code==='Space'&&bkIn()){e.preventDefault();if(!e.repeat)bkDown()}});addEventListener('keyup',e=>{if(e.code==='Space')bkUp()})})();
-function fpTick(dt){if(!SEC.g.length)fpGuards();fpBeerTick(dt);bkTick(dt);const k=fpSec(dt)?{}:FP.k,sp=(k.run?13:5.5)*dt,tr=1.9*dt;
- if(k.l)FP.yaw+=tr;if(k.r)FP.yaw-=tr;const mv=(k.f?1:0)-(k.b?1:0);
+function fpTick(dt){if(!SEC.g.length)fpGuards();fpBeerTick(dt);bkTick(dt);const esc=fpSec(dt),k=esc?{}:FP.k,J=esc||!FP.joy?[0,0]:FP.joy,jm=Math.hypot(J[0],J[1]),sp=(k.run||jm>0.94?11:5.5)*dt,tr=1.9*dt;
+ if(k.l)FP.yaw+=tr;if(k.r)FP.yaw-=tr;if(Math.abs(J[0])>0.18)FP.yaw-=J[0]*tr*1.25;const mv=(k.f?1:0)-(k.b?1:0)+(Math.abs(J[1])>0.18?-J[1]:0);   // manípulo: para a frente e para trás anda, para os lados vira; no fim do curso corre
  if(mv){FP.p.x+=Math.cos(FP.yaw)*sp*mv;FP.p.y+=Math.sin(FP.yaw)*sp*mv}
  if(k.sl||k.sr){const s_=(k.sl?1:0)-(k.sr?1:0);FP.p.x+=-Math.sin(FP.yaw)*sp*s_;FP.p.y+=Math.cos(FP.yaw)*sp*s_}
  FP.p.x=Math.max(-240,Math.min(240,FP.p.x));FP.p.y=Math.max(-240,Math.min(240,FP.p.y));
@@ -667,7 +695,7 @@ function fpTick(dt){if(!SEC.g.length)fpGuards();fpBeerTick(dt);bkTick(dt);const 
  if(g!==null){const d=g-FP.p.z;FP.p.z+=d>0?Math.min(d,9*dt+0.02):Math.max(d,-14*dt-0.02)}
  const u=FP.av.userData;if(mv||k.sl||k.sr){u.ph+=dt*(k.run?13:8)}else u.ph=0;const sw=Math.sin(u.ph)*0.6;u.lg[0].rotation.y=sw;u.lg[1].rotation.y=-sw;u.ar[0].rotation.y=-sw;u.ar[1].rotation.y=sw;
  fpCam()}
-function fpSet(v){FP.on=v;const b=document.getElementById('fp');b.setAttribute('aria-pressed',v);b.textContent=v?'✕ Sair da 1.ª pessoa':'🚶 Primeira pessoa';document.getElementById('pad').hidden=!v;ctl.enabled=!v;if(!FP.av)fpAvatar();FP.av.visible=v;
+function fpSet(v){FP.on=v;document.body.classList.toggle('fpon',v);FP.joy=null;document.getElementById('fpx').hidden=!v;document.getElementById('joy').hidden=!v;const b=document.getElementById('fp');b.setAttribute('aria-pressed',v);b.textContent=v?'✕ Sair da 1.ª pessoa':'🚶 Primeira pessoa';document.getElementById('pad').hidden=!v;ctl.enabled=!v;if(!FP.av)fpAvatar();FP.av.visible=v;
  if(!v&&BK.ball){BK.ball.visible=false;BK.hand.visible=false;BK.st='hand';BK.chg=false}
  if(!v){document.getElementById('fptoast').hidden=true;if(BEER.cup)BEER.cup.visible=false;}else if(BEER.cup&&BEER.sips)BEER.cup.visible=true;
  if(!v){SEC.st='idle';SEC.T=null;document.getElementById('fpmsg').hidden=true;for(const g of SEC.g){g.visible=false;g.userData.x=g.userData.h[0];g.userData.y=g.userData.h[1]}}
@@ -675,7 +703,12 @@ function fpSet(v){FP.on=v;const b=document.getElementById('fp');b.setAttribute('
  if(g!==null)FP.p.z=g;fpCam()}
  else{cam.near=0.5;cam.fov=45;cam.updateProjectionMatrix();if(FP.sv){cam.position.copy(FP.sv[0]);ctl.target.copy(FP.sv[1]);ctl.update()}}
  draw()}
-document.getElementById('fp').onclick=()=>fpSet(!FP.on);
+document.getElementById('fp').onclick=()=>fpSet(!FP.on);document.getElementById('fpx').onclick=()=>fpSet(false);
+(()=>{const j=document.getElementById('joy'),kn=j.firstElementChild;let id=null;
+ const mv=e=>{const r=j.getBoundingClientRect(),R_=r.width/2-22;let x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2);const d=Math.hypot(x,y);if(d>R_){x*=R_/d;y*=R_/d}kn.style.transform='translate('+x+'px,'+y+'px)';FP.joy=[x/R_,y/R_]},
+  end=e=>{if(e.pointerId!==id)return;id=null;FP.joy=null;kn.style.transform=''};
+ j.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;j.setPointerCapture(id);mv(e)});j.addEventListener('pointermove',e=>{if(e.pointerId===id)mv(e)});
+ for(const ev of ['pointerup','pointercancel','lostpointercapture'])j.addEventListener(ev,end)})();
 document.querySelectorAll('#pad button[data-k]').forEach(b=>{const k=b.dataset.k;
  const dn=e=>{e.preventDefault();if(k==='up'){FP.p.z+=3.3}else if(k==='down'){FP.drop=3}else{FP.k[k]=true;b.classList.add('on')}},up=()=>{FP.k[k]=false;b.classList.remove('on')};
  b.addEventListener('pointerdown',dn);for(const ev of ['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,up);
