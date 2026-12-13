@@ -406,11 +406,9 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
       <div class="big">Y</div>
       <div class="meta"><span class="label">Simulador · nível de 2025</span><h2>E se o Fluminense aumentasse um fator?</h2></div>
     </div>
-    <p class="lede">A mesma fórmula, aplicada a sete clubes. Escolha um clube, aumente K, H, L ou A e veja para onde vai o produto Y e que clubes ele alcança. O expoente de cada fator decide quanto ele rende.</p>
+    <p class="lede">A mesma fórmula, aplicada a sete clubes. Aumente K, H, L ou A do Fluminense e veja para onde vai o produto Y e que clubes ele alcança. O expoente de cada fator decide quanto ele rende.</p>
     <div class="sim">
       <div class="ctl">
-        <label><span class="label">Clube que muda</span>
-          <select id="sim-club" aria-label="Clube a que se aplica a mudança"></select></label>
         <label><span class="row"><span><b>K</b> estádio, CT e elenco</span><span id="sim-vK"></span></span><span class="rng"><button type="button" data-f="K" data-d="-10" aria-label="Menos 10% em K">−</button><input type="range" id="sim-K" min="-50" max="200" step="5" value="0" aria-label="Variação de K em porcentagem"><button type="button" data-f="K" data-d="10" aria-label="Mais 10% em K">+</button></span></label>
         <label><span class="row"><span><b>H</b> formação (Xerém)</span><span id="sim-vH"></span></span><span class="rng"><button type="button" data-f="H" data-d="-10" aria-label="Menos 10% em H">−</button><input type="range" id="sim-H" min="-50" max="200" step="5" value="0" aria-label="Variação de H em porcentagem"><button type="button" data-f="H" data-d="10" aria-label="Mais 10% em H">+</button></span></label>
         <label><span class="row"><span><b>L</b> torcida engajada</span><span id="sim-vL"></span></span><span class="rng"><button type="button" data-f="L" data-d="-10" aria-label="Menos 10% em L">−</button><input type="range" id="sim-L" min="-50" max="200" step="5" value="0" aria-label="Variação de L em porcentagem"><button type="button" data-f="L" data-d="10" aria-label="Mais 10% em L">+</button></span></label>
@@ -2631,13 +2629,12 @@ table.cost.fit{min-width:0}
 <script>
 (function(){
   var C=[{n:'Fluminense',y:425.2,s:'FLU',c:['#8A0A2C','#fff','#006B3F']},{n:'Vasco SAF',y:380.5,s:'VAS',c:['#000','#fff','#000']},{n:'Palmeiras',y:707.3,s:'PAL',c:['#0B6B3A','#fff','#0B6B3A']},{n:'Flamengo',y:1150,s:'FLA',c:['#C8102E','#fff','#000']},{n:'São Paulo',y:790.2,s:'SAO',c:['#fff','#000','#D6001C']},{n:'Inter Miami',y:1116.98,s:'MIA',c:['#F7B5CD','#000','#000']},{n:'LAFC',y:793.06,s:'LAFC',c:['#000','#C39E6D','#C39E6D']}];
-  var $=function(i){return document.getElementById(i)},sel=$('sim-club');if(!sel)return;
-  C.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent=c.n;sel.appendChild(o)});
+  var $=function(i){return document.getElementById(i)};if(!$('sim-bars'))return;
   var F=['K','H','L','A'];
   function money(v){return v>=1000?'R$ '+(v/1000).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' bi':'R$ '+Math.round(v).toLocaleString('pt-BR')+' mi'}
   function pct(v){return (v>0?'+':'')+v.toLocaleString('pt-BR',{maximumFractionDigits:0})+'%'}
   function run(){
-    var a=+$('sim-a').value,b=+$('sim-b').value,e={K:a,H:b,L:1-a-b,A:1-a-b},m=1,idx=+sel.value;
+    var a=+$('sim-a').value,b=+$('sim-b').value,e={K:a,H:b,L:1-a-b,A:1-a-b},m=1,idx=0;
     $('sim-va').textContent=a.toLocaleString('pt-BR',{minimumFractionDigits:2});$('sim-vb').textContent=b.toLocaleString('pt-BR',{minimumFractionDigits:2});
     F.forEach(function(f){var v=+$('sim-'+f).value,k=Math.pow(1+v/100,e[f]);m*=k;
       $('sim-v'+f).textContent=pct(v)+' → Y ×'+k.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})});
@@ -2659,7 +2656,7 @@ table.cost.fit{min-width:0}
     if(above){var g=above.y/y1;nd.textContent='Para alcançar o '+above.n+' mexendo num fator só: '+F.map(function(f){var x=(Math.pow(g,1/e[f])-1)*100;return f+' '+(x>999?'mais de +999%':pct(x))}).join(' · ')+'.'}
     else nd.textContent='Nenhum clube da lista está acima.';
   }
-  ['sim-K','sim-H','sim-L','sim-A','sim-a','sim-b'].forEach(function(i){$(i).addEventListener('input',run)});sel.addEventListener('change',run);
+  ['sim-K','sim-H','sim-L','sim-A','sim-a','sim-b'].forEach(function(i){$(i).addEventListener('input',run)});
   $('sim-reset').addEventListener('click',function(){F.forEach(function(f){$('sim-'+f).value=0});run()});
   Array.prototype.forEach.call(document.querySelectorAll('#simulador .rng button'),function(b){b.addEventListener('click',function(){var e=$('sim-'+b.getAttribute('data-f'));e.value=Math.max(+e.min,Math.min(+e.max,+e.value+ +b.getAttribute('data-d')));run()})});
   run();
