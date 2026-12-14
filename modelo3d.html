@@ -83,7 +83,6 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
       <button class="fpo" data-s="estadio" aria-pressed="true">Estádio</button>
       <button class="fpo" data-s="bar" aria-pressed="false">Bar</button>
       <button class="fpo" data-s="sede" aria-pressed="false">Sede social</button>
-      <button class="fpo opt" id="av" aria-pressed="false">Boneco</button>
     </div>
     <p class="note">Arraste para rodar · dois dedos ou roda do rato para aproximar · modelo esquemático, valores estimados · cada boneco é um torcedor.</p>
   </div>
@@ -115,7 +114,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #fpmsg{position:fixed;left:50%;top:14%;transform:translateX(-50%);z-index:6;background:#e8c81e;color:#1a1a1a;font:700 15px system-ui,sans-serif;padding:10px 16px;border-radius:10px;max-width:86vw;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 #fptoast{position:fixed;left:50%;bottom:26%;transform:translateX(-50%);z-index:6;background:rgba(20,24,28,.88);color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:10px;max-width:80vw;text-align:center}
 #pad #beer{min-width:150px}
-/* ---- em primeira pessoa: painéis mais transparentes; as vistas dão lugar aos pontos de partida (Estádio, Bar, Sede social) e à opção do boneco */
+/* ---- em primeira pessoa: painéis mais transparentes; as vistas dão lugar aos pontos de partida (Estádio, Bar, Sede social) */
 .fpo{display:none}
 body.fpon{--card:rgba(255,255,255,.42)}
 @media (prefers-color-scheme:dark){body.fpon{--card:rgba(28,31,35,.38)}}
@@ -717,11 +716,10 @@ function fpSet(v){FP.on=v;document.body.classList.toggle('fpon',v);FP.joy=null;d
  if(g!==null)FP.p.z=g;fpGo('estadio')}
  else{cam.near=0.5;cam.fov=45;cam.updateProjectionMatrix();if(FP.sv){cam.position.copy(FP.sv[0]);ctl.target.copy(FP.sv[1]);ctl.update()}}
  draw()}
-const SPAWN={estadio:[-47.2,-12,8.6,1.2,-0.1],bar:[-30.4,178.2,12.5,1.93,0],sede:[-14,128.5,8,1.57,-0.05]};   // x, y, altura de onde se procura o chão, direção, inclinação do olhar
+const SPAWN={estadio:[-47.2,-12,8.6,1.2,-0.1],bar:[18,-60.6,-1.4,1.57,0],sede:[-14,128.5,8,1.57,-0.05]};   // x, y, altura de onde se procura o chão, direção, inclinação do olhar
 function fpGo(k){const [x,y,z0,yaw,pit]=SPAWN[k];FP.p.set(x,y,z0-1.5);FP.yaw=yaw;FP.pit=pit;FP.k={};FP.joy=null;FP.cd=undefined;FP.drop=0;const g=fpGround(z0);if(g!==null)FP.p.z=g;SEC.st='idle';SEC.T=null;
  document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));fpCam();draw()}
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(FP.on)fpGo(b.dataset.s)});
-document.getElementById('av').onclick=e=>{FP.tp=!FP.tp;e.currentTarget.setAttribute('aria-pressed',FP.tp);FP.cd=undefined;if(FP.on){fpCam();draw()}};
 document.getElementById('fp').onclick=()=>fpSet(!FP.on);document.getElementById('fpx').onclick=()=>fpSet(false);
 (()=>{const j=document.getElementById('joy'),kn=j.firstElementChild;let id=null;
  const mv=e=>{const r=j.getBoundingClientRect(),R_=r.width/2-22;let x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2);const d=Math.hypot(x,y);if(d>R_){x*=R_/d;y*=R_/d}kn.style.transform='translate('+x+'px,'+y+'px)';FP.joy=[x/R_,y/R_]},
