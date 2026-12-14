@@ -348,7 +348,6 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
     <a class="brand" href="#topo" aria-label="Fluconomics, início"><svg viewBox="0 0 32 32" aria-hidden="true"><text x="1" y="24" font-family="Laranjeiras, Impact, sans-serif" font-size="25" fill="var(--title)">F</text><text x="12" y="30" font-family="Laranjeiras, Impact, sans-serif" font-size="25" fill="var(--verde)" stroke="var(--paper)" stroke-width="1.6" paint-order="stroke">C</text></svg><b style="font-weight:400"><span style="color:var(--title)">Flu</span><span style="color:var(--verde)">conomics</span></b></a>
     <ul>
       <li><a class="txt" href="#topo" id="navI" aria-controls="imenu">Início</a></li>
-      <li><a class="txt" href="#diagnostico" id="navD" aria-controls="dmenu">Diagnóstico</a></li>
       <li><a href="#L" id="navL" aria-controls="lmenu">L·n</a></li>
       <li><a href="#K" id="navK" aria-controls="kmenu">K</a></li>
       <li><a href="#H">H</a></li>
@@ -356,6 +355,7 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
       <li><a href="#delta">δ</a></li>
       <li><a class="txt" href="#laranjeiras">Laranjeiras</a></li>
       <li><a class="txt" href="#saf">SAF</a></li>
+      <li><a class="txt" href="#diagnostico" id="navD" aria-controls="dmenu">Diagnóstico</a></li>
       <li><a class="txt" href="#metodo">Método</a></li>
       <li><a class="txt" href="#quem">Quem somos</a></li>
     </ul>
@@ -2805,7 +2805,6 @@ table.cost.fit{min-width:0}
 (function(){
   var PAGES=[
     {id:'inicio',els:['topo','simulador','modelo'],name:'Início'},
-    {id:'diagnostico',els:['diagnostico','comparacao'],name:'Diagnóstico e comparação'},
     {id:'L',els:['L'],name:'Torcida (L e n)'},
     {id:'K',els:['K'],name:'Capital físico (K)'},
     {id:'H',els:['H'],name:'Capital humano (H)'},
@@ -2813,6 +2812,7 @@ table.cost.fit{min-width:0}
     {id:'delta',els:['delta'],name:'Depreciação (δ)'},
     {id:'laranjeiras',els:['laranjeiras'],name:'Laranjeiras'},
     {id:'saf',els:['saf'],name:'SAF'},
+    {id:'diagnostico',els:['diagnostico','comparacao'],name:'Diagnóstico e comparação'},
     {id:'metodo',els:['metodo'],name:'Método'},
     {id:'quem',els:['quem'],name:'Quem somos'},
     {id:'artigo-01',els:['artigo-01'],name:'Artigo 01',sub:'K'},
