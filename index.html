@@ -170,6 +170,7 @@ td.s a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;tex
 
 /* Gráficos */
 .chart{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 18px 12px;display:grid;gap:12px;min-width:0}
+.chart>*{min-width:0}
 .chart-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:baseline}
 .chart-head h3{font-size:1.15rem}
 .chart .cap{font-size:.85rem;color:var(--muted);max-width:none}
@@ -367,7 +368,7 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
     <a href="#comparacao">Comparação com outros clubes</a>
   </div>
   <div id="kmenu" class="vmenu" hidden>
-    <a href="#K"><b>K</b> Capital físico: estrutura e elenco</a>
+    <a href="#K"><b>K</b> Capital físico: estádio, sede e CT</a>
     <span>Artigos</span>
     <a href="#artigo-01"><b>01</b> Laranjeiras com 12 mil: o campo que desce 3 metros</a>
     <a href="#artigo-02"><b>02</b> O nome e o palco: quanto valem as Laranjeiras fora do jogo</a>
@@ -417,8 +418,8 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
     <p class="lede">A mesma fórmula, aplicada a sete clubes. Aumente K, H, L ou A do Fluminense e veja para onde vai o produto Y e que clubes ele alcança. O expoente de cada fator decide quanto ele rende.</p>
     <div class="sim">
       <div class="ctl">
-        <label><span class="row"><span><b>K</b> estádio, CT e elenco</span><span id="sim-vK"></span></span><span class="rng"><button type="button" data-f="K" data-d="-10" aria-label="Menos 10% em K">−</button><input type="range" id="sim-K" min="-50" max="200" step="5" value="0" aria-label="Variação de K em porcentagem"><button type="button" data-f="K" data-d="10" aria-label="Mais 10% em K">+</button></span></label>
-        <label><span class="row"><span><b>H</b> formação (Xerém)</span><span id="sim-vH"></span></span><span class="rng"><button type="button" data-f="H" data-d="-10" aria-label="Menos 10% em H">−</button><input type="range" id="sim-H" min="-50" max="200" step="5" value="0" aria-label="Variação de H em porcentagem"><button type="button" data-f="H" data-d="10" aria-label="Mais 10% em H">+</button></span></label>
+        <label><span class="row"><span><b>K</b> estádio, sede e CT</span><span id="sim-vK"></span></span><span class="rng"><button type="button" data-f="K" data-d="-10" aria-label="Menos 10% em K">−</button><input type="range" id="sim-K" min="-50" max="200" step="5" value="0" aria-label="Variação de K em porcentagem"><button type="button" data-f="K" data-d="10" aria-label="Mais 10% em K">+</button></span></label>
+        <label><span class="row"><span><b>H</b> pessoas: elenco e comissão</span><span id="sim-vH"></span></span><span class="rng"><button type="button" data-f="H" data-d="-10" aria-label="Menos 10% em H">−</button><input type="range" id="sim-H" min="-50" max="200" step="5" value="0" aria-label="Variação de H em porcentagem"><button type="button" data-f="H" data-d="10" aria-label="Mais 10% em H">+</button></span></label>
         <label><span class="row"><span><b>L</b> torcida engajada</span><span id="sim-vL"></span></span><span class="rng"><button type="button" data-f="L" data-d="-10" aria-label="Menos 10% em L">−</button><input type="range" id="sim-L" min="-50" max="200" step="5" value="0" aria-label="Variação de L em porcentagem"><button type="button" data-f="L" data-d="10" aria-label="Mais 10% em L">+</button></span></label>
         <label><span class="row"><span><b>A</b> instituição e marca</span><span id="sim-vA"></span></span><span class="rng"><button type="button" data-f="A" data-d="-10" aria-label="Menos 10% em A">−</button><input type="range" id="sim-A" min="-50" max="200" step="5" value="0" aria-label="Variação de A em porcentagem"><button type="button" data-f="A" data-d="10" aria-label="Mais 10% em A">+</button></span></label>
         <div class="ab">
@@ -442,19 +443,19 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
           <summary>Ver dados e fontes</summary>
           <div class="tablebox">
             <table>
-              <thead><tr><th>Clube</th><th class="n">Y (R$ mi)</th><th class="n">K (R$ mi)</th><th class="n">L (público médio)</th><th class="n">A relativo (Flu = 100)</th><th>Fonte e nível</th></tr></thead>
+              <thead><tr><th>Clube</th><th class="n">Y (R$ mi)</th><th class="n">K: coisas (R$ mi)</th><th class="n">H: pessoas (R$ mi)</th><th class="n">L (público médio)</th><th>Fonte e nível</th></tr></thead>
               <tbody>
-                <tr><td>Fluminense</td><td class="n">425,2</td><td class="n">638,5</td><td class="n">26.724</td><td class="n">100</td><td>Balanço 2025 · B</td></tr>
-                <tr><td>Vasco SAF</td><td class="n">380,5</td><td class="n">191,8</td><td class="n">21.471</td><td class="n">160 a 272</td><td>Balanço 2025 · B</td></tr>
-                <tr><td>Palmeiras</td><td class="n">707,3</td><td class="n">1.718,8</td><td class="n">34.935</td><td class="n">86 a 108</td><td>Balanço 2025 · B</td></tr>
-                <tr><td>Flamengo</td><td class="n">≈ 1.150</td><td class="n">1.241,2</td><td class="n">58.554</td><td class="n">138 a 162</td><td>Receita recorrente do balanço 2025 (R$ 1.571 mi) menos cerca de R$ 421 mi de premiações somadas pela imprensa; K da controladora · estimativa, C</td></tr>
-                <tr><td>São Paulo</td><td class="n">790,2</td><td class="n">322,0</td><td class="n">28.659</td><td class="n">268 a 504</td><td>Balanço 2025: receita total (R$ 1.073,9 mi) menos negociação de atletas (R$ 283,8 mi); inclui premiação, que o balanço não separa · B</td></tr>
-                <tr><td>Inter Miami</td><td class="n">1.117</td><td class="n">sem balanço</td><td class="n">20.410</td><td class="n">n/d</td><td>Estimativa Sportico para 2025 (US$ 200 mi) · C</td></tr>
-                <tr><td>LAFC</td><td class="n">793</td><td class="n">sem balanço</td><td class="n">21.682</td><td class="n">n/d</td><td>Estimativa Sportico para 2024 (US$ 142 mi) · C</td></tr>
+                <tr><td>Fluminense</td><td class="n">425,2</td><td class="n">331,7</td><td class="n">605,9</td><td class="n">26.724</td><td>Balanço 2025 · B</td></tr>
+                <tr><td>Vasco SAF</td><td class="n">380,5</td><td class="n">30,3</td><td class="n">440,2</td><td class="n">21.471</td><td>Balanço 2025, com ressalva do auditor · B</td></tr>
+                <tr><td>Palmeiras</td><td class="n">707,3</td><td class="n">747,2</td><td class="n">867,8</td><td class="n">34.935</td><td>Balanço 2025 · B</td></tr>
+                <tr><td>Flamengo</td><td class="n">≈ 1.150</td><td class="n">440,6</td><td class="n">≥ 768,7</td><td class="n">58.554</td><td>Receita recorrente do balanço 2025 (R$ 1.571 mi) menos cerca de R$ 421 mi de premiações somadas pela imprensa; K da controladora; H pela imprensa · estimativa, C</td></tr>
+                <tr><td>São Paulo</td><td class="n">790,2</td><td class="n">229,2</td><td class="n">540,9</td><td class="n">28.659</td><td>Balanço 2025: receita total (R$ 1.073,9 mi) menos negociação de atletas (R$ 283,8 mi); inclui premiação, que o balanço não separa · B. H pela imprensa · C</td></tr>
+                <tr><td>Inter Miami</td><td class="n">1.117</td><td class="n">sem balanço</td><td class="n">sem balanço</td><td class="n">20.410</td><td>Estimativa Sportico para 2025 (US$ 200 mi) · C</td></tr>
+                <tr><td>LAFC</td><td class="n">793</td><td class="n">sem balanço</td><td class="n">sem balanço</td><td class="n">21.682</td><td>Estimativa Sportico para 2024 (US$ 142 mi) · C</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="cap">Fluminense, Vasco e Palmeiras: mesmos números da <a href="#comparacao">Comparação</a>, na página Diagnóstico (receita estrutural, sem transferências nem premiação; K = imobilizado + intangível). No Flamengo, a premiação foi retirada por estimativa: o balanço junta direitos de transmissão e premiações numa linha de R$ 612 mi, e a nota que os separa não foi lida. No São Paulo a premiação ficou dentro de Y, porque o balanço também a junta aos direitos de transmissão (R$ 245,1 mi) e não achamos soma confiável dos prêmios: o Y dele está um pouco favorecido. Câmbio médio de 2025 pela PTAX: US$ 1 = R$ 5,58. Os clubes da MLS não publicam balanço; a receita é estimativa de imprensa, e a do LAFC é do ano anterior. Público: média de pagantes como mandante na Série A de 2025 (ge) para os cinco brasileiros; MLS 2025 de outra fonte. A relativo é o resíduo do modelo comum sem H, com α de 0,25 a 0,45: junta tudo o que K e o público não explicam, incluindo o tamanho do mercado e o contrato de TV da liga, e sobe quando o K contábil é baixo, como no Vasco e no São Paulo. Leia como ordem de grandeza. As bolinhas com iniciais usam só as cores de cada clube, não os escudos. O simulador não usa o A relativo: só precisa de Y e dos expoentes.</p>
+          <p class="cap">Fluminense, Vasco e Palmeiras: mesmos números da <a href="#comparacao">Comparação</a>, na página Diagnóstico. Y = receita estrutural, sem transferências nem premiação. K = imobilizado (estádio, sede e CT). H = gasto de 2025 com pessoas: pessoal e encargos, direitos de imagem e amortização dos direitos de atletas, de todo o clube e com os prêmios pagos. No Flamengo, a premiação foi retirada de Y por estimativa: o balanço junta direitos de transmissão e premiações numa linha de R$ 612 mi, e a nota que os separa não foi lida. O H do Flamengo soma R$ 525 mi de salários, encargos e benefícios e R$ 243,7 mi de amortização (<a href="https://www.mktesportivo.com/2026/04/flamengo-ultrapassa-r-2-bilhoes-em-receita-e-reforca-modelo-sustentavel-em-2025/" target="_blank" rel="noopener">MKT Esportivo</a>); os direitos de imagem não aparecem separados, por isso é um mínimo. No São Paulo a premiação ficou dentro de Y, porque o balanço também a junta aos direitos de transmissão (R$ 245,1 mi): o Y dele está um pouco favorecido. O H do São Paulo soma pessoal (R$ 340,9 mi), direitos de imagem (R$ 102,5 mi) e amortização de contratos (R$ 97,5 mi), pela <a href="https://www.gazetaesportiva.com/times/sao-paulo/sao-paulo-divulga-balanco-de-2025-com-superavit-veja-detalhes/" target="_blank" rel="noopener">Gazeta Esportiva</a>. Câmbio médio de 2025 pela PTAX: US$ 1 = R$ 5,58. Os clubes da MLS não publicam balanço; a receita é estimativa de imprensa, e a do LAFC é do ano anterior. Público: média de pagantes como mandante na Série A de 2025 (ge) para os cinco brasileiros; MLS 2025 de outra fonte. Não calculamos A em nível por clube: o K do balanço depende de quem é dono do estádio. A Vasco SAF tem R$ 30 mi de imobilizado; o Fluminense tem R$ 332 mi, quase tudo a sede das Laranjeiras. Com esses números, o A do Vasco iria de 3 a 87 vezes o do Fluminense conforme α e β. A comparação de A faz-se pelo crescimento, na página Diagnóstico. As bolinhas com iniciais usam só as cores de cada clube, não os escudos. O simulador só precisa de Y e dos expoentes.</p>
         </details>
       </figure>
     </div>
@@ -474,20 +475,20 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
         <thead><tr><th>Símbolo</th><th>Na economia</th><th>No Fluminense</th><th>Como se mede</th><th>Fonte</th></tr></thead>
         <tbody>
           <tr><td class="s"><a href="#diagnostico">Y</a></td><td>Produto</td><td>Produto do clube</td><td>Receita estrutural: total sem transferências nem premiação</td><td class="label">Balanços 2019–2025</td></tr>
-          <tr><td class="s"><a href="#K">K</a></td><td>Capital físico</td><td>Estádio, CT, elenco contratado</td><td>Imobilizado + intangível de atletas (valor contábil)</td><td class="label">Balanços</td></tr>
-          <tr><td class="s"><a href="#H">H</a></td><td>Capital humano</td><td>Xerém e formação</td><td>Minutos na Série A jogados por formados no clube</td><td class="label">FBref · verificação por jogador</td></tr>
+          <tr><td class="s"><a href="#K">K</a></td><td>Capital físico</td><td>Coisas: estádio, sede e CT</td><td>Imobilizado (valor contábil)</td><td class="label">Balanços</td></tr>
+          <tr><td class="s"><a href="#H">H</a></td><td>Capital humano</td><td>Pessoas: elenco, comissão técnica, funcionários e formados em Xerém</td><td>Gasto anual com pessoas: remunerações, direitos de imagem e amortização dos direitos de atletas. A parte dos minutos jogada por formados mede o uso de Xerém</td><td class="label">Balanços · FBref</td></tr>
           <tr><td class="s"><a href="#A">A</a></td><td>Tecnologia (PTF)</td><td>Tecnologia institucional</td><td>Resíduo: o crescimento de Y que K, H e L não explicam</td><td class="label">Calculado</td></tr>
           <tr><td class="s"><a href="#L">L</a></td><td>População ativa</td><td>Torcida engajada</td><td>Sócios Futebol ativos (média anual); público como variante</td><td class="label">Portal de transparência · borderôs FERJ</td></tr>
           <tr><td class="s"><a href="#L">n</a></td><td>Crescimento populacional</td><td>Captação líquida de torcedores</td><td>Variação anual de sócios ativos</td><td class="label">Portal de transparência</td></tr>
-          <tr><td class="s"><a href="#delta">δ</a></td><td>Depreciação</td><td>Perda de capital</td><td>Amortização de atletas sobre o saldo do intangível</td><td class="label">Balanços</td></tr>
+          <tr><td class="s"><a href="#delta">δ</a></td><td>Depreciação</td><td>Perda de capital</td><td>δ<sub>H</sub>: amortização dos direitos de atletas sobre o saldo. δ<sub>K</sub>: depreciação do imobilizado</td><td class="label">Balanços</td></tr>
           <tr><td class="s">α, β</td><td>Elasticidades</td><td>Peso de K e H no produto</td><td>Grelha de 24 combinações: α de 0,25 a 0,45; β de 0,15 a 0,35</td><td class="label">Sem estimativa publicada</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="eqs">
-      <div class="eq"><span class="label">Acumulação de K</span><div class="m">K̇ = s<sub>K</sub>Y − δ<sub>K</sub>K</div><p>Reinvestimento em estrutura e elenco, menos o que se deprecia.</p></div>
-      <div class="eq"><span class="label">Acumulação de H</span><div class="m">Ḣ = s<sub>H</sub>Y − δ<sub>H</sub>H</div><p>Investimento em formação, menos os formados que saem.</p></div>
+      <div class="eq"><span class="label">Acumulação de K</span><div class="m">K̇ = s<sub>K</sub>Y − δ<sub>K</sub>K</div><p>Reinvestimento em estádio, sede e CT, menos o que se deprecia.</p></div>
+      <div class="eq"><span class="label">Acumulação de H</span><div class="m">Ḣ = s<sub>H</sub>Y − δ<sub>H</sub>H</div><p>Investimento em pessoas (contratações, salários, formação), menos os contratos que acabam e os jogadores que saem.</p></div>
       <div class="eq"><span class="label">Torcida</span><div class="m">L̇ = n · L</div><p>A torcida cresce à taxa de captação líquida.</p></div>
     </div>
 
@@ -495,6 +496,11 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
       <span class="label">Onde a analogia falha</span>
       <p>No modelo original, mais população dilui o capital por trabalhador. Num clube, mais torcedores não pioram o elenco. Por isso o site usa a função em nível e só aplica a dinâmica de estado estacionário a K e H.</p>
       <p>Não existe estimativa publicada de α e β para clubes de futebol. Os resultados aparecem sempre como intervalo sobre uma grelha de valores plausíveis.</p>
+    </div>
+
+    <div class="note">
+      <span class="label">Pessoas ou instituição?</span>
+      <p>K são coisas e H são pessoas. O que sai do clube com a pessoa é H: um jogador, um treinador, um analista. O que fica quando ela sai é A: métodos, bases de dados, processos de decisão.</p>
     </div>
 
     <div class="legend" aria-label="Níveis de evidência">
@@ -512,34 +518,35 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
       <div class="big v">g</div>
       <div class="meta"><span class="label">Contabilidade do crescimento · 2022–2025</span><h2>A receita cresceu. Os motores de longo prazo, não</h2></div>
     </div>
-    <p class="lede">Entre 2022 e 2025, a receita estrutural do Fluminense (sem transferências nem premiação) mais do que dobrou. No mesmo período, as duas variáveis que pela tese definem a taxa de crescimento caíram: os sócios ativos e os minutos jogados por formados em Xerém.</p>
+    <p class="lede">Entre 2022 e 2025, a receita estrutural do Fluminense (sem transferências nem premiação) mais do que dobrou, e o gasto com pessoas dobrou junto. A torcida engajada, que pela tese define a taxa de crescimento, não acompanhou: os sócios ativos caíram. O patrimônio físico ficou parado.</p>
 
     <figure class="chart" style="margin:0">
       <div class="chart-head">
         <h3>As quatro variáveis, 2022 = 100</h3>
-        <span class="label">Índice · Y e K a preços constantes</span>
+        <span class="label">Índice · Y, K e H a preços constantes</span>
       </div>
       <div class="key">
         <span><i style="background:var(--sY)"></i>Receita estrutural (Y)</span>
-        <span><i style="background:var(--sK)"></i>Capital físico (K)</span>
+        <span><i style="background:var(--sH)"></i>Pessoas (H)</span>
         <span><i style="background:var(--sL)"></i>Sócios ativos (L)</span>
-        <span><i style="background:var(--sH)"></i>Minutos de formados (H)</span>
+        <span><i style="background:var(--sK)"></i>Coisas (K)</span>
       </div>
-      <div class="plot" id="chart-index" role="img" aria-label="Índice 2022 igual a 100. Em 2025: receita estrutural 230, capital físico 139, sócios ativos 88, minutos de formados 42."></div>
-      <figcaption class="cap">Receita e K deflacionados pelo IPCA (dezembro a dezembro). Passe o cursor para ver os valores.</figcaption>
+      <div class="plot" id="chart-index" role="img" aria-label="Índice 2022 igual a 100, a preços constantes. Em 2025: receita estrutural 201, gasto com pessoas 203, sócios ativos 88, patrimônio físico 87."></div>
+      <figcaption class="cap">Receita, K e H deflacionados pelo IPCA (dezembro a dezembro). K = imobilizado. H = remunerações de todo o clube (sem prêmios), direitos de imagem, luvas e amortização dos direitos de atletas. Passe o cursor para ver os valores.</figcaption>
       <details class="data">
         <summary>Ver dados</summary>
         <div class="tablebox">
           <table>
-            <thead><tr><th>Ano</th><th class="n">Receita estrutural (R$ mi nominais)</th><th class="n">K contábil (R$ mi nominais)</th><th class="n">Sócios ativos (média)</th><th class="n">Minutos de formados</th></tr></thead>
+            <thead><tr><th>Ano</th><th class="n">Receita estrutural</th><th class="n">K: imobilizado</th><th class="n">H: gasto com pessoas</th><th class="n">Sócios ativos (média)</th><th class="n">Uso de Xerém (minutos de formados)</th></tr></thead>
             <tbody>
-              <tr><td>2022</td><td class="n">185,0</td><td class="n">379,1</td><td class="n">42.321</td><td class="n">22,2%</td></tr>
-              <tr><td>2023</td><td class="n">270,6</td><td class="n">363,5</td><td class="n">57.596</td><td class="n">19,0%</td></tr>
-              <tr><td>2024</td><td class="n">347,6</td><td class="n">397,5</td><td class="n">50.554</td><td class="n">17,9%</td></tr>
-              <tr><td>2025</td><td class="n">425,2</td><td class="n">528,0</td><td class="n">37.199</td><td class="n">9,2%</td></tr>
+              <tr><td>2022</td><td class="n">185,0</td><td class="n">335,5</td><td class="n">218,7</td><td class="n">42.321</td><td class="n">22,2%</td></tr>
+              <tr><td>2023</td><td class="n">270,6</td><td class="n">332,3</td><td class="n">306,6</td><td class="n">57.596</td><td class="n">19,0%</td></tr>
+              <tr><td>2024</td><td class="n">347,6</td><td class="n">332,0</td><td class="n">368,8</td><td class="n">50.554</td><td class="n">17,9%</td></tr>
+              <tr><td>2025</td><td class="n">425,2</td><td class="n">331,7</td><td class="n">507,0</td><td class="n">37.199</td><td class="n">9,2%</td></tr>
             </tbody>
           </table>
         </div>
+        <p class="cap">Receita, K e H em R$ milhões nominais. H de 2022 inclui R$ 16,4 mi estimados de pessoal da base, que então ia para o ativo e não para a despesa; 2023 usa os valores reapresentados. Os prêmios pagos a atletas (R$ 12,9 mi em 2022; R$ 98,9 mi em 2025) ficam de fora de H, como a premiação fica de fora de Y. O uso de Xerém não entra na conta: está na página <a href="#H">H</a>.</p>
       </details>
     </figure>
 
@@ -549,20 +556,21 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
         <span class="label">Pontos percentuais por ano</span>
       </div>
       <p class="cap">Descontada a inflação, a receita estrutural cresceu em média 23,3% ao ano (taxa logarítmica, linha tracejada). Cada barra vai do mínimo ao máximo das 24 combinações de α e β; o ponto é a mediana.</p>
-      <div class="dec" id="chart-dec" role="img" aria-label="Contributos medianos, em termos reais: capital físico mais 2,3 pontos; formados menos 7,3; sócios menos 1,7; resíduo mais 29,9."></div>
+      <div class="dec" id="chart-dec" role="img" aria-label="Contributos medianos, em termos reais: coisas menos 1,7 pontos; pessoas mais 5,9; sócios menos 1,7; resíduo mais 20,8."></div>
       <details class="data">
         <summary>Ver dados</summary>
         <div class="tablebox">
           <table>
             <thead><tr><th>Termo</th><th class="n">Mínimo</th><th class="n">Mediana</th><th class="n">Máximo</th></tr></thead>
             <tbody>
-              <tr><td>α · g<sub>K</sub> (capital físico)</td><td class="n">+1,6</td><td class="n">+2,3</td><td class="n">+3,0</td></tr>
-              <tr><td>β · g<sub>H</sub> (formados)</td><td class="n">−10,2</td><td class="n">−7,3</td><td class="n">−4,4</td></tr>
+              <tr><td>α · g<sub>K</sub> (coisas)</td><td class="n">−2,2</td><td class="n">−1,7</td><td class="n">−1,2</td></tr>
+              <tr><td>β · g<sub>H</sub> (pessoas)</td><td class="n">+3,5</td><td class="n">+5,9</td><td class="n">+8,2</td></tr>
               <tr><td>(1−α−β) · g<sub>L</sub> (sócios)</td><td class="n">−2,6</td><td class="n">−1,7</td><td class="n">−1,1</td></tr>
-              <tr><td>(1−α−β) · g<sub>A</sub> (resíduo)</td><td class="n">+26,4</td><td class="n">+29,9</td><td class="n">+33,5</td></tr>
+              <tr><td>(1−α−β) · g<sub>A</sub> (resíduo)</td><td class="n">+18,0</td><td class="n">+20,8</td><td class="n">+23,6</td></tr>
             </tbody>
           </table>
         </div>
+        <p class="cap">Taxas reais por ano: Y +23,3%; K −4,8%; H +23,6%; L −4,3%.</p>
       </details>
     </figure>
 
@@ -571,17 +579,22 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
         <span class="label">O que é robusto</span>
         <h3>O sinal</h3>
         <ul class="tight">
-          <li>Descontada a inflação, o capital físico explica entre 7% e 13% do crescimento.</li>
-          <li>Formados e sócios contribuíram negativamente em todas as combinações.</li>
-          <li>O resíduo é positivo nas 24 combinações e nas nove variantes testadas (três medidas de Y, duas de H, duas de L).</li>
+          <li>O gasto com pessoas cresceu ao ritmo da receita e explica entre 15% e 35% do crescimento.</li>
+          <li>Coisas e sócios contribuíram negativamente em todas as combinações: o imobilizado perdeu valor real e os sócios caíram.</li>
+          <li>O resíduo é positivo nas 24 combinações e nas quatro medidas de H testadas (com e sem prêmios, com e sem amortização, com e sem o ajuste de 2022): fica sempre entre 16,5 e 24,4 pontos.</li>
         </ul>
       </div>
       <div>
         <span class="label">O que não é</span>
         <h3>A magnitude do resíduo</h3>
-        <p>Um ganho institucional de 50% a 130% ao ano, já descontada a inflação, não é credível. O resíduo apanha tudo o que K, H e L não medem: o patrocínio, que passou de R$ 33 mi para R$ 132 mi entre 2022 e 2025, os direitos de TV, que quase duplicaram, e a subida de preço do sócio. Parte disso é do mercado inteiro, não do Fluminense.</p>
+        <p>Um ganho institucional de 39% a 78% ao ano, já descontada a inflação, não é credível. O resíduo apanha tudo o que K, H e L não medem: o patrocínio, que passou de R$ 33 mi para R$ 132 mi entre 2022 e 2025, os direitos de TV, que quase duplicaram, e a subida de preço do sócio. Parte disso é do mercado inteiro, não do Fluminense.</p>
+        <p>E a folha sobe quando a receita sobe. A conta mostra que as duas andaram juntas, não que uma causou a outra.</p>
       </div>
     </div>
+
+    <div class="note"><span class="label">A receita estrutural não paga as pessoas</span><p>Em 2025 o Fluminense gastou R$ 507 mi com pessoas, sem contar prêmios, e teve R$ 425 mi de receita estrutural. Em 2022 eram R$ 219 mi e R$ 185 mi. A diferença é coberta por premiações e venda de atletas, que ficam fora de Y.</p></div>
+
+    <div class="note"><span class="label">O que mudou nesta conta · dez/2026</span><p>K passou a contar só coisas e H passou a contar pessoas. Antes, o elenco comprado estava em K, H era a parte dos minutos jogada por formados, e salários e comissão técnica não entravam em lado nenhum. Com a régua antiga, H tirava 7,3 pontos por ano e o resíduo era de 29,9; com a nova, H soma 5,9 e o resíduo é de 20,8.</p><p>A grelha de α e β é a mesma. Com todas as pessoas em H, o teto de 0,35 para β pode ser baixo: com β = 0,50 e α = 0,25, o resíduo cairia para 13,8 pontos.</p></div>
 
     <div class="note"><span class="label">E nos outros clubes?</span><p>A <a href="#comparacao">comparação com Vasco e Palmeiras</a> mostra que parte deste resíduo não é exclusiva do Fluminense.</p></div>
     <p class="label">Evidência: dados de entrada B · resultado C</p>
@@ -592,9 +605,9 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
   <div class="wrap">
     <div class="sec-head">
       <div class="big v">≈</div>
-      <div class="meta"><span class="label">Comparação · 2023→2025</span><h2>A mesma régua para quatro clubes</h2></div>
+      <div class="meta"><span class="label">Comparação · 2023→2025</span><h2>A mesma régua para três clubes</h2></div>
     </div>
-    <p class="lede">Mesmas definições, mesmos anos, balanços oficiais de cada clube. A janela começa em 2023 porque é o primeiro ano completo da Vasco SAF. Valores descontados da inflação (IPCA de 9,3% no período).</p>
+    <p class="lede">Mesmas definições, mesmos anos, balanços oficiais de cada clube. A janela começa em 2023 porque é o primeiro ano completo da Vasco SAF. Valores descontados da inflação (IPCA de 9,3% no período). O Athletico aparece só nas tabelas: falta ler a folha de 2023.</p>
 
     <figure class="chart" style="margin:0">
       <div class="chart-head">
@@ -602,27 +615,28 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
         <span class="label">Pontos percentuais por ano, reais · mediana</span>
       </div>
       <div class="key">
-        <span><i style="background:var(--sK)"></i>Capital físico (K)</span>
+        <span><i style="background:var(--sK)"></i>Coisas (K)</span>
+        <span><i style="background:var(--sH)"></i>Pessoas (H)</span>
         <span><i style="background:var(--sL)"></i>Público (L)</span>
         <span><i style="background:var(--sA)"></i>Resíduo (A)</span>
         <span><i style="background:none;border-top:2px dashed var(--sY);height:0"></i>Crescimento total</span>
       </div>
-      <div class="dec" id="chart-comp" role="img" aria-label="Em termos reais. Fluminense: crescimento de 18,2 pontos por ano, resíduo 17,9. Vasco: 23,2 e resíduo 20,7. Palmeiras: 6,2 e resíduo menos 2,2. Athletico: menos 11,6 e resíduo menos 9,0."></div>
-      <figcaption class="cap">Modelo comum sem H: g<sub>Y</sub> = α·g<sub>K</sub> + (1−α)·(g<sub>A</sub> + g<sub>L</sub>), com α de 0,25 a 0,45, sem H para incluir o Athletico (ver tabela de formados abaixo). L = média de público como mandante na Série A (Athletico 2025: todas as competições, na Série B). Valores nominais.</figcaption>
+      <div class="dec" id="chart-comp" role="img" aria-label="Em termos reais, por ano. Fluminense: crescimento de 18,2 pontos, pessoas 5,1, resíduo 18,4. Vasco: 23,2, pessoas 6,4, resíduo 17,2. Palmeiras: 6,2, pessoas 5,1, resíduo 0,5."></div>
+      <figcaption class="cap">g<sub>Y</sub> = α·g<sub>K</sub> + β·g<sub>H</sub> + (1−α−β)·(g<sub>A</sub> + g<sub>L</sub>), com α de 0,25 a 0,45 e β de 0,15 a 0,35; as barras mostram a mediana. K = imobilizado. H = pessoal e encargos, direitos de imagem e amortização dos direitos de atletas, de todo o clube e com os prêmios pagos, porque Vasco e Palmeiras não os separam. L = média de público como mandante na Série A.</figcaption>
       <details class="data">
         <summary>Ver dados</summary>
         <div class="tablebox">
           <table>
-            <thead><tr><th>Clube</th><th class="n">Receita estrutural 2023</th><th class="n">2025</th><th class="n">K 2023</th><th class="n">K 2025</th><th class="n">Público 2023</th><th class="n">Público 2025</th><th class="n">Resíduo real (intervalo)</th></tr></thead>
+            <thead><tr><th>Clube</th><th class="n">Receita estrutural 2023</th><th class="n">2025</th><th class="n">K 2023</th><th class="n">K 2025</th><th class="n">H 2023</th><th class="n">H 2025</th><th class="n">Público 2023</th><th class="n">Público 2025</th><th class="n">Resíduo real (intervalo)</th></tr></thead>
             <tbody>
-              <tr><td>Fluminense</td><td class="n">270,6</td><td class="n">425,2</td><td class="n">412,1</td><td class="n">638,5</td><td class="n">32.009</td><td class="n">26.724</td><td class="n">+15,3 a +20,6</td></tr>
-              <tr><td>Vasco SAF</td><td class="n">218,8</td><td class="n">380,5</td><td class="n">147,6</td><td class="n">191,8</td><td class="n">21.798</td><td class="n">21.471</td><td class="n">+19,7 a +21,6</td></tr>
-              <tr><td>Palmeiras</td><td class="n">572,3</td><td class="n">707,3</td><td class="n">1.071,8</td><td class="n">1.718,8</td><td class="n">33.167</td><td class="n">34.935</td><td class="n">−3,9 a −0,6</td></tr>
-              <tr><td>Athletico</td><td class="n">252,4</td><td class="n">218,6</td><td class="n">1.007,2</td><td class="n">1.146,9</td><td class="n">21.572</td><td class="n">19.471</td><td class="n">−9,7 a −8,3</td></tr>
+              <tr><td>Fluminense</td><td class="n">270,6</td><td class="n">425,2</td><td class="n">332,3</td><td class="n">331,7</td><td class="n">370,0</td><td class="n">605,9</td><td class="n">32.009</td><td class="n">26.724</td><td class="n">+15,1 a +21,7</td></tr>
+              <tr><td>Vasco SAF</td><td class="n">218,8</td><td class="n">380,5</td><td class="n">27,8</td><td class="n">30,3</td><td class="n">240,7</td><td class="n">440,2</td><td class="n">21.798</td><td class="n">21.471</td><td class="n">+14,5 a +19,9</td></tr>
+              <tr><td>Palmeiras</td><td class="n">572,3</td><td class="n">707,3</td><td class="n">701,1</td><td class="n">747,2</td><td class="n">526,5</td><td class="n">867,8</td><td class="n">33.167</td><td class="n">34.935</td><td class="n">−1,8 a +2,6</td></tr>
+              <tr><td>Athletico</td><td class="n">252,4</td><td class="n">218,6</td><td class="n">por ler</td><td class="n">913,1</td><td class="n">por ler</td><td class="n">227,3</td><td class="n">21.572</td><td class="n">19.471</td><td class="n">—</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="cap">Receita e K em R$ milhões nominais; o resíduo usa valores reais. K = imobilizado + intangível total. Receita estrutural = receita total sem transferências, solidariedade e premiação. No Athletico de 2023 também sem os R$ 210,6 mi da venda de 20% dos direitos de TV à liga (receita não recorrente).</p>
+        <p class="cap">Receita, K e H em R$ milhões nominais; o resíduo usa valores reais. Receita estrutural = receita total sem transferências, solidariedade e premiação. No Athletico de 2023 também sem os R$ 210,6 mi da venda de 20% dos direitos de TV à liga. Crescimento real de H por ano: Fluminense +20,2%, Vasco +25,7%, Palmeiras +20,5%. O Palmeiras não reapresentou 2023 depois da mudança da norma contábil: o pessoal da base passa de R$ 10,5 mi em 2023 para R$ 29,6 mi em 2024. Se essa diferença for só contábil, o resíduo do Palmeiras fica entre −1,1 e +2,9. Vasco 2025: balanço com ressalva do auditor. Athletico: imobilizado consolidado, com a arena.</p>
       </details>
     </figure>
 
@@ -636,45 +650,46 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
           <tr><td>Bilheteria</td><td class="n">+11%</td><td class="n">+96%</td><td class="n">+7%</td><td class="n">−21%</td></tr>
           <tr><td>Público médio</td><td class="n">−17%</td><td class="n">−2%</td><td class="n">+5%</td><td class="n">−10%</td></tr>
           <tr><td><b>Receita estrutural</b></td><td class="n"><b>+57%</b></td><td class="n"><b>+74%</b></td><td class="n"><b>+24%</b></td><td class="n"><b>−13%</b></td></tr>
+          <tr><td>Gasto com pessoas (H)</td><td class="n">+64%</td><td class="n">+83%</td><td class="n">+65%</td><td class="n">por ler</td></tr>
         </tbody>
       </table>
     </div>
 
     <figure class="chart" style="margin:0">
       <div class="chart-head">
-        <h3>Formados no clube: parte dos minutos na Série A</h3>
+        <h3>Uso da formação: parte dos minutos na Série A jogada por formados</h3>
         <span class="label">Mesma regra para os quatro clubes</span>
       </div>
       <div class="tablebox">
         <table>
-          <thead><tr><th>Clube</th><th class="n">2023</th><th class="n">2025</th><th class="n">Contributo de H, p.p./ano</th><th class="n">Resíduo real com H</th></tr></thead>
+          <thead><tr><th>Clube</th><th class="n">2023</th><th class="n">2025</th></tr></thead>
           <tbody>
-            <tr><td>Fluminense</td><td class="n">19,0–21,5%</td><td class="n">9,2–10,2%</td><td class="n">−13,0 a −5,4</td><td class="n">+19,3 a +30,4</td></tr>
-            <tr><td>Vasco SAF</td><td class="n">12,4–18,7%</td><td class="n">11,1–14,2%</td><td class="n">−4,8 a −0,8</td><td class="n">+20,5 a +26,2</td></tr>
-            <tr><td>Palmeiras</td><td class="n">11,4–16,8%</td><td class="n">4,7–7,8%</td><td class="n">−15,5 a −5,8</td><td class="n">+2,2 a +15,8</td></tr>
-            <tr><td>Athletico</td><td class="n">7,9–18,0%</td><td class="n">sem dados (Série B)</td><td class="n">—</td><td class="n">—</td></tr>
+            <tr><td>Fluminense</td><td class="n">19,0–21,5%</td><td class="n">9,2–10,2%</td></tr>
+            <tr><td>Vasco SAF</td><td class="n">12,4–18,7%</td><td class="n">11,1–14,2%</td></tr>
+            <tr><td>Palmeiras</td><td class="n">11,4–16,8%</td><td class="n">4,7–7,8%</td></tr>
+            <tr><td>Athletico</td><td class="n">7,9–18,0%</td><td class="n">sem dados (Série B)</td></tr>
           </tbody>
         </table>
       </div>
-      <figcaption class="cap">Formado = passou pela base do clube e estreou como profissional nele, sem ter saído antes em definitivo. Formados que fizeram carreira fora e voltaram (Thiago Silva, Coutinho, Fernandinho) ficam de fora. O intervalo vai dos formados verificados um a um até esses mais os jovens prováveis formados ainda não verificados. Minutos: FBref. Modelo com H: α de 0,25 a 0,45, β de 0,15 a 0,35.</figcaption>
+      <figcaption class="cap">Indicador de uso, fora da conta do crescimento. Formado = passou pela base do clube e estreou como profissional nele, sem ter saído antes em definitivo. Formados que fizeram carreira fora e voltaram (Thiago Silva, Coutinho, Fernandinho) ficam de fora. O intervalo vai dos formados verificados um a um até esses mais os jovens prováveis formados ainda não verificados. Minutos: FBref.</figcaption>
     </figure>
 
     <div class="two">
       <div>
         <span class="label">O que a comparação mostra</span>
         <h3>O resíduo é de mercado e de divisão, em boa parte</h3>
-        <p>Vasco e Fluminense têm resíduos quase iguais. Os dois estão no mesmo bloco comercial do Brasileirão (Futebol Forte União) e os dois tiveram saltos parecidos de TV e patrocínio. O Athletico está no mesmo bloco, mas caiu para a Série B em 2025: a receita de TV caiu 77% e o resíduo ficou negativo. O resíduo apanha, portanto, o contrato coletivo e a divisão em que o clube joga, não só a gestão.</p>
-        <p>O Palmeiras, no outro bloco e já com uma receita muito mais alta, cresceu menos e explica quase tudo com capital. É o padrão de convergência do capítulo 4.4: quem parte de mais longe do seu estado estacionário cresce mais depressa.</p>
+        <p>Os três clubes aumentaram o gasto com pessoas a ritmos parecidos, de 20% a 26% ao ano acima da inflação. A diferença está no que sobra. Fluminense e Vasco ficam com resíduos quase iguais. Os dois estão no mesmo bloco comercial do Brasileirão (Futebol Forte União) e os dois tiveram saltos parecidos de TV e patrocínio. No Palmeiras, do outro bloco e já com uma receita muito mais alta, o resíduo fica perto de zero: o que cresceu explica-se pelo gasto com pessoas e pelo público.</p>
+        <p>O Athletico está no bloco de Fluminense e Vasco, mas caiu para a Série B em 2025 e a receita de TV caiu 77%. O resíduo apanha, portanto, o contrato coletivo e a divisão em que o clube joga, não só a gestão.</p>
       </div>
       <div>
         <span class="label">O que é próprio do Fluminense</span>
-        <h3>A torcida caiu; a formação caiu com o Palmeiras</h3>
-        <p>O público médio do Fluminense na Série A caiu 17% e a receita de sócio quase não mexeu. No Vasco, a bilheteria quase duplicou e a receita de sócio subiu 46%; no Palmeiras, o público cresceu. O Athletico também perdeu público, mas desceu de divisão. Entre os clubes que ficaram na Série A, o Fluminense é o único em que L tirou crescimento, cerca de 6 pontos por ano.</p>
+        <h3>A torcida caiu; o uso de Xerém caiu com o Palmeiras</h3>
+        <p>O público médio do Fluminense na Série A caiu 17% e a receita de sócio quase não mexeu. No Vasco, a bilheteria quase duplicou e a receita de sócio subiu 46%; no Palmeiras, o público cresceu. Entre os três, o Fluminense é o único em que L tirou crescimento de forma visível, entre 2 e 5 pontos por ano.</p>
         <p>A queda dos minutos de formados não é só do Fluminense: o Palmeiras também os reduziu para menos de metade, depois de vender Endrick e Estêvão. O Vasco manteve-os, com Rayan e Cauan Barros como titulares.</p>
       </div>
     </div>
 
-    <div class="pending"><span class="label">Por fechar</span><p>Minutos de formados do Athletico em 2025 (o FBref não cobre a Série B). O Botafogo fica de fora: o crescimento recente foi financiado pelo acionista e por um grupo de vários clubes, o que não se compara com clubes que crescem com receita própria.</p></div>
+    <div class="pending"><span class="label">Por fechar</span><p>Athletico: a folha e o imobilizado de 2023 estão em páginas digitalizadas do balanço e não foram lidos, por isso o clube saiu da decomposição. Na conta anterior, sem pessoas, o resíduo dele era de −9,7 a −8,3. Faltam também os minutos de formados do Athletico em 2025 (o FBref não cobre a Série B). O Botafogo fica de fora: o crescimento recente foi financiado pelo acionista e por um grupo de vários clubes, o que não se compara com clubes que crescem com receita própria.</p></div>
     <p class="label">Evidência: dados de entrada B (balanços auditados, CBF) · resultado C</p>
   </div>
 </section>
@@ -754,9 +769,9 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
   <div class="wrap">
     <div class="sec-head">
       <div class="big">K</div>
-      <div class="meta"><span class="label">Capital físico · taxa s<sub>K</sub></span><h2>Estrutura e elenco</h2></div>
+      <div class="meta"><span class="label">Capital físico · taxa s<sub>K</sub></span><h2>Estádio, sede e CT</h2></div>
     </div>
-    <p class="lede">Mais K sobe o nível do clube, com rendimentos decrescentes. Entre 2022 e 2025, já descontada a inflação, explicou entre 1,6 e 3,0 pontos por ano do crescimento da receita.</p>
+    <p class="lede">Mais K sobe o nível do clube, com rendimentos decrescentes. Entre 2022 e 2025 o patrimônio físico do Fluminense não cresceu: descontada a inflação, encolheu 4,8% ao ano e tirou entre 1,2 e 2,2 pontos por ano do crescimento da receita. O Maracanã, onde o time joga, é concessão e não está no balanço. O elenco comprado passou a contar em <a href="#H">H</a>, com as outras pessoas.</p>
     <div class="rel">
       <span class="label">Artigos relacionados</span>
       <a class="artlink" href="#artigo-01"><b>Artigo 01 · Laranjeiras com 12 mil: o campo que desce 3 metros</b><span>Os borderôs dos jogos pequenos, o ingresso mínimo de R$ 50, o sócio de prioridade, seis princípios de economia e o veredito.</span></a>
@@ -764,8 +779,8 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
     </div>
     <div class="kpis">
       <div class="kpi"><span class="label">Imobilizado · 2025</span><span class="v">R$ 331,7 <small>mi</small></span><span class="d">R$ 346,1 mi em 2019: quase constante</span></div>
-      <div class="kpi"><span class="label">Intangível de atletas · 2025</span><span class="v">R$ 196,3 <small>mi</small></span><span class="d">R$ 65,5 mi em 2024</span></div>
-      <div class="kpi"><span class="label">Contratações / receita</span><span class="v">21%</span><span class="d">Em 2025; 4% em 2019</span></div>
+      <div class="kpi"><span class="label">Sede das Laranjeiras · 2025</span><span class="v">R$ 302,4 <small>mi</small></span><span class="d">91% do imobilizado; R$ 152 mi são terreno</span></div>
+      <div class="kpi"><span class="label">CT e Xerém · 2025</span><span class="v">R$ 29,4 <small>mi</small></span><span class="d">CT da Barra R$ 25,9 mi; Xerém R$ 3,4 mi</span></div>
     </div>
     <div class="ideas">
       <article class="idea">
@@ -795,14 +810,36 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
   <div class="wrap">
     <div class="sec-head">
       <div class="big">H</div>
-      <div class="meta"><span class="label">Capital humano · taxa s<sub>H</sub></span><h2>Xerém e formação</h2></div>
+      <div class="meta"><span class="label">Capital humano · taxa s<sub>H</sub></span><h2>Pessoas: elenco, comissão técnica e Xerém</h2></div>
     </div>
-    <p class="lede">O capital que o clube produz em vez de comprar. Desde 2024 já não aparece no balanço, por isso é medido pelo uso: a parte dos minutos na Série A jogada por formados no clube.</p>
+    <p class="lede">H é quem trabalha no clube: jogadores comprados e formados, comissão técnica e funcionários. Mede-se pelo que o clube gasta com eles por ano. Xerém é a parte de H que o clube produz em vez de comprar. Desde 2024 já não aparece no balanço, por isso mede-se pelo uso: a parte dos minutos na Série A jogada por formados.</p>
     <div class="kpis">
+      <div class="kpi"><span class="label">Gasto com pessoas · 2025</span><span class="v">R$ 507,0 <small>mi</small></span><span class="d">R$ 218,7 mi em 2022; sem prêmios</span></div>
+      <div class="kpi"><span class="label">Direitos de atletas · 2025</span><span class="v">R$ 196,3 <small>mi</small></span><span class="d">Saldo no balanço; R$ 65,5 mi em 2024</span></div>
+      <div class="kpi"><span class="label">Contratações / receita</span><span class="v">21%</span><span class="d">Em 2025; 4% em 2019</span></div>
       <div class="kpi"><span class="label">Minutos de formados · 2025</span><span class="v">9,2%</span><span class="d">32,1% em 2021</span></div>
       <div class="kpi"><span class="label">Com regressos</span><span class="v">15,0%</span><span class="d">Inclui Thiago Silva e outros formados que voltaram</span></div>
       <div class="kpi"><span class="label">Investimento na base / receita</span><span class="v">6–8%</span><span class="d">2019 a 2023, último ano registado</span></div>
     </div>
+
+    <figure class="chart" style="margin:0">
+      <div class="chart-head">
+        <h3>Gasto com pessoas, 2022 a 2025</h3>
+        <span class="label">R$ milhões nominais</span>
+      </div>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th>Ano</th><th class="n">Remunerações, imagem e luvas</th><th class="n">Amortização dos direitos de atletas</th><th class="n">H: total</th><th class="n">Prêmios pagos (fora de H)</th></tr></thead>
+          <tbody>
+            <tr><td>2022</td><td class="n">212,2</td><td class="n">6,4</td><td class="n">218,7</td><td class="n">12,9</td></tr>
+            <tr><td>2023</td><td class="n">286,3</td><td class="n">20,3</td><td class="n">306,6</td><td class="n">63,4</td></tr>
+            <tr><td>2024</td><td class="n">354,3</td><td class="n">14,5</td><td class="n">368,8</td><td class="n">16,9</td></tr>
+            <tr><td>2025</td><td class="n">422,8</td><td class="n">84,2</td><td class="n">507,0</td><td class="n">98,9</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption class="cap">Remunerações de atletas e de todos os funcionários do clube, com encargos: o balanço não separa o futebol. 2022 inclui R$ 16,4 mi estimados de pessoal da base, que então ia para o ativo; 2023 usa os valores reapresentados. Fonte: notas de remunerações e de intangível das demonstrações financeiras de 2022 a 2025.</figcaption>
+    </figure>
 
     <figure class="chart" style="margin:0">
       <div class="chart-head">
@@ -831,6 +868,12 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
       <article class="idea">
         <div class="top"><h3>Reter mais um ciclo</h3><i class="ev B" title="Nível B">B</i></div>
         <p>Vender cedo reduz H antes de render títulos. Atua sobre δ<sub>H</sub>.</p>
+        <p class="case"><b>Casos:</b> a definir.</p>
+        <p class="ref todo">Por encontrar</p>
+      </article>
+      <article class="idea">
+        <div class="top"><h3>Comissão técnica e staff estáveis</h3><i class="ev C" title="Nível C">C</i></div>
+        <p>O que um treinador, um analista ou um preparador sabe sai do clube com ele. Trocar menos reduz δ<sub>H</sub>. Registrar métodos e dados transforma parte desse saber em A, que fica.</p>
         <p class="case"><b>Casos:</b> a definir.</p>
         <p class="ref todo">Por encontrar</p>
       </article>
@@ -871,7 +914,7 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
       </article>
       <article class="idea">
         <div class="top"><h3>Governança e estabilidade</h3><i class="ev B" title="Nível B">B</i></div>
-        <p>Trocas frequentes de gestão e treinador destroem conhecimento acumulado.</p>
+        <p>Trocas frequentes de gestão destroem os métodos e processos que deviam ficar no clube. O que sai com o treinador é H.</p>
         <p class="case"><b>Casos:</b> a definir.</p>
         <p class="ref todo">Por encontrar</p>
       </article>
@@ -888,7 +931,8 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
     <p class="lede">Reduzir δ tem o mesmo efeito no nível de estado estacionário que aumentar o investimento, e costuma custar menos.</p>
     <div class="kpis">
       <div class="kpi"><span class="label">Amortização de atletas · 2025</span><span class="v">R$ 84,2 <small>mi</small></span><span class="d">R$ 14,5 mi em 2024</span></div>
-      <div class="kpi"><span class="label">δ dos atletas, 2019–2025</span><span class="v">0,18–0,49</span><span class="d">Amortização sobre o saldo médio do intangível</span></div>
+      <div class="kpi"><span class="label">δ<sub>H</sub> dos atletas comprados, 2019–2025</span><span class="v">0,18–0,49</span><span class="d">Amortização sobre o saldo médio do intangível</span></div>
+      <div class="kpi"><span class="label">δ<sub>K</sub> do imobilizado · 2025</span><span class="v">1,4%</span><span class="d">Depreciação de R$ 4,6 mi sobre R$ 332 mi</span></div>
     </div>
     <div class="ideas">
       <article class="idea">
@@ -2290,7 +2334,7 @@ table.cost.fit{min-width:0}
       <div>
         <span class="label">Dados usados</span>
         <ul class="tight">
-          <li>Demonstrações financeiras auditadas 2019–2025 (Y, K, δ, investimento na base até 2023).</li>
+          <li>Demonstrações financeiras auditadas 2019–2025 (Y, K, H, δ, investimento na base até 2023).</li>
           <li>146 borderôs da FERJ, 2019–2026 (público e receita por jogo).</li>
           <li>Sócios Futebol ativos e inativos, nov/2021 a ago/2026.</li>
           <li>Minutos por jogador na Série A 2021 a 2025 (Fluminense) e 2023 e 2025 (Vasco, Palmeiras, Athletico), com a origem de cada jogador verificada.</li>
@@ -2302,13 +2346,15 @@ table.cost.fit{min-width:0}
         <span class="label">Limites atuais</span>
         <ul class="tight">
           <li>Decomposições em termos reais, deflacionadas pelo IPCA de dezembro a dezembro; tabelas de variação em valores nominais.</li>
-          <li>K em valor contábil, que subavalia o elenco.</li>
+          <li>K é o imobilizado em valor contábil: 91% é a sede das Laranjeiras, e o Maracanã, que é concessão, não entra.</li>
+          <li>H é o gasto anual com pessoas de todo o clube, porque o balanço não separa o futebol. Sobe quando os salários do mercado sobem e quando a receita sobe.</li>
+          <li>Athletico fora da decomposição: folha e imobilizado de 2023 por ler.</li>
           <li>Entre 10% e 30% dos minutos por temporada são de jogadores classificados como não formados sem verificação individual. Athletico sem minutos em 2025 (Série B).</li>
           <li>Sócios só a partir de novembro de 2021.</li>
         </ul>
       </div>
     </div>
-    <div class="pending"><span class="label">Por montar</span><p>Minutos de formados do Athletico na Série B de 2025. Verificação individual dos jogadores ainda marcados como prováveis formados.</p></div>
+    <div class="pending"><span class="label">Por montar</span><p>Folha e imobilizado do Athletico em 2023. Minutos de formados do Athletico na Série B de 2025. Verificação individual dos jogadores ainda marcados como prováveis formados.</p></div>
     <div class="fontes">
     <span class="label">Base teórica</span>
       <p>Crescimento Económico: uma abordagem moderna e novas tendências, cap. 4.2 (modelo neoclássico com capital humano) e 4.3 (contabilidade do crescimento).</p>
@@ -2449,10 +2495,10 @@ table.cost.fit{min-width:0}
   /* 1. Índice 2022 = 100 */
   var anos=['2022','2023','2024','2025'];
   var idx=[
-    {name:'Receita estrutural',short:'Receita',color:'--sY',values:[100,139.7,171.3,201.0]},
-    {name:'Capital físico (K)',short:'K',color:'--sK',values:[100,91.7,95.6,121.8]},
-    {name:'Sócios ativos (L)',short:'Sócios',color:'--sL',values:[100,136.1,119.5,87.9],dy:-4},
-    {name:'Minutos de formados (H)',short:'Formados',color:'--sH',values:[100,85.6,80.9,41.7]}
+    {name:'Receita estrutural (Y)',short:'Receita',color:'--sY',values:[100,139.7,171.3,201.0],dy:12},
+    {name:'Pessoas (H)',short:'Pessoas',color:'--sH',values:[100,134.0,153.8,202.7],dy:-22},
+    {name:'Sócios ativos (L)',short:'Sócios',color:'--sL',values:[100,136.1,119.5,87.9],dy:-22},
+    {name:'Coisas (K)',short:'Coisas',color:'--sK',values:[100,94.7,90.2,86.5],dy:12}
   ];
   lineChart(document.getElementById('chart-index'),{
     x:anos,series:idx,yMin:0,yMax:250,yTicks:[0,50,100,150,200,250],base:100,
@@ -2479,10 +2525,10 @@ table.cost.fit{min-width:0}
   var dec=document.getElementById('chart-dec');
   var lo=-15,hi=40, pos=function(v){return ((v-lo)/(hi-lo)*100)+'%';};
   var rows=[
-    {t:'Capital físico',s:'α · gK',c:'--sK',min:1.6,med:2.3,max:3.0},
-    {t:'Formados em Xerém',s:'β · gH',c:'--sH',min:-10.2,med:-7.3,max:-4.4},
+    {t:'Coisas',s:'α · gK',c:'--sK',min:-2.2,med:-1.7,max:-1.2},
+    {t:'Pessoas',s:'β · gH',c:'--sH',min:3.5,med:5.9,max:8.2},
     {t:'Sócios ativos',s:'(1−α−β) · gL',c:'--sL',min:-2.6,med:-1.7,max:-1.1},
-    {t:'Resíduo (A)',s:'(1−α−β) · gA',c:'--sA',min:26.4,med:29.9,max:33.5}
+    {t:'Resíduo (A)',s:'(1−α−β) · gA',c:'--sA',min:18.0,med:20.8,max:23.6}
   ];
   function f1(v){return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1).replace('.',',');}
   rows.forEach(function(r){
@@ -2510,13 +2556,12 @@ table.cost.fit{min-width:0}
   var cmp=document.getElementById('chart-comp');
   var clo=-20,chi=30,cpos=function(v){return ((v-clo)/(chi-clo)*100);};
   [
-    {c:'Fluminense',gy:18.2,k:6.1,l:-5.9,a:17.9,ar:'15,3 a 20,6'},
-    {c:'Vasco SAF',gy:23.2,k:3.0,l:-0.5,a:20.7,ar:'19,7 a 21,6'},
-    {c:'Palmeiras',gy:6.2,k:6.7,l:1.7,a:-2.2,ar:'−3,9 a −0,6'},
-    {c:'Athletico',gy:-11.6,k:0.7,l:-3.3,a:-9.0,ar:'−9,7 a −8,3'}
+    {c:'Fluminense',gy:18.2,k:-1.6,h:5.1,l:-3.6,a:18.4,ar:'+15,1 a +21,7'},
+    {c:'Vasco SAF',gy:23.2,k:-0.1,h:6.4,l:-0.3,a:17.2,ar:'+14,5 a +19,9'},
+    {c:'Palmeiras',gy:6.2,k:-0.4,h:5.1,l:1.0,a:0.5,ar:'−1,8 a +2,6'}
   ].forEach(function(r){
     var segs=[], pos=0, neg=0;
-    [['K','--sK',r.k],['L','--sL',r.l],['A','--sA',r.a]].forEach(function(s){
+    [['K','--sK',r.k],['H','--sH',r.h],['L','--sL',r.l],['A','--sA',r.a]].forEach(function(s){
       var v=s[2]; if(v>=0){segs.push({n:s[0],c:s[1],from:pos,to:pos+v,v:v});pos+=v;} else {segs.push({n:s[0],c:s[1],from:neg+v,to:neg,v:v});neg+=v;}
     });
     var row=document.createElement('div'); row.className='dec-row';
@@ -2527,7 +2572,7 @@ table.cost.fit{min-width:0}
     });
     html+='<div class="dec-gy" style="left:'+cpos(r.gy)+'%"></div><div class="dec-hit" tabindex="0"></div></div><div class="val">'+f1(r.a)+'</div>';
     row.innerHTML=html; cmp.appendChild(row);
-    var hit=row.querySelector('.dec-hit'), txt=r.c+' · 2023→2025\ncrescimento '+f1(r.gy)+' p.p./ano\nK '+f1(r.k)+' · L '+f1(r.l)+' · A '+f1(r.a)+'\nresíduo entre '+r.ar;
+    var hit=row.querySelector('.dec-hit'), txt=r.c+' · 2023→2025\ncrescimento '+f1(r.gy)+' p.p./ano\nK '+f1(r.k)+' · H '+f1(r.h)+' · L '+f1(r.l)+' · A '+f1(r.a)+'\nresíduo entre '+r.ar;
     hit.addEventListener('pointermove',function(e){showTip(txt,e.clientX,e.clientY);});
     hit.addEventListener('pointerleave',hideTip);
     hit.addEventListener('focus',function(){var b=hit.getBoundingClientRect();showTip(txt,b.left+b.width/2,b.top);});
