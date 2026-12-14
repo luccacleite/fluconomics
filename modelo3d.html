@@ -80,6 +80,10 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
       <button data-v="campo">Campo</button>
       <button id="fs" aria-pressed="false">⛶ Tela cheia</button>
       <button id="fp" aria-pressed="false">🚶 Primeira pessoa</button>
+      <button class="fpo" data-s="estadio" aria-pressed="true">Estádio</button>
+      <button class="fpo" data-s="bar" aria-pressed="false">Bar</button>
+      <button class="fpo" data-s="sede" aria-pressed="false">Sede social</button>
+      <button class="fpo opt" id="av" aria-pressed="false">Boneco</button>
     </div>
     <p class="note">Arraste para rodar · dois dedos ou roda do rato para aproximar · modelo esquemático, valores estimados · cada boneco é um torcedor.</p>
   </div>
@@ -110,7 +114,14 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #docv img{width:min(900px,100%);height:auto;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.5)}
 #fpmsg{position:fixed;left:50%;top:14%;transform:translateX(-50%);z-index:6;background:#e8c81e;color:#1a1a1a;font:700 15px system-ui,sans-serif;padding:10px 16px;border-radius:10px;max-width:86vw;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 #fptoast{position:fixed;left:50%;bottom:26%;transform:translateX(-50%);z-index:6;background:rgba(20,24,28,.88);color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:10px;max-width:80vw;text-align:center}
-#pad #beer{min-width:190px}
+#pad #beer{min-width:150px}
+/* ---- em primeira pessoa: painéis mais transparentes; as vistas dão lugar aos pontos de partida (Estádio, Bar, Sede social) e à opção do boneco */
+.fpo{display:none}
+body.fpon{--card:rgba(255,255,255,.42)}
+@media (prefers-color-scheme:dark){body.fpon{--card:rgba(28,31,35,.38)}}
+body.fpon .card{backdrop-filter:blur(2px);border-color:transparent}
+body.fpon .bot .fpo{display:inline-flex}
+body.fpon .bot [data-v],body.fpon .bot .note{display:none}
 /* ---- telemóvel e tablet (ecrã de toque): em primeira pessoa somem os painéis; fica um manípulo à esquerda, os botões de ação à direita e "Sair" em cima */
 #fpx,#joy{display:none}
 body.touch .top button,body.touch .bot button{font-size:13px;padding:8px 11px}
@@ -120,7 +131,10 @@ body.touch .bot .card .note{display:none}
 body.touch .card .min{width:32px;height:32px;font-size:18px}
 body.touch .top .card,body.touch .bot .card{padding-right:46px}
 body.touch .top{top:calc(10px + env(safe-area-inset-top))} body.touch .bot{bottom:calc(10px + env(safe-area-inset-bottom))}
-body.touch.fpon .top,body.touch.fpon .bot{display:none}
+body.touch.fpon .top{display:none}
+body.touch.fpon .bot{bottom:auto;top:calc(12px + env(safe-area-inset-top));right:110px}
+body.touch.fpon .bot .card{padding:5px 6px} body.touch.fpon .bot .min,body.touch.fpon .bot #fs,body.touch.fpon .bot #fp{display:none}
+body.touch.fpon .bot button{font-size:12.5px;padding:7px 9px}
 body.touch.fpon #fpx{display:block;position:fixed;z-index:7;right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(255,255,255,.4);background:rgba(20,24,28,.72);color:#fff;font:600 15px system-ui,sans-serif}
 body.touch.fpon #joy{display:block;position:fixed;z-index:6;left:calc(18px + env(safe-area-inset-left));bottom:calc(22px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(20,24,28,.38);border:2px solid rgba(255,255,255,.45);touch-action:none;user-select:none;-webkit-user-select:none}
 #joy i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.82);box-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:none}
@@ -135,18 +149,18 @@ body.touch #pad #hooprow{background:rgba(20,24,28,.72);border-radius:16px;paddin
 body.touch #pad #beer,body.touch #pad #shoot{min-width:0;width:100%}
 body.touch #fptoast{bottom:auto;top:calc(70px + env(safe-area-inset-top))}
 body.touch #fpmsg{top:calc(70px + env(safe-area-inset-top))}
-#pad #hooprow{align-items:center;flex-wrap:wrap;max-width:240px}
-#pad #shoot{min-width:150px}
+#pad #hooprow{align-items:center;flex-wrap:wrap;max-width:176px}
+#pad #shoot{min-width:110px}
 #pad #pts{font-weight:700;min-width:60px;text-align:center}
 #pw{position:relative;flex:0 0 100%;height:12px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden;order:3}
 #pwz{position:absolute;top:0;bottom:0;background:#2fbf6b}
 #pwv{position:absolute;top:0;bottom:0;left:0;width:3px;background:#fff}
 #pad .row[hidden]{display:none}
-#pad{position:fixed;right:12px;bottom:12px;z-index:6;background:rgba(20,24,28,.82);color:#fff;border-radius:14px;padding:10px;font:13px system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
-#pad .row{display:flex;gap:6px;justify-content:center;margin-bottom:6px}
-#pad button{min-width:58px;height:48px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer;touch-action:none}
+#pad{position:fixed;right:12px;bottom:12px;z-index:6;background:rgba(20,24,28,.42);color:#fff;border-radius:12px;padding:7px;font:13px system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#pad .row{display:flex;gap:4px;justify-content:center;margin-bottom:4px}
+#pad button{min-width:40px;height:32px;padding:0 8px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:600 12.5px system-ui,sans-serif;cursor:pointer;touch-action:none}
 #pad button:active,#pad button.on{background:rgba(255,255,255,.34)}
-#pad p{margin:2px 0 0;max-width:230px;font-size:11.5px;line-height:1.35;opacity:.85;text-align:center}
+#pad p{margin:2px 0 0;max-width:176px;font-size:9.5px;line-height:1.3;opacity:.8;text-align:center}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -700,9 +714,14 @@ function fpSet(v){FP.on=v;document.body.classList.toggle('fpon',v);FP.joy=null;d
  if(!v){document.getElementById('fptoast').hidden=true;if(BEER.cup)BEER.cup.visible=false;}else if(BEER.cup&&BEER.sips)BEER.cup.visible=true;
  if(!v){SEC.st='idle';SEC.T=null;document.getElementById('fpmsg').hidden=true;for(const g of SEC.g){g.visible=false;g.userData.x=g.userData.h[0];g.userData.y=g.userData.h[1]}}
  if(v){FP.sv=[cam.position.clone(),ctl.target.clone()];FP.p.set(-47.2,-12,7);FP.yaw=1.2;FP.pit=-0.1;FP.k={};FP.cd=undefined;cam.near=0.15;cam.fov=58;cam.updateProjectionMatrix();const g=fpGround(8.6);   // começa na bancada do Palácio, andar de cima, primeiras filas, virado para o gol do lado Sul
- if(g!==null)FP.p.z=g;fpCam()}
+ if(g!==null)FP.p.z=g;fpGo('estadio')}
  else{cam.near=0.5;cam.fov=45;cam.updateProjectionMatrix();if(FP.sv){cam.position.copy(FP.sv[0]);ctl.target.copy(FP.sv[1]);ctl.update()}}
  draw()}
+const SPAWN={estadio:[-47.2,-12,8.6,1.2,-0.1],bar:[-30.4,178.2,12.5,1.93,0],sede:[-14,128.5,8,1.57,-0.05]};   // x, y, altura de onde se procura o chão, direção, inclinação do olhar
+function fpGo(k){const [x,y,z0,yaw,pit]=SPAWN[k];FP.p.set(x,y,z0-1.5);FP.yaw=yaw;FP.pit=pit;FP.k={};FP.joy=null;FP.cd=undefined;FP.drop=0;const g=fpGround(z0);if(g!==null)FP.p.z=g;SEC.st='idle';SEC.T=null;
+ document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));fpCam();draw()}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(FP.on)fpGo(b.dataset.s)});
+document.getElementById('av').onclick=e=>{FP.tp=!FP.tp;e.currentTarget.setAttribute('aria-pressed',FP.tp);FP.cd=undefined;if(FP.on){fpCam();draw()}};
 document.getElementById('fp').onclick=()=>fpSet(!FP.on);document.getElementById('fpx').onclick=()=>fpSet(false);
 (()=>{const j=document.getElementById('joy'),kn=j.firstElementChild;let id=null;
  const mv=e=>{const r=j.getBoundingClientRect(),R_=r.width/2-22;let x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2);const d=Math.hypot(x,y);if(d>R_){x*=R_/d;y*=R_/d}kn.style.transform='translate('+x+'px,'+y+'px)';FP.joy=[x/R_,y/R_]},
