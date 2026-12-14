@@ -518,7 +518,7 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
       <div class="big v">g</div>
       <div class="meta"><span class="label">Contabilidade do crescimento · 2022–2025</span><h2>A receita cresceu. Os motores de longo prazo, não</h2></div>
     </div>
-    <p class="lede">Entre 2022 e 2025, a receita estrutural do Fluminense (sem transferências nem premiação) mais do que dobrou, e o gasto com pessoas dobrou junto. A torcida engajada, que pela tese define a taxa de crescimento, não acompanhou: os sócios ativos caíram. O patrimônio físico ficou parado.</p>
+    <p class="lede">Entre 2022 e 2025, a receita estrutural do Fluminense (sem transferências nem premiação) mais do que dobrou, e o gasto com pessoas dobrou junto. A torcida engajada, que pela tese define a taxa de crescimento, não acompanhou: os sócios ativos e o público médio caíram. O patrimônio físico ficou parado.</p>
 
     <figure class="chart" style="margin:0">
       <div class="chart-head">
@@ -529,24 +529,25 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
         <span><i style="background:var(--sY)"></i>Receita estrutural (Y)</span>
         <span><i style="background:var(--sH)"></i>Pessoas (H)</span>
         <span><i style="background:var(--sL)"></i>Sócios ativos (L)</span>
+        <span><i style="background:repeating-linear-gradient(90deg,var(--sL) 0 4px,transparent 4px 7px)"></i>Público médio (L)</span>
         <span><i style="background:var(--sK)"></i>Coisas (K)</span>
       </div>
-      <div class="plot" id="chart-index" role="img" aria-label="Índice 2022 igual a 100, a preços constantes. Em 2025: receita estrutural 201, gasto com pessoas 203, sócios ativos 88, patrimônio físico 87."></div>
-      <figcaption class="cap">Receita, K e H deflacionados pelo IPCA (dezembro a dezembro). K = imobilizado. H = remunerações de todo o clube (sem prêmios), direitos de imagem, luvas e amortização dos direitos de atletas. Passe o cursor para ver os valores.</figcaption>
+      <div class="plot" id="chart-index" role="img" aria-label="Índice 2022 igual a 100, a preços constantes. Em 2025: receita estrutural 201, gasto com pessoas 203, sócios ativos 88, público médio 86, patrimônio físico 87."></div>
+      <figcaption class="cap">Receita, K e H deflacionados pelo IPCA (dezembro a dezembro). K = imobilizado. H = remunerações de todo o clube (sem prêmios), direitos de imagem, luvas e amortização dos direitos de atletas. L tem duas medidas: os sócios ativos (média do ano) e o público médio no Maracanã em jogos do Brasileiro (linha tracejada). Passe o cursor para ver os valores.</figcaption>
       <details class="data">
         <summary>Ver dados</summary>
         <div class="tablebox">
           <table>
-            <thead><tr><th>Ano</th><th class="n">Receita estrutural</th><th class="n">K: imobilizado</th><th class="n">H: gasto com pessoas</th><th class="n">Sócios ativos (média)</th><th class="n">Uso de Xerém (minutos de formados)</th></tr></thead>
+            <thead><tr><th>Ano</th><th class="n">Receita estrutural</th><th class="n">K: imobilizado</th><th class="n">H: gasto com pessoas</th><th class="n">Sócios ativos (média)</th><th class="n">Público médio (Maracanã, Brasileiro)</th><th class="n">Uso de Xerém (minutos de formados)</th></tr></thead>
             <tbody>
-              <tr><td>2022</td><td class="n">185,0</td><td class="n">335,5</td><td class="n">218,7</td><td class="n">42.321</td><td class="n">22,2%</td></tr>
-              <tr><td>2023</td><td class="n">270,6</td><td class="n">332,3</td><td class="n">306,6</td><td class="n">57.596</td><td class="n">19,0%</td></tr>
-              <tr><td>2024</td><td class="n">347,6</td><td class="n">332,0</td><td class="n">368,8</td><td class="n">50.554</td><td class="n">17,9%</td></tr>
-              <tr><td>2025</td><td class="n">425,2</td><td class="n">331,7</td><td class="n">507,0</td><td class="n">37.199</td><td class="n">9,2%</td></tr>
+              <tr><td>2022</td><td class="n">185,0</td><td class="n">335,5</td><td class="n">218,7</td><td class="n">42.321</td><td class="n">33.333</td><td class="n">22,2%</td></tr>
+              <tr><td>2023</td><td class="n">270,6</td><td class="n">332,3</td><td class="n">306,6</td><td class="n">57.596</td><td class="n">36.597</td><td class="n">19,0%</td></tr>
+              <tr><td>2024</td><td class="n">347,6</td><td class="n">332,0</td><td class="n">368,8</td><td class="n">50.554</td><td class="n">34.501</td><td class="n">17,9%</td></tr>
+              <tr><td>2025</td><td class="n">425,2</td><td class="n">331,7</td><td class="n">507,0</td><td class="n">37.199</td><td class="n">28.652</td><td class="n">9,2%</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="cap">Receita, K e H em R$ milhões nominais. H de 2022 inclui R$ 16,4 mi estimados de pessoal da base, que então ia para o ativo e não para a despesa; 2023 usa os valores reapresentados. Os prêmios pagos a atletas (R$ 12,9 mi em 2022; R$ 98,9 mi em 2025) ficam de fora de H, como a premiação fica de fora de Y. O uso de Xerém não entra na conta: está na página <a href="#H">H</a>.</p>
+        <p class="cap">Receita, K e H em R$ milhões nominais. H de 2022 inclui R$ 16,4 mi estimados de pessoal da base, que então ia para o ativo e não para a despesa; 2023 usa os valores reapresentados. Os prêmios pagos a atletas (R$ 12,9 mi em 2022; R$ 98,9 mi em 2025) ficam de fora de H, como a premiação fica de fora de Y. Público médio: relatório de gestão de 2025. O uso de Xerém não entra na conta: está na página <a href="#H">H</a>.</p>
       </details>
     </figure>
 
@@ -576,6 +577,34 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
 
     <figure class="chart" style="margin:0">
       <div class="chart-head">
+        <h3>A torcida medida de duas formas</h3>
+        <span class="label">L · 2022 a 2025</span>
+      </div>
+      <p class="cap">Sócio é quem paga todo mês; público é quem vai ao estádio. A conta acima usa os sócios. Aqui ela é refeita com o público médio.</p>
+      <div class="tablebox">
+        <table style="min-width:0">
+          <thead><tr><th></th><th class="n" style="white-space:normal">Sócios ativos</th><th class="n" style="white-space:normal">Público médio</th></tr></thead>
+          <tbody>
+            <tr><td>2022</td><td class="n">42.321</td><td class="n">33.333</td></tr>
+            <tr><td>2023</td><td class="n">57.596</td><td class="n">36.597</td></tr>
+            <tr><td>2024</td><td class="n">50.554</td><td class="n">34.501</td></tr>
+            <tr><td>2025</td><td class="n">37.199</td><td class="n">28.652</td></tr>
+            <tr><td><b>2022 a 2025</b></td><td class="n"><b>−12%</b></td><td class="n"><b>−14%</b></td></tr>
+            <tr><td>Contributo de L (mediana)</td><td class="n">−1,7</td><td class="n">−2,0</td></tr>
+            <tr><td>Resíduo do período (mediana)</td><td class="n">20,8</td><td class="n">21,1</td></tr>
+            <tr><td>Resíduo de 2023</td><td class="n">15,7</td><td class="n">24,5</td></tr>
+            <tr><td>Resíduo de 2024</td><td class="n">24,0</td><td class="n">20,9</td></tr>
+            <tr><td>Resíduo de 2025</td><td class="n">23,0</td><td class="n">18,3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption class="cap">Contributo e resíduo em pontos por ano, mediana das 24 combinações de α e β. No período, o resíduo vai de 18,0 a 23,6 com os sócios e de 18,2 a 24,0 com o público. Sócios: média do ano, quadro evolutivo do Portal de Transparência [B]. Público: média no Maracanã em jogos do Brasileiro, relatório de gestão de 2025 [B]; não inclui jogos em outros estádios nem outras competições. É outra régua que a da <a href="#comparacao">Comparação</a>, que usa pagantes em todos os estádios.</figcaption>
+    </figure>
+
+    <div class="note"><span class="label">O que as duas medidas mostram</span><p>No período, contam a mesma história: a torcida engajada encolheu 12% a 14% entre 2022 e 2025, e o resíduo quase não muda. Ano a ano, divergem, porque os sócios sobem e descem mais do que o público. Por isso o resíduo de cada ano não é robusto; o do período é.</p></div>
+
+    <figure class="chart" style="margin:0">
+      <div class="chart-head">
         <h3>De que linhas de receita veio o crescimento</h3>
         <span class="label">2022 a 2025 · R$ milhões nominais</span>
       </div>
@@ -598,14 +627,39 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
 
     <div class="note"><span class="label">O que as linhas mostram</span><p>Três quartos do crescimento vieram de transmissão e patrocínio, as linhas que mais dependem do mercado e do momento esportivo. Sócio e bilheteria, as linhas da torcida, deram 23%, e tudo em 2023: de 2023 a 2025 as duas ficaram paradas em termos reais.</p></div>
 
+    <figure class="chart" style="margin:0">
+      <div class="chart-head">
+        <h3>O que tem decisão com data por trás</h3>
+        <span class="label">Os 101 pontos · 2022 a 2025</span>
+      </div>
+      <p class="cap">Numa economia, A é o que sobra. Num clube, dá para procurar a origem: um contrato, uma renegociação, uma troca de patrocinador. A regra aqui é simples: só se credita a A o que tiver uma decisão com data e um indicador que mexeu depois dela.</p>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th>Parcela do crescimento</th><th class="n">Pontos</th><th>Leitura</th><th>Decisão com data</th></tr></thead>
+          <tbody>
+            <tr><td>Transmissão em 2025</td><td class="n">28,3</td><td>A, decisão coletiva</td><td>Acordo de investimento da Liga Forte União (30/07/2023): os direitos do Brasileiro a partir de 2025 passaram a ser negociados em bloco com outros 25 clubes. Em janeiro de 2025, o clube recomprou 10% dos direitos vendidos</td></tr>
+            <tr><td>Patrocínio em 2024</td><td class="n">12,9</td><td>A comercial</td><td>Troca do patrocinador master em 29/03/2024</td></tr>
+            <tr><td>Sócio e bilheteria</td><td class="n">23,6</td><td>L e G</td><td>Nenhuma: quase tudo em 2023, ano da Libertadores</td></tr>
+            <tr><td>Patrocínio em 2025</td><td class="n">23,9</td><td>Em dúvida</td><td>Só aparece no relatório de gestão; pela nota 17 do balanço a linha não cresceu</td></tr>
+            <tr><td>Resto</td><td class="n">12,3</td><td>Por explicar</td><td>Patrocínio de 2023 (8,0), transmissão dos outros anos (3,5) e outras receitas (0,7)</td></tr>
+            <tr><td><b>Crescimento real de Y</b></td><td class="n"><b>101,0</b></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption class="cap">Pontos do crescimento real de 101% entre 2022 e 2025, em reais de 2022. Datas e valores: demonstrações financeiras de 2023, 2024 e 2025 [B]. Divisão por parcela: cálculo próprio [C]. Esta tabela lê de onde veio a receita; não é a mesma conta do resíduo, e as duas não se somam.</figcaption>
+    </figure>
+
+    <div class="note"><span class="label">O que a tabela mostra</span><p>Com decisão datada ficam 41 dos 101 pontos. As duas decisões acompanham movimentos do mercado inteiro: o contrato coletivo de transmissão e o patrocínio de apostas. Os dados não separam o que é do clube do que é do bloco. Os indicadores de A, ano a ano, estão na página <a href="#A">A</a>.</p></div>
+
     <div class="two">
       <div>
         <span class="label">O que é robusto</span>
         <h3>O sinal</h3>
         <ul class="tight">
           <li>O gasto com pessoas cresceu ao ritmo da receita e explica entre 15% e 35% do crescimento.</li>
-          <li>Coisas e sócios contribuíram negativamente em todas as combinações: o imobilizado perdeu valor real e os sócios caíram.</li>
+          <li>Coisas e torcida contribuíram negativamente em todas as combinações: o imobilizado perdeu valor real, e a torcida engajada caiu 12% pelos sócios e 14% pelo público médio.</li>
           <li>O resíduo é positivo nas 24 combinações e nas quatro medidas de H testadas (com e sem prêmios, com e sem amortização, com e sem o ajuste de 2022): fica sempre entre 16,5 e 24,4 pontos.</li>
+          <li>Com o público médio no lugar dos sócios, o resíduo quase não muda: 18,2 a 24,0 pontos.</li>
         </ul>
       </div>
       <div>
@@ -613,6 +667,7 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
         <h3>A magnitude do resíduo</h3>
         <p>Um ganho institucional de 39% a 78% ao ano, já descontada a inflação, não é credível. O resíduo apanha tudo o que K, H e L não medem: o patrocínio, que passou de R$ 33 mi para R$ 132 mi entre 2022 e 2025, os direitos de TV, que quase duplicaram, e a subida de preço do sócio. Parte disso é do mercado inteiro, não do Fluminense.</p>
         <p>E a folha sobe quando a receita sobe. A conta mostra que as duas andaram juntas, não que uma causou a outra.</p>
+        <p>O resíduo de cada ano também não é robusto: a ordem dos anos muda conforme a medida de L.</p>
       </div>
     </div>
 
@@ -934,7 +989,7 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
       <div class="big v">A</div>
       <div class="meta"><span class="label">Tecnologia institucional · taxa g<sub>A</sub></span><h2>Gestão, marca e dados</h2></div>
     </div>
-    <p class="lede">Tudo o que faz o clube produzir mais com o mesmo K, H e L. Junto com n, é a única fonte de crescimento permanente. Hoje é medido como resíduo, e o resíduo ainda mistura gestão com mercado.</p>
+    <p class="lede">Tudo o que faz o clube produzir mais com o mesmo K, H e L. Junto com n, é a única fonte de crescimento permanente. É lido de duas formas: como resíduo, que ainda mistura gestão com mercado, e diretamente, pelas decisões com data e pelos indicadores que elas mexeram.</p>
     <div class="rel">
       <span class="label">Artigos relacionados</span>
       <a class="artlink" href="#artigo-04"><b>Artigo 04 · A marca e a torcida: o que o Como e a MLS fizeram, e o que ficou</b><span>Como 1907, MLS, Wrexham, rebrands desfeitos e o Mundial de 2025: atenção e receita medidas, torcida nova que fica por medir.</span></a>
@@ -944,7 +999,57 @@ nav li a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
       <div class="kpi"><span class="label">Patrocínio e licenciamento</span><span class="v">R$ 132,1 <small>mi</small></span><span class="d">Em 2025; R$ 78 mi em 2024</span></div>
       <div class="kpi"><span class="label">Direitos de transmissão</span><span class="v">R$ 162,4 <small>mi</small></span><span class="d">Em 2025; R$ 80,2 mi em 2019</span></div>
       <div class="kpi"><span class="label">Resíduo positivo</span><span class="v">24 de 24</span><span class="d">Combinações de α e β, 2022–2025</span></div>
+      <div class="kpi"><span class="label">Com decisão datada</span><span class="v">41 de 101</span><span class="d">Pontos do crescimento real, 2022–2025</span></div>
     </div>
+    <figure class="chart" style="margin:0">
+      <div class="chart-head">
+        <h3>A medido diretamente</h3>
+        <span class="label">Indicadores por ano · 2022 a 2025</span>
+      </div>
+      <p class="cap">Cada linha é uma fonte conhecida de A: gestão esportiva, comercial, finanças e mercado de atletas.</p>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th>Indicador</th><th class="n">2022</th><th class="n">2023</th><th class="n">2024</th><th class="n">2025</th></tr></thead>
+          <tbody>
+            <tr><td>Pontos na Série A (posição)</td><td class="n">70 (3º)</td><td class="n">56 (7º)</td><td class="n">46 (13º)</td><td class="n">64 (5º)</td></tr>
+            <tr><td>Premiação por real gasto com pessoas</td><td class="n">0,31</td><td class="n">0,61</td><td class="n">0,19</td><td class="n">0,72</td></tr>
+            <tr><td>Patrocínio e licenciamento, R$ mi de 2025</td><td class="n">37,2</td><td class="n">54,2</td><td class="n">81,6</td><td class="n">132,1 ou 78,3</td></tr>
+            <tr><td>Passivo total ÷ receita estrutural</td><td class="n">4,3</td><td class="n">3,0</td><td class="n">2,5</td><td class="n">2,5</td></tr>
+            <tr><td>Passivo sem contas a pagar por atletas, R$ mi de 2025</td><td class="n">849</td><td class="n">836</td><td class="n">799</td><td class="n">799</td></tr>
+            <tr><td>Contas a pagar por atletas, R$ mi</td><td class="n">51</td><td class="n">58</td><td class="n">100</td><td class="n">244</td></tr>
+            <tr><td>Vendas menos compras de atletas, R$ mi</td><td class="n">+67</td><td class="n">+10</td><td class="n">+196</td><td class="n">+18</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption class="cap">Pontos: tabelas finais do Brasileiro na imprensa [C]. Demais linhas: relatório de gestão e demonstrações financeiras de 2022 a 2025 [B], com contas próprias [C]. Premiação por performance dividida pelo gasto com pessoas sem prêmios (H). Patrocínio de 2025: R$ 132,1 mi no relatório de gestão e R$ 78,3 mi na nota 17 do balanço. Contas a pagar por atletas de 2022 e 2023 lidas do gráfico do relatório de gestão de 2025.</figcaption>
+    </figure>
+
+    <figure class="chart" style="margin:0">
+      <div class="chart-head">
+        <h3>Decisões com data</h3>
+        <span class="label">2022 a 2025</span>
+      </div>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th>Data</th><th>Decisão</th><th>O que mexeu</th></tr></thead>
+          <tbody>
+            <tr><td>2022</td><td>Regime Centralizado de Execuções deferido, para dívidas cíveis e trabalhistas; transação do FGTS com a PGFN (17/10/2022)</td><td>Suspende penhoras e alonga prazos; não aparece na receita</td></tr>
+            <tr><td>30/07/2023</td><td>Acordo de investimento da Liga Forte União: venda de 20% dos direitos comerciais do Brasileiro de 2025 a 2074, R$ 213,5 mi para o clube</td><td>Receita não recorrente de 2023, fora de Y</td></tr>
+            <tr><td>set. a nov./2023</td><td>Quatro parcelamentos com a PGFN</td><td>Passivo tributário</td></tr>
+            <tr><td>29/03/2024</td><td>Troca do patrocinador master</td><td>Patrocínio de 2024: +50% real</td></tr>
+            <tr><td>jan./2025</td><td>Recompra de 10% dos direitos vendidos em 2023 (R$ 112,5 mi)</td><td>Transmissão de 2025: +58% real, no primeiro ano do contrato coletivo</td></tr>
+            <tr><td>nov./2025</td><td>Parcelamento com a PGFN: R$ 186,4 mi negociados, desconto de R$ 67,9 mi, 120 meses</td><td>Passivo tributário a partir de 2026</td></tr>
+            <tr><td>nov./2025</td><td>Contrato de material esportivo com a Puma, em vigor de 2026 a 2030</td><td>Nada em 2025</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption class="cap">Demonstrações financeiras de 2022 a 2025 [B]; contrato de material esportivo pela imprensa [C]. Só entram decisões com data e valor nas fontes. Mudanças de estatuto e de organização interna ainda não foram levantadas.</figcaption>
+    </figure>
+
+    <div class="note"><span class="label">Como ler</span><p>Só se credita a A o que tiver uma decisão com data e um indicador que mexeu depois dela. Por essa regra entram a transmissão de 2025 e o patrocínio de 2024: 41 dos 101 pontos de crescimento real da receita entre 2022 e 2025 (ver o <a href="#diagnostico">Diagnóstico</a>).</p><p>As renegociações de dívida também são A, mas não aparecem em Y. O passivo sem as contas a pagar por atletas caiu 6% em termos reais. As contas a pagar por atletas passaram de R$ 51 mi para R$ 244 mi; o clube registra essas compras como investimento, e o valor contábil dos direitos de atletas foi de R$ 43,6 mi para R$ 196,3 mi.</p></div>
+
+    <div class="note"><span class="label">Limites</span><p>As duas decisões que mexeram na receita acompanham movimentos do mercado inteiro: o contrato coletivo de transmissão e o patrocínio de apostas. A regra não separa o que é do clube do que é do bloco.</p><p>Pontos por real gasto com pessoas, sozinho, não serve de medida: os pontos têm teto, e quem gasta mais faz menos pontos por real. De 2023 a 2025, o Fluminense gastou 64% mais com pessoas e fez 8 pontos a mais; o Vasco gastou 83% mais e fez os mesmos pontos; o Palmeiras gastou 65% mais e fez 6 a mais. A medida certa precisa do gasto dos 20 clubes da Série A.</p><p>A premiação depende do tamanho do prêmio de cada competição: 2025 inclui o Mundial de Clubes. O resultado de 2023 inclui os R$ 213,5 mi da venda dos direitos, receita que não se repete. O parecer dos auditores de 2025 tem ressalvas sobre a provisão para contingências e sobre o registro da recompra dos direitos.</p></div>
+
     <div class="ideas">
       <article class="idea">
         <div class="top"><h3>Identidade visual e institucional</h3><i class="ev C" title="Nível C">C</i></div>
@@ -2384,6 +2489,7 @@ table.cost.fit{min-width:0}
           <li>Demonstrações financeiras auditadas 2019–2025 (Y, K, H, δ, investimento na base até 2023).</li>
           <li>146 borderôs da FERJ, 2019–2026 (público e receita por jogo).</li>
           <li>Sócios Futebol ativos e inativos, nov/2021 a ago/2026.</li>
+ <li>Média de público no Maracanã em jogos do Brasileiro, 2022 a 2025 (relatório de gestão de 2025), e pontos na Série A, 2022 a 2025.</li>
           <li>Minutos por jogador na Série A 2021 a 2025 (Fluminense) e 2023 e 2025 (Vasco, Palmeiras, Athletico), com a origem de cada jogador verificada.</li>
           <li>Demonstrações financeiras de Palmeiras, Vasco da Gama SAF e Athletico, 2023 a 2025.</li>
           <li>IPCA do IBGE, 2023 a 2025.</li>
@@ -2398,6 +2504,8 @@ table.cost.fit{min-width:0}
           <li>Athletico fora da decomposição: folha e imobilizado de 2023 por ler.</li>
           <li>Entre 10% e 30% dos minutos por temporada são de jogadores classificados como não formados sem verificação individual. Athletico sem minutos em 2025 (Série B).</li>
           <li>Sócios só a partir de novembro de 2021.</li>
+ <li>L tem duas medidas, sócios ativos e público médio. No período de 2022 a 2025 elas coincidem; ano a ano, não.</li>
+ <li>A é lido como resíduo e também por decisões com data. A segunda leitura não separa o que é do clube do que é do mercado.</li>
         </ul>
       </div>
     </div>
@@ -2424,7 +2532,13 @@ table.cost.fit{min-width:0}
         <li><a href="https://www.athletico.com.br/wp-content/uploads/2026/04/Relatorio_Club_Athletico_Paranaense_2025.pdf">Athletico, demonstrações financeiras 2025</a> e 2024 (com 2023 reapresentado)</li>
         <li><a href="https://www.netvasco.com.br/n/375650/vasco-fecha-2025-em-5-lugar-em-media-de-renda-em-14-em-media-de-publico-e-com-o-ticket-medio-mais-caro-das-series-a-b-e-c">ge via NETVASCO, público de 2025 em todas as competições (Athletico)</a></li>
       </ul>
-      <span class="label">Fontes da secção Laranjeiras</span>
+      <span class="label">Fontes da página A</span>
+ <ul>
+ <li>Tabelas finais da Série A: <a href="https://www.dci.com.br/esporte/brasileirao/veja-a-classificacao-final-do-campeonato-brasileiro-na-serie-a-de-2022/278298">2022 (DCI)</a>, <a href="https://www.opovo.com.br/esportes/futebol/2023/12/07/tabela-brasileirao-2023-como-ficou-a-classificacao-final.html">2023 (O Povo)</a>, <a href="https://www.folhavitoria.com.br/esportes/como-ficou-a-tabela-de-classificacao-do-brasileirao/">2024</a> e <a href="https://www.folhavitoria.com.br/esportes/confira-como-ficou-a-tabela-de-classificacao-final-do-brasileirao-2025/">2025 (Folha Vitória)</a></li>
+ <li><a href="https://www.mktesportivo.com/2025/11/puma-e-a-nova-fornecedora-de-material-esportivo-do-fluminense/">MKT Esportivo, contrato com a Puma (25/11/2025)</a></li>
+ <li>Decisões e indicadores financeiros: demonstrações financeiras e relatórios de gestão do Fluminense, 2022 a 2025 (links acima)</li>
+ </ul>
+ <span class="label">Fontes da secção Laranjeiras</span>
       <ul>
         <li><a href="https://www.netflu.com.br/reforma-patrocinada-capacidade-reduzida-e-jogos-em-2022-portal-reune-planos-para-laranjeiras/">NETFLU, planos do clube e Laranjeiras XXI</a></li>
         <li><a href="https://www.lance.com.br/fluminense/mario-explica-plano-reforma-laranjeiras-diz-que-nao-fara-loucuras.html">Lance, capacidade de 7 mil e jogos viáveis</a></li>
@@ -2505,8 +2619,9 @@ table.cost.fit{min-width:0}
         if(o.area){
           el('path',{d:d+' L'+X(n-1)+' '+Y(o.yMin)+' L'+X(0)+' '+Y(o.yMin)+' Z',fill:css(s.color),'fill-opacity':.12,stroke:'none'},svg);
         }
-        el('path',{d:d,fill:'none',stroke:css(s.color),'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},svg);
-        if(o.endLabels){
+        var pa={d:d,fill:'none',stroke:css(s.color),'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'}; if(s.dash) pa['stroke-dasharray']=s.dash;
+        el('path',pa,svg);
+        if(o.endLabels&&!s.noLabel){
           var lv=s.values[n-1];
           el('circle',{cx:X(n-1),cy:Y(lv),r:4,fill:css(s.color),stroke:css('--panel'),'stroke-width':2},svg);
           var ty=Y(lv)+4+(s.dy||0);
@@ -2545,6 +2660,7 @@ table.cost.fit{min-width:0}
     {name:'Receita estrutural (Y)',short:'Receita',color:'--sY',values:[100,139.7,171.3,201.0],dy:12},
     {name:'Pessoas (H)',short:'Pessoas',color:'--sH',values:[100,134.0,153.8,202.7],dy:-22},
     {name:'Sócios ativos (L)',short:'Sócios',color:'--sL',values:[100,136.1,119.5,87.9],dy:-22},
+    {name:'Público médio (L)',short:'Público',color:'--sL',values:[100,109.8,103.5,86.0],dash:'5 4',noLabel:true},
     {name:'Coisas (K)',short:'Coisas',color:'--sK',values:[100,94.7,90.2,86.5],dy:12}
   ];
   lineChart(document.getElementById('chart-index'),{
