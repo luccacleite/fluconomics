@@ -21,14 +21,17 @@ button.opt{display:inline-flex;align-items:center;gap:8px;padding-left:9px}
 button.opt::before{content:"";box-sizing:border-box;width:18px;height:18px;border:2px solid var(--mut);border-radius:4px;display:inline-grid;place-items:center;font-size:13px;font-weight:700;line-height:1;flex:none}
 button.opt[aria-pressed=true]{background:transparent;border-color:var(--acc);color:var(--ink)}
 button.opt[aria-pressed=true]::before{content:"\2713";background:var(--acc);border-color:var(--acc);color:var(--bg)}
-.top .card{padding:7px 9px;max-width:min(600px,100%)}
+.top .card{padding:6px 9px;max-width:min(720px,100%)}
 .top .sep{width:1px;align-self:stretch;background:var(--line);margin:0 3px}
 .top h1{font-size:13px;margin:0 0 4px}
-.top button{font-size:10.5px;padding:3px 7px 3px 5px;white-space:nowrap}
+.top button{font-size:13px;padding:2px 7px 2px 5px;white-space:nowrap}
 .top button.opt{gap:4px}
-  .top button.opt::before{width:12px;height:12px;font-size:9px;border-width:1.5px}
+  .top button.opt::before{width:13px;height:13px;font-size:10px;border-width:1.5px}
 .top .seg{gap:4px}
-.top .card #info{margin:4px 0 0;font-size:9.5px;line-height:1.3}
+.top button{text-transform:uppercase;letter-spacing:.02em;font-size:12px}
+.top .card #info b,.top .card #info strong{text-transform:uppercase;letter-spacing:.02em}
+.top .card{max-width:min(780px,100%)}
+.top .card #info{margin:3px 0 0;font-size:12px;line-height:1.25}
 .bot .card{padding:7px 9px;max-width:min(400px,100%)}
 .bot button{font-size:10.5px;padding:3px 6px;white-space:nowrap}
 .bot .seg{gap:3px}
@@ -80,8 +83,10 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
       <button data-v="campo">Campo</button>
       <button id="fs" aria-pressed="false">⛶ Tela cheia</button>
       <button id="fp" aria-pressed="false">🚶 Primeira pessoa</button>
+      <span class="fpo fpt" id="fpt">Transportar para:</span>
       <button class="fpo" data-s="estadio" aria-pressed="true">Estádio</button>
-      <button class="fpo" data-s="bar" aria-pressed="false">Bar</button>
+      <button class="fpo" data-s="barsul" aria-pressed="false">Bar da Sul</button>
+      <button class="fpo" data-s="bar" aria-pressed="false">Bar da Praça</button>
       <button class="fpo" data-s="sede" aria-pressed="false">Sede social</button>
     </div>
     <p class="note">Arraste para rodar · dois dedos ou roda do rato para aproximar · modelo esquemático, valores estimados · cada boneco é um torcedor.</p>
@@ -91,6 +96,11 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
   <div class="bar"><strong id="doct"></strong><span><button id="docx" aria-label="Fechar documento">✕ Fechar</button></span></div>
   <div class="pages" id="docp"></div>
 </div>
+<div id="shopq" role="dialog" aria-modal="true" aria-labelledby="shopt" hidden>
+  <strong id="shopt">Qual camisa?</strong>
+  <div></div>
+  <button id="shopx">Cancelar</button>
+</div>
 <div id="fpmsg" role="status" hidden>Invasão de campo! Os seguranças levam você de volta para a torcida.</div>
 <div id="fptoast" role="status" hidden></div>
 <button id="fpx" hidden aria-label="Sair da primeira pessoa">✕ Sair</button>
@@ -99,6 +109,8 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
   <div class="row"><button data-k="up" aria-label="Subir um piso">⤒ Subir</button><button data-k="f" aria-label="Andar em frente">▲</button><button data-k="down" aria-label="Descer um piso">⤓ Descer</button></div>
   <div class="row"><button data-k="l" aria-label="Virar à esquerda">◀</button><button data-k="b" aria-label="Andar para trás">▼</button><button data-k="r" aria-label="Virar à direita">▶</button></div>
   <div class="row" id="hooprow" hidden><button id="shoot" aria-label="Segurar para dar força e soltar para arremessar">🏀 Segure e solte</button><div id="pw" aria-hidden="true"><i id="pwz"></i><b id="pwv"></b></div><span id="pts">0 pts</span></div>
+  <div class="row" id="kickrow" hidden><button id="kick" aria-label="Segurar para mirar e soltar para chutar">⚽ Segure e solte</button><div id="kw" aria-hidden="true"><i></i><b id="kwv"></b></div><span id="kpts">0 gols</span></div>
+  <div class="row" id="shoprow" hidden><button id="shopb" aria-haspopup="dialog">👕 Comprar camisa</button></div>
   <div class="row" id="beerrow" hidden><button id="beer" aria-label="Comprar ou beber cerveja">🍺 Comprar cerveja</button></div>
   <p>Setas ou WASD para andar e virar · arraste para olhar · Shift corre · B bebe a cerveja</p>
 </div>
@@ -114,12 +126,27 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #fpmsg{position:fixed;left:50%;top:14%;transform:translateX(-50%);z-index:6;background:#e8c81e;color:#1a1a1a;font:700 15px system-ui,sans-serif;padding:10px 16px;border-radius:10px;max-width:86vw;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 #fptoast{position:fixed;left:50%;bottom:26%;transform:translateX(-50%);z-index:6;background:rgba(20,24,28,.88);color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:10px;max-width:80vw;text-align:center}
 #pad #beer{min-width:150px}
+#pad #shopb{min-width:150px}
+#pad #kickrow{align-items:center;flex-wrap:wrap;max-width:176px}
+#pad #kick{min-width:110px} #pad #kpts{font-weight:700;min-width:54px;text-align:center}
+#kw{position:relative;flex:0 0 100%;height:12px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden;order:3}
+#kw i{position:absolute;top:0;bottom:0;left:12.8%;right:12.8%;border-left:2px solid #fff;border-right:2px solid #fff;background:rgba(47,191,107,.35)}
+#kwv{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#ffd84a}
+#shopq{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:15;background:rgba(20,24,28,.92);color:#fff;border-radius:14px;padding:14px 16px;font:14px system-ui,sans-serif;display:flex;flex-direction:column;gap:10px;align-items:center;max-width:88vw;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+#shopq[hidden]{display:none}
+#shopq div{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#shopq button{color:#fff;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);border-radius:10px;padding:10px 14px;font:600 14px system-ui,sans-serif;min-height:44px}
+#shopq #shopx{background:none;border-color:transparent;text-decoration:underline;min-height:0;padding:4px 8px;font-weight:400}
+body.touch #pad #kickrow{background:rgba(20,24,28,.72);border-radius:16px;padding:8px;max-width:200px}
+body.touch #pad #kick,body.touch #pad #shopb{min-width:0;width:100%}
 /* ---- em primeira pessoa: painéis mais transparentes; as vistas dão lugar aos pontos de partida (Estádio, Bar, Sede social) */
 .fpo{display:none}
 body.fpon{--card:rgba(255,255,255,.42)}
 @media (prefers-color-scheme:dark){body.fpon{--card:rgba(28,31,35,.38)}}
 body.fpon .card{backdrop-filter:blur(2px);border-color:transparent}
 body.fpon .bot .fpo{display:inline-flex}
+body.fpon .bot .fpt{flex:0 0 100%;font-size:10.5px;font-weight:700;color:var(--ink);margin:1px 0 -1px 2px}
+.top #b-com,.top #b-sem{text-transform:none;letter-spacing:0}
 body.fpon .bot [data-v],body.fpon .bot .note{display:none}
 /* ---- telemóvel e tablet (ecrã de toque): em primeira pessoa somem os painéis; fica um manípulo à esquerda, os botões de ação à direita e "Sair" em cima */
 #fpx,#joy{display:none}
@@ -187,12 +214,19 @@ function view(k){const v=VIEWS[k];let e=v[0].slice();if(k==='campo'&&cur==='reb'
  if(k==='aerea'&&innerWidth<innerHeight){e=[-3,-300,190]}
  cam.position.set(...e);ctl.target.set(...v[1]);ctl.update();draw()}
 const L=new THREE.Vector3(-0.35,-0.5,0.8).normalize();
+const VINT={pos:[],g:[]};
 function build(d){
  const g=new THREE.Group(),pos=[],col=[];
  const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3(),n=new THREE.Vector3();
  // as crianças paradas da quadra do ginásio saem do modelo fixo: passam a ser bonecos animados (kids())
  const inK=(x,y,z)=>x>48.6&&x<61.9&&y>108.2&&y<120.3&&z>6&&z<7.4,kidP=P=>P.every(q=>inK(q[0],q[1],q[2]))&&Math.abs(P[0][0]-P[2][0])<0.5&&Math.abs(P[0][1]-P[2][1])<0.5;
- for(const [f,P] of d.p){if(kidP(P))continue;
+ // escada da esplanada 2,5 m para dentro: os degraus recuam, a laje do terraço abre um poço e a parede de fundo acompanha
+ const SD=2.5,inSt=P=>P.every(q=>q[0]>38.1&&q[0]<40.4&&q[1]>75.9&&q[1]<86.6&&q[2]<6.01),bk=P=>P.every(q=>q[0]>37.9&&q[0]<40.6&&q[1]>86.1),
+  fixP=P=>inSt(P)?P.map(q=>[q[0],q[1]+SD,q[2]]):bk(P)&&P.some(q=>q[1]<86.3)&&(P.every(q=>q[2]===6)||P.every(q=>q[1]<86.3&&q[2]<6.01))?P.map(q=>q[1]<86.3?[q[0],86.5+SD,q[2]]:q):P;
+ // as pessoas das mesas do bar da sede saem do modelo fixo: passam a ser figuras de época (vintPeople())
+ const inV=(x,y)=>x>3&&x<36&&y>114&&y<123.3,perP=P=>P.every(q=>inV(q[0],q[1])&&q[2]>6.01&&q[2]<7.41)&&P.some(q=>q[2]>7.39);
+ const XP=[[[190,186,178],[[38,86.2,0],[38,86.5+SD,0],[38,86.5+SD,6],[38,86.2,6]]]];
+ for(const [f,P0] of d.p.concat(XP)){if(kidP(P0)||perP(P0))continue;const P=fixP(P0);
   a.set(...P[0]);b.set(...P[1]);c.set(...P[P.length-1]);
   n.copy(b).sub(a).cross(c.clone().sub(a)).normalize();
   const s=0.78+0.22*Math.abs(n.dot(L));
@@ -204,12 +238,13 @@ function build(d){
   for(const k in G2){const {f,ap}=G2[k];const AG=new THREE.BufferGeometry();AG.setAttribute('position',new THREE.Float32BufferAttribute(ap,3));
    g.add(new THREE.Mesh(AG,new THREE.MeshBasicMaterial({color:new THREE.Color(f[0]/255,f[1]/255,f[2]/255),transparent:true,opacity:f[3],side:THREE.DoubleSide,depthWrite:false})))}}
  const lp=[],lc=[];
- for(const [f,P] of d.l){for(let i=0;i<P.length-1;i++){lp.push(...P[i],...P[i+1]);for(let k=0;k<2;k++)lc.push(f[0]/255,f[1]/255,f[2]/255)}}
+ for(const [f,P0] of d.l){const P=P0.every(q=>(q[0]===38.2||q[0]===40.3)&&q[1]>75.9&&q[1]<86.3)?P0.map(q=>[q[0],q[1]+SD,q[2]]):P0;for(let i=0;i<P.length-1;i++){lp.push(...P[i],...P[i+1]);for(let k=0;k<2;k++)lc.push(f[0]/255,f[1]/255,f[2]/255)}}
  const LG=new THREE.BufferGeometry();LG.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));LG.setAttribute('color',new THREE.Float32BufferAttribute(lc,3));
  g.add(new THREE.LineSegments(LG,new THREE.LineBasicMaterial({vertexColors:true})));
  const sg=new THREE.SphereGeometry(1,10,8),hemi=new THREE.Vector3();
  // árvores da rua e da praça (copa perto do chão): tronco + copa de vários volumes facetados, em vez de uma bola só. As da montanha ficam como estavam.
- const isTree=([f,p,r])=>r>=1.5&&f[1]>f[0]+20&&f[1]>f[2]+20&&p[2]<10&&p[2]-r<3.6,TR=d.b.filter(isTree),BL=d.b.filter(b=>!isTree(b)&&!(b[2]<0.2&&inK(b[1][0],b[1][1],b[1][2])));
+ const isTree=([f,p,r])=>r>=1.5&&f[1]>f[0]+20&&f[1]>f[2]+20&&p[2]<10&&p[2]-r<3.6,TR=d.b.filter(isTree),isV=b=>b[2]<0.2&&inV(b[1][0],b[1][1])&&b[1][2]>7&&b[1][2]<8,BL=d.b.filter(b=>!isTree(b)&&!isV(b)&&!(b[2]<0.2&&inK(b[1][0],b[1][1],b[1][2])));
+ if(!VINT.pos.length)VINT.pos=d.b.filter(isV).map(b=>[b[1][0],b[1][1]]);
  if(TR.length){const rnd=(i,k)=>{const v=Math.sin(i*127.1+k*311.7)*43758.5453;return v-Math.floor(v)},N=9,
    cp=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),new THREE.MeshLambertMaterial({flatShading:true}),TR.length*N),
    tk=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.6,1,1,7),new THREE.MeshLambertMaterial({flatShading:true}),TR.length*3),
@@ -660,10 +695,11 @@ function beerCup(){S.add(cam);const g=new THREE.Group(),mk=(r1,r2,h,c,o)=>new TH
  const liq=mk(0.04,0.032,0.1,0xe9a51c,1),foam=mk(0.043,0.042,0.022,0xfffbe8,1),cup=mk(0.046,0.035,0.125,0xffffff,0.28);liq.geometry.translate(0,0.05,0);liq.position.y=-0.055;foam.position.y=0.056;
  liq.renderOrder=10;foam.renderOrder=11;cup.renderOrder=12;g.add(liq,foam,cup);g.position.set(0.07,-0.15,-0.5);g.rotation.z=-0.12;g.visible=false;cam.add(g);BEER.cup=g;BEER.liq=liq;BEER.foam=foam}
 function fpBeer(){if(!FP.on)return;if(!BEER.cup)beerCup();const b=document.getElementById('beer');
- if(BEER.sips>0){BEER.sips--;BEER.lift=1;const k=BEER.sips/4;BEER.liq.scale.y=Math.max(0.02,k);BEER.foam.position.y=-0.055+0.1*k+0.011;BEER.foam.visible=k>0;
-  if(!BEER.sips){fpToast('Acabou a cerveja. Volte ao bar para outra.');b.textContent='🍺 Comprar cerveja'}return}
- if(!beerNear()){fpToast('Para comprar, chegue ao balcão do bar da praça (Av. Pinheiro Machado) ou do bar da sede.');return}
- BEER.n++;BEER.sips=4;BEER.liq.scale.y=1;BEER.foam.position.y=0.056;BEER.foam.visible=true;BEER.cup.visible=true;BEER.lift=0;b.textContent='🍺 Beber um gole';
+ if(BEER.sips>0){BEER.sips--;BEER.lift=1;const k=BEER.sips/4;BEER.liq.scale.y=Math.max(0.02,k);BEER.foam.position.y=-0.055+0.1*k+0.011;BEER.foam.visible=k>0&&!BEER.ck;
+  if(!BEER.sips){fpToast(BEER.ck?'Acabou a bebida. Volte ao bar para outra.':'Acabou a cerveja. Volte ao bar para outra.');b.textContent='🍺 Comprar cerveja'}return}
+ if(cockNear()){fpAsk('O que vai ser?',[['gin','Gin tônica'],['whisky','Whisky'],['spritz','Aperol spritz']],cockNear,fpDrink);return}
+ if(!beerNear()){fpToast('Para comprar, chegue ao balcão do bar da praça (Av. Pinheiro Machado) ou de um dos bares da sede.');return}
+ BEER.n++;BEER.sips=4;BEER.ck=false;BEER.liq.material.color.setHex(0xe9a51c);BEER.liq.scale.y=1;BEER.foam.position.y=0.056;BEER.foam.visible=true;BEER.cup.visible=true;BEER.lift=0;b.textContent='🍺 Beber um gole';
  fpToast('Cerveja comprada. Saúde! ('+BEER.n+(BEER.n>1?' cervejas':' cerveja')+' hoje)')}
 document.getElementById('beer').onclick=fpBeer;addEventListener('keydown',e=>{if(FP.on&&e.code==='KeyB'&&!e.repeat)fpBeer()});
 function fpBeerTick(dt){document.getElementById('beerrow').hidden=!(beerNear()||(TOUCH&&BEER.sips>0));   // em ecrã de toque não há tecla B: o botão fica enquanto houver cerveja no copo
@@ -699,7 +735,147 @@ function bkTick(dt){const inC=bkIn(),row=document.getElementById('hooprow');row.
  if(BK.t>5||BK.nb>=3||(BK.sc&&BK.nb>=1)){BK.st='hand';BK.ball.visible=false;if(!BK.sc&&BK.t<5.5)fpToast(BK.shots%3?'Errou. Solte na faixa verde.':'Quase. Tente de novo.')}}
 (()=>{const b=document.getElementById('shoot');b.addEventListener('pointerdown',e=>{e.preventDefault();bkDown()});for(const ev of ['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,bkUp);
  addEventListener('keydown',e=>{if(FP.on&&e.code==='Space'&&bkIn()){e.preventDefault();if(!e.repeat)bkDown()}});addEventListener('keyup',e=>{if(e.code==='Space')bkUp()})})();
-function fpTick(dt){if(!SEC.g.length)fpGuards();fpBeerTick(dt);bkTick(dt);const esc=fpSec(dt),k=esc?{}:FP.k,J=esc||!FP.joy?[0,0]:FP.joy,jm=Math.hypot(J[0],J[1]),sp=(k.run||jm>0.94?11:5.5)*dt,tr=1.9*dt;
+// ---- bar e loja da sede: ficam na frente do edifício das mesas, entre a quadra de saibro e as piscinas. O bar vende cerveja como os outros;
+// a loja pergunta qual camisa (tricolor, branca, de treino ou retrô) e a camisa comprada fica na mão.
+const SHOP={have:null,hand:null,zone:[26,38.1,79.5,86.1],Z:0.03};
+function mkShirt(t,sc,basic){const g=new THREE.Group(),M=c=>basic?new THREE.MeshBasicMaterial({color:c,depthTest:false}):new THREE.MeshLambertMaterial({color:c,emissive:c,emissiveIntensity:0.4}),
+ B=(w,h,x,z,c)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,0.06,h),M(c));b.position.set(x,0,z);if(basic)b.renderOrder=10;g.add(b);return b},GR=0x8a1538,VD=0x006e40,BR=0xf6f4ee;
+ if(t==='tricolor'){[GR,BR,VD,BR,GR].forEach((c,i)=>B(0.1,0.62,(i-2)*0.1,0,c));B(0.2,0.22,-0.34,0.19,GR);B(0.2,0.22,0.34,0.19,GR)}
+ else if(t==='branca'){B(0.5,0.62,0,0,BR);B(0.2,0.22,-0.34,0.19,BR);B(0.2,0.22,0.34,0.19,BR);B(0.5,0.05,0,0.12,GR);B(0.5,0.05,0,0.06,VD)}
+ else if(t==='treino'){B(0.5,0.62,0,0,0x2f4a40);B(0.2,0.22,-0.34,0.19,0x1d2c27);B(0.2,0.22,0.34,0.19,0x1d2c27);B(0.5,0.07,0,0.14,0xc9d94a)}
+ else{B(0.5,0.62,0,0,0xf0e6c8);B(0.2,0.22,-0.34,0.19,0xf0e6c8);B(0.5,0.13,0,0.08,GR);B(0.5,0.13,0,-0.06,VD);B(0.2,0.06,0,0.3,0x3a2a20);B(0.2,0.22,0.34,0.19,0xf0e6c8)}
+ g.scale.setScalar(sc);return g}
+function mkSign(g,txt,x,y,z,w,bg){const c=document.createElement('canvas');c.width=512;c.height=96;const k=c.getContext('2d');k.fillStyle=bg;k.fillRect(0,0,512,96);k.fillStyle='#fff';k.font='800 58px system-ui,Arial,sans-serif';k.textAlign='center';k.textBaseline='middle';k.fillText(txt,256,50,490);
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,w*96/512),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)}));m.rotation.set(Math.PI/2,0,0);m.position.set(x,y,z);g.add(m)}
+function sedeShop(){const g=new THREE.Group(),M=(c,o)=>new THREE.MeshLambertMaterial({color:c,emissive:c,emissiveIntensity:0.35,transparent:o!==undefined,opacity:o===undefined?1:o}),
+ B=(w,d,h,x,y,z,c,o)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,d,h),M(c,o));b.position.set(x,y,z);g.add(b);return b};
+ // --- bar da sede (terraço, z=6): balcão de madeira escura e garrafeira de gin, whisky e Aperol
+ let Z=6.03;B(27,0.7,1.05,19.45,124.6,Z+0.525,0x5a3420);B(27.2,0.86,0.06,19.45,124.6,Z+1.08,0x2c1a10);B(27,0.05,2.2,19.45,125.95,Z+1.5,0x3a2418);B(27,0.28,0.05,19.45,125.8,Z+1.45,0xc9a86a);B(27,0.28,0.05,19.45,125.8,Z+1.95,0xc9a86a);
+ const bc=[0x9fd8d2,0xb5651d,0xff6a2a,0xd8ecea,0x8a4a16,0xff7d3a];for(let i=0;i<104;i++){const k=(i*5)%6;B(0.11,0.11,k%3===1?0.26:0.34,6.3+(i%52)*0.51,125.8,Z+(i<52?1.64:2.14),bc[k]);}
+ for(let i=0;i<9;i++){B(0.09,0.09,0.13,7.5+i*3,124.5,Z+1.18,[0xd9f0ea,0xb5651d,0xff6a2a][i%3],0.85)}
+ mkSign(g,'BAR DA SEDE',19.45,123.3,Z+2.62,6.6,'#7a1230');
+ // --- esplanada interna (z=0), nas montras sob as lâminas: bar em dois vãos e loja nos dois vãos junto à escada
+ Z=0.03;
+ B(11.3,0.06,3,14.75,86.0,Z+1.55,0x3a2418);B(10.9,0.6,1.05,14.75,85.62,Z+0.525,0x9a6a3c);B(11.1,0.74,0.06,14.75,85.62,Z+1.08,0x5a3a20);B(10.9,0.24,0.05,14.75,85.86,Z+1.5,0xd8d2c4);B(10.9,0.24,0.05,14.75,85.86,Z+1.95,0xd8d2c4);
+ const b2=[0x2f7a4a,0x8a1538,0xd8a52a,0x3a5a8a,0xe8e2d0,0x6a3a20];for(let i=0;i<42;i++)B(0.11,0.11,0.3,9.6+(i%21)*0.515,85.86,Z+(i<21?1.68:2.13),b2[(i*7)%6]);
+ for(let i=0;i<3;i++){B(0.08,0.08,0.34,11+i*1.6,85.6,Z+1.28,0xd8b030);B(0.2,0.06,0.06,11+i*1.6,85.52,Z+1.42,0xd8b030)}
+ mkSign(g,'BAR · CHOPE',11.85,85.9,Z+2.66,3.6,'#7a1230');
+ B(11.4,0.06,3,32.2,86.0,Z+1.55,0x8d7a66);B(11.4,0.4,0.12,32.2,85.8,Z+0.06,0xcfc8b8);
+ for(const x of [26.6,29.4,32.2,35,37.8])B(0.09,0.1,2.2,x,85.55,Z+1.1,0x26282c);B(11.3,0.1,0.09,32.2,85.55,Z+2.2,0x26282c);B(11.3,0.03,2.15,32.2,85.55,Z+1.1,0xcfe8f0,0.16);
+ ['tricolor','branca','treino','retro'].forEach((t,i)=>{const sh=mkShirt(t,1.55);sh.position.set(28+i*2.8,85.85,Z+1.2);g.add(sh)});
+ mkSign(g,'LOJA · CAMISAS',29.25,85.9,Z+2.66,4.4,'#00603a');
+ S.add(g);BEER.bars.push([5,34,121,126.2],[8.6,21,79.5,86.1])}
+// ---- frequentadores do bar da sede: aristocracia carioca dos anos 30 a 50 (linho, panamá, vestidos e chapéus de aba)
+function mkVint(kind,i){const g=new THREE.Group(),M=c=>new THREE.MeshLambertMaterial({color:c,emissive:c,emissiveIntensity:0.42}),B=(w,d,h,x,y,z,c,p)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,d,h),M(c));b.position.set(x,y,z);(p||g).add(b);return b},
+  skin=[0xe0b48c,0xc99a76,0xb07e58,0xecc6a2][i%4],arm=(sx,c,hc)=>{const p=new THREE.Group();p.position.set(sx,0,1.46);B(0.12,0.14,0.56,0,0,-0.28,c,p);B(0.11,0.12,0.1,0,0,-0.61,hc,p);g.add(p);(g.userData.ar=g.userData.ar||[]).push(p)};
+ g.userData.k=kind;
+ if(kind==='m'){const suit=[0xefe8d6,0xf6f3ea,0x8a8478,0x2f3a52,0xd9cfb4,0x5a4a3a][i%6],hat=[0xf0e6c8,0xe9dfc0,0x6a5a48,0x3a3a40][i%4];
+  B(0.15,0.18,0.86,-0.1,0,0.43,suit);B(0.15,0.18,0.86,0.1,0,0.43,suit);B(0.17,0.28,0.07,-0.1,-0.04,0.035,0x4a2a18);B(0.17,0.28,0.07,0.1,-0.04,0.035,0x4a2a18);
+  B(0.46,0.26,0.62,0,0,1.17,suit);B(0.12,0.02,0.4,0,-0.135,1.26,0xffffff);B(0.05,0.02,0.34,0,-0.15,1.25,[0x8a1538,0x1f3a2c,0x26282c][i%3]);arm(-0.3,suit,skin);arm(0.3,suit,skin);
+  B(0.22,0.22,0.24,0,0,1.62,skin);
+  B(0.46,0.46,0.03,0,0,1.75,hat);B(0.25,0.25,0.13,0,0,1.83,hat);B(0.26,0.26,0.04,0,0,1.785,i%4<2?0x2a2420:0x16161a);
+  if(i%3===0)B(0.03,0.03,0.9,0.38,-0.1,0.45,0x3a2a1c);else g.userData.gl=B(0.06,0.06,0.1,0,-0.08,-0.67,[0xb5651d,0xd9f0ea,0xff6a2a][i%3],g.userData.ar[1])}                       // bengala
+ else if(kind==='f'){const dr=[0xd9a3a8,0x9fb8c8,0xefe6c6,0x2f5a48,0xb8483e,0xc8b6d8][i%6],hat=[0xf4eede,0x2a2a30,0xe8c9b0][i%3];
+  B(0.1,0.12,0.5,-0.09,0,0.25,skin);B(0.1,0.12,0.5,0.09,0,0.25,skin);B(0.12,0.24,0.07,-0.09,-0.03,0.035,0x26282c);B(0.12,0.24,0.07,0.09,-0.03,0.035,0x26282c);
+  B(0.54,0.44,0.34,0,0,0.6,dr);B(0.44,0.34,0.3,0,0,0.9,dr);B(0.36,0.24,0.42,0,0,1.24,dr);B(0.38,0.26,0.06,0,0,1.02,0x26282c);
+  arm(-0.24,skin,0xffffff);arm(0.24,skin,0xffffff);g.userData.gl=B(0.06,0.06,0.1,0,-0.08,-0.67,[0xff6a2a,0xd9f0ea][i%2],g.userData.ar[1]);
+  B(0.24,0.03,0.05,0,-0.12,1.4,0xf6f4ee);B(0.21,0.21,0.23,0,0,1.6,skin);B(0.24,0.24,0.1,0,0.02,1.68,[0x2a1c14,0x6a4a2a,0xb89a5a][i%3]);
+  B(0.62,0.62,0.03,0,0,1.74,hat);B(0.26,0.26,0.1,0,0,1.8,hat);B(0.27,0.27,0.04,0,0,1.775,dr)}
+ else{B(0.15,0.18,0.86,-0.1,0,0.43,0x16161a);B(0.15,0.18,0.86,0.1,0,0.43,0x16161a);B(0.46,0.26,0.62,0,0,1.17,0xf8f6f0);B(0.14,0.02,0.06,0,-0.14,1.42,0x16161a);arm(-0.3,0xf8f6f0,skin);arm(0.3,0xf8f6f0,skin);B(0.3,0.22,0.02,0.02,-0.2,-0.6,0xc0c4c8,g.userData.ar[1]);
+  B(0.22,0.22,0.24,0,0,1.62,skin);B(0.24,0.24,0.06,0,0.02,1.74,0x1c1410)}   // garçom de paletó branco e gravata-borboleta
+ return g}
+const faceTo=(dx,dy)=>Math.atan2(dy,dx)+Math.PI/2;       // os bonecos nascem virados para −y
+function vintPeople(){const put=(k,i,x,y,r)=>{const g=mkVint(k,i);g.position.set(x,y,6.03);g.rotation.z=r;g.userData.r=r;g.userData.x0=x;S.add(g);VINT.g.push(g);return g};
+ VINT.pos.forEach(([x,y],i)=>put(i%5<3?'m':'f',i,x,y,((i*2.4)%6.28)));
+ [[8.2,'m'],[9.1,'f'],[15.6,'m'],[22.4,'f'],[23.3,'m'],[29.8,'m']].forEach(([x,k],i)=>put(k,i+3,x,123.75,Math.PI+(i%2?0.25:-0.2)));
+ [11.5,19.5,27.5].forEach((x,i)=>put('w',i,x,125.25,0));
+ put('m',4,30.5,114.3,0).userData.dn=1;put('f',3,30.5,114.3,0).userData.dn=-1}      // um par a dançar junto às mesas
+function tickVint(t){for(let i=0;i<VINT.g.length;i++){const g=VINT.g[i],u=g.userData,ar=u.ar;
+  if(u.dn){const a=t*0.55,c=Math.cos(a)*u.dn,sn=Math.sin(a)*u.dn;g.position.set(30.5+0.27*c+0.5*Math.sin(t*0.13),114.3+0.27*sn+0.35*Math.cos(t*0.11),6.03+0.03*Math.abs(Math.sin(t*2.2)));g.rotation.z=faceTo(-c,-sn);ar[0].rotation.x=-1.25;ar[1].rotation.x=-0.7;if(u.gl)u.gl.visible=false;continue}
+  if(u.k==='w'){const x=u.x0+2.8*Math.sin(t*0.32+i*2.1),v=Math.cos(t*0.32+i*2.1);g.position.x=x;g.position.z=6.03+0.02*Math.abs(Math.sin(t*5))*Math.abs(v);g.rotation.z=0.5*v;ar[1].rotation.x=-1.35;ar[0].rotation.x=0.25*Math.sin(t*5)*Math.abs(v);continue}
+  g.rotation.z=u.r+0.16*Math.sin(t*0.6+i*1.7);g.rotation.x=0.03*Math.sin(t*0.9+i);
+  const p=Math.pow(Math.max(0,Math.sin(t*0.42+i*2.3)),8),q=Math.pow(Math.max(0,Math.sin(t*0.31+i*1.1+2)),14);
+  if(u.gl){ar[1].rotation.x=-0.55-1.4*p;ar[0].rotation.x=-0.45*Math.max(0,Math.sin(t*1.4+i*0.9))*(1-p)}     // copo na mão: gole de vez em quando, a outra mão gesticula
+  else{ar[0].rotation.x=-2.55*q;ar[1].rotation.x=0}}}                                                         // de bengala: tira o chapéu para cumprimentar
+// ---- torcedores na esplanada: filas no bar e na loja, rodas de conversa com copo e gente a ver as camisas na montra
+const ESP={q:[],idle:[],look:[],walk:[]};
+function mkFan(i){const g=new THREE.Group(),M=c=>new THREE.MeshLambertMaterial({color:c,emissive:c,emissiveIntensity:0.42}),B=(w,d,h,x,y,z,c,p)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,d,h),M(c));b.position.set(x,y,z);(p||g).add(b);return b},
+  GR=0x8a1538,VD=0x006e40,BR=0xf6f4ee,skin=[0xe0b48c,0xc99a76,0x8d5a3a,0xecc6a2,0x6a432a][i%5],kit=i%4,sh=kit===1?BR:kit===3?GR:VD,U=g.userData;
+ U.legs=[-0.1,0.1].map(sx=>{const l=new THREE.Group();l.position.set(sx,0,0.86);B(0.16,0.19,0.34,0,0,-0.17,[0xf6f4ee,0x2c3a5a,0x26282c][i%3],l);B(0.13,0.15,0.44,0,0,-0.56,i%3===1?0x2c3a5a:skin,l);B(0.15,0.27,0.08,0,-0.04,-0.82,0x1c1c20,l);g.add(l);return l});
+ if(kit===0||kit===2)[GR,BR,VD,BR,GR].forEach((c,k)=>B(0.09,0.24,0.6,(k-2)*0.09,0,1.16,c));else{B(0.45,0.24,0.6,0,0,1.16,sh);B(0.45,0.25,0.07,0,0,1.3,kit===1?GR:BR);B(0.45,0.25,0.05,0,0,1.22,VD)}
+ U.ar=[-0.29,0.29].map(sx=>{const p=new THREE.Group();p.position.set(sx,0,1.44);B(0.12,0.14,0.26,0,0,-0.13,kit===0||kit===2?GR:sh,p);B(0.1,0.12,0.34,0,0,-0.43,skin,p);g.add(p);return p});
+ B(0.22,0.22,0.24,0,0,1.6,skin);if(i%3===0){B(0.25,0.25,0.08,0,0,1.75,GR);B(0.25,0.14,0.03,0,-0.18,1.72,GR)}else B(0.24,0.24,0.07,0,0.01,1.74,[0x2a1c14,0x16161a,0x6a4a2a,0xb8b4ac][i%4]);
+ U.cup=new THREE.Group();B(0.075,0.075,0.1,0,-0.06,-0.64,0xe9a51c,U.cup);B(0.08,0.08,0.025,0,-0.06,-0.578,0xfffbe8,U.cup);U.ar[1].add(U.cup);
+ U.bag=B(0.26,0.07,0.3,0,0,-0.78,0xf6f4ee,U.ar[0]);B(0.2,0.075,0.07,0,0,0.04,GR,U.bag);U.cup.visible=U.bag.visible=false;g.position.z=0.03;S.add(g);return g}
+function fanWalk(g,t,i,k){const U=g.userData,a=Math.sin(t*8.5+i)*0.55*k;U.legs[0].rotation.x=a;U.legs[1].rotation.x=-a;U.ar[0].rotation.x=-a*0.7;g.position.z=0.03+0.025*Math.abs(Math.sin(t*8.5+i))*k;return a}
+function espPeople(){let n=0;
+ // filas: cada fila é um circuito fechado; os 5 primeiros pontos são a fila, os restantes o regresso com o copo (bar) ou o saco (loja)
+ const queue=(x,sd,item,T,off)=>{const W=[[x,80.3],[x,81.4],[x,82.5],[x,83.6],[x,84.55],[x+1.5*sd,83.8],[x+2.0*sd,81.9],[x+1.3*sd,79.6]];ESP.q.push({W,T,off,item,P:W.map(()=>mkFan(n++))})};
+ queue(11.2,1,'cup',3.6,0);queue(17.3,1,'cup',4.4,1.7);queue(36.2,-1,'bag',6.2,0.8);
+ // rodas de conversa com copo
+ [[13.9,79.2],[19.9,80.6],[9.2,78.4]].forEach((c,k)=>{for(let j=0;j<3+(k&1);j++){const a=j/(3+(k&1))*6.283+k,g=mkFan(n++);g.position.x=c[0]+0.75*Math.cos(a);g.position.y=c[1]+0.75*Math.sin(a);g.userData.r=faceTo(-Math.cos(a),-Math.sin(a));g.userData.cup.visible=true;ESP.idle.push(g)}});
+ // a ver as camisas: parados diante da montra e dois a passear de camisa em camisa
+ [27.6,28.5,30.7,33.5,34.1].forEach(x=>{const g=mkFan(n++);g.position.x=x;g.position.y=84.25;ESP.look.push(g)});
+ [[0,83.3],[3.1,82.7]].forEach(([ph,y])=>{const g=mkFan(n++);g.userData.ph=ph;g.position.y=y;ESP.walk.push(g)})}
+function tickEsp(t){if(!ESP.q.length)return;
+ for(const Q of ESP.q){const M=Q.W.length,s=t/Q.T+Q.off,n=Math.floor(s),f=s-n,mv=f<0.32,e=mv?(1-Math.cos(Math.PI*f/0.32))/2:1;
+  Q.P.forEach((g,i)=>{const U=g.userData,a=((i-n)%M+M)%M,b=(a+1)%M,A=Q.W[a],Bw=Q.W[b],C=Q.W[(b+1)%M];g.position.x=A[0]+(Bw[0]-A[0])*e;g.position.y=A[1]+(Bw[1]-A[1])*e;
+   const has=b>=5;U.cup.visible=has&&Q.item==='cup';U.bag.visible=has&&Q.item==='bag';U.ar[1].rotation.x=0;U.ar[0].rotation.x=0;
+   if(mv){g.rotation.z=faceTo(Bw[0]-A[0],Bw[1]-A[1]);fanWalk(g,t,i,1);U.ar[1].rotation.x=has&&Q.item==='cup'?-0.9:Math.sin(t*8.5+i)*0.4}
+   else{fanWalk(g,t,i,0);g.rotation.z=b<=4?Math.PI+0.12*Math.sin(t*0.8+i*2):faceTo(C[0]-Bw[0],C[1]-Bw[1])+0.2*Math.sin(t*0.7+i);
+    if(b===4)U.ar[1].rotation.x=-1.25-0.25*Math.sin(t*5);                                              // o da frente pede ao balcão
+    else if(has&&Q.item==='cup')U.ar[1].rotation.x=-0.5-1.45*Math.pow(Math.max(0,Math.sin((f-0.32)/0.68*Math.PI)),3);   // gole a caminho
+    else if(b<4&&(i+n)%3===0)U.ar[0].rotation.x=-0.5*Math.max(0,Math.sin(t*1.6+i))}})}
+ ESP.idle.forEach((g,i)=>{const U=g.userData,p=Math.pow(Math.max(0,Math.sin(t*0.5+i*1.9)),6),j=Math.pow(Math.max(0,Math.sin(t*0.23+i*2.7)),20);g.rotation.z=U.r+0.22*Math.sin(t*0.7+i*1.3);
+  U.ar[1].rotation.x=-0.5-1.45*p-1.3*j;U.ar[0].rotation.x=-0.6*Math.max(0,Math.sin(t*1.7+i*0.8))*(1-p)-2.4*j;g.position.z=0.03+0.16*j*Math.abs(Math.sin(t*7+i));const l=0.12*Math.sin(t*0.9+i);U.legs[0].rotation.x=l*j;U.legs[1].rotation.x=-l*j});   // de vez em quando alguém salta e canta
+ ESP.look.forEach((g,i)=>{const U=g.userData,p=Math.pow(Math.max(0,Math.sin(t*0.37+i*2.2)),10);g.rotation.z=Math.PI+0.35*Math.sin(t*0.45+i*1.9);g.rotation.x=-0.06-0.05*Math.sin(t*0.6+i);U.ar[1].rotation.x=-1.5*p;U.ar[0].rotation.x=-0.2*Math.max(0,Math.sin(t+i))});   // aponta para uma camisa
+ ESP.walk.forEach((g,i)=>{const U=g.userData,X=[28,30.8,33.6,36.4],s=t/5.5+U.ph,n=Math.floor(s),f=s-n,k=((n%6)+6)%6,ia=k<4?k:6-k,ib=k+1<4?k+1:6-(k+1),mv=f<0.4,e=mv?(1-Math.cos(Math.PI*f/0.4))/2:1;
+  g.position.x=X[ia]+(X[ib]-X[ia])*e-0.5+i;if(mv){g.rotation.z=faceTo(X[ib]-X[ia],0);fanWalk(g,t,i,1);U.ar[1].rotation.x=Math.sin(t*8.5+i)*0.4}else{fanWalk(g,t,i,0);g.rotation.z=Math.PI+0.2*Math.sin(t*0.8+i);U.ar[0].rotation.x=0;U.ar[1].rotation.x=-1.3*Math.pow(Math.max(0,Math.sin((f-0.4)/0.6*Math.PI)),4)}})}
+function shopHand(t){if(!cam.parent)S.add(cam);if(SHOP.hand)cam.remove(SHOP.hand);const h=mkShirt(t,0.085,true);h.rotation.x=Math.PI/2;h.position.set(-0.3,-0.2,-0.5);cam.add(h);SHOP.hand=h}
+let ASKZ=null;
+function fpAsk(title,opts,zone,cb){const q=document.getElementById('shopq'),d=q.querySelector('div');document.getElementById('shopt').textContent=title;d.textContent='';
+ for(const [k,l] of opts){const b=document.createElement('button');b.textContent=l;b.dataset.c=k;b.onclick=()=>{q.hidden=true;cb(k,l)};d.appendChild(b)}ASKZ=zone;q.hidden=false;FP.k={};d.firstChild.focus()}
+const shopIn=()=>{const z=SHOP.zone;return FP.p.x>z[0]&&FP.p.x<z[1]&&FP.p.y>z[2]&&FP.p.y<z[3]&&Math.abs(FP.p.z-SHOP.Z)<1.6},cockNear=()=>FP.p.x>5&&FP.p.x<34&&FP.p.y>121&&FP.p.y<126.2&&Math.abs(FP.p.z-6.03)<1.6;
+document.getElementById('shopb').onclick=()=>{if(FP.on)fpAsk('Qual camisa?',[['tricolor','Tricolor'],['branca','Branca'],['treino','De treino'],['retro','Retrô']],shopIn,(k,l)=>{SHOP.have=k;shopHand(k);fpToast('Camisa '+l.toLowerCase()+' comprada. Boa escolha!')})};
+document.getElementById('shopx').onclick=()=>{document.getElementById('shopq').hidden=true};
+addEventListener('keydown',e=>{const q=document.getElementById('shopq');if(e.key==='Escape'&&!q.hidden){q.hidden=true;e.stopImmediatePropagation()}},true);
+function fpDrink(k,l){const c={gin:0xd9f0ea,whisky:0xb5651d,spritz:0xff6a2a}[k];if(!BEER.cup)beerCup();BEER.ck=true;BEER.sips=4;BEER.liq.material.color.setHex(c);BEER.liq.scale.y=1;BEER.foam.visible=false;BEER.cup.visible=true;BEER.lift=0;
+ document.getElementById('beer').textContent='🍸 Beber um gole';fpToast(l+' servido. Saúde!')}
+function shopTick(){const inS=shopIn();document.getElementById('shoprow').hidden=!inS;if(ASKZ&&!ASKZ())document.getElementById('shopq').hidden=true;
+ if(!BEER.sips)document.getElementById('beer').textContent=cockNear()?'🍸 Pedir bebida':'🍺 Comprar cerveja';
+ if(SHOP.hand){const hs=Math.min(1,cam.aspect/1.5);SHOP.hand.scale.setScalar(0.085*hs);SHOP.hand.position.x=-0.3*hs;SHOP.hand.visible=FP.on}}
+// ---- chute a gol na quadra coberta atrás das piscinas: segurar faz a mira correr de um poste ao outro (e um pouco para fora); soltar chuta.
+// O goleiro balança no gol e salta para o lado da bola: de perto e nos cantos é gol, de longe ele chega.
+const FK={GX:-46,GY:224.6,Z:6.03,st:'idle',chg:false,ph:0,aim:0,goals:0,shots:0,t:0,T:1,A:null,Bp:null,h:1,res:'',kx:-46,k0:-46,ktx:-46,kp:null,ball:null,after:0};
+const fkIn=()=>FP.p.x>-53.6&&FP.p.x<-38.4&&FP.p.y>198.8&&FP.p.y<FK.GY-1.5&&Math.abs(FP.p.z-FK.Z)<1.6;
+function fkBuild(){const g=new THREE.Group(),Z=FK.Z,M=c=>new THREE.MeshLambertMaterial({color:c,emissive:c,emissiveIntensity:0.45}),B=(w,d,h,x,y,z,c,p)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,d,h),M(c));b.position.set(x,y,z);(p||g).add(b);return b};
+ B(0.1,0.1,2,FK.GX-1.5,FK.GY,Z+1,0xffffff);B(0.1,0.1,2,FK.GX+1.5,FK.GY,Z+1,0xffffff);B(3.1,0.1,0.1,FK.GX,FK.GY,Z+2.02,0xffffff);
+ const v=[];for(let i=0;i<=10;i++){const x=FK.GX-1.5+i*0.3;v.push(x,FK.GY,Z+2,x,FK.GY+0.9,Z+1.1,x,FK.GY+0.9,Z+1.1,x,FK.GY+0.9,Z)}for(let k=0;k<=5;k++){const z=Z+k*0.22;v.push(FK.GX-1.5,FK.GY+0.9,z,FK.GX+1.5,FK.GY+0.9,z)}
+ const ng=new THREE.BufferGeometry();ng.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.add(new THREE.LineSegments(ng,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0.7})));
+ const k=new THREE.Group();B(0.5,0.24,0.6,0,0,1.15,0xe8c81e,k);B(0.26,0.26,0.26,0,0,1.62,0xc99a76,k);B(0.4,0.22,0.3,0,0,0.72,0x16181c,k);B(0.15,0.18,0.6,-0.12,0,0.3,0xc99a76,k);B(0.15,0.18,0.6,0.12,0,0.3,0xc99a76,k);
+ const arm=s_=>{const p=new THREE.Group();p.position.set(s_*0.32,0,1.4);B(0.13,0.15,0.6,0,0,-0.3,0xe8c81e,p);B(0.16,0.18,0.16,0,0,-0.64,0x2a8a4a,p);k.add(p);return p};k.userData.ar=[arm(-1),arm(1)];k.position.set(FK.GX,FK.GY-0.35,Z);g.add(k);FK.kp=k;
+ FK.ball=new THREE.Mesh(new THREE.SphereGeometry(0.11,14,10),M(0xf4f4f0));FK.ball.visible=false;g.add(FK.ball);S.add(g)}
+function fkDown(){if(FP.on&&fkIn()&&FK.st==='idle'&&!FK.chg){FK.chg=true;FK.ph=0.5}}
+function fkUp(){if(!FK.chg)return;FK.chg=false;if(!FP.on||!fkIn())return;const tx=FK.GX+FK.aim*1.95,wide=Math.abs(FK.aim*1.95)>1.45,dx=tx-FP.p.x,dy=FK.GY-FP.p.y,d=Math.hypot(dx,dy);
+ FK.A=[FP.p.x+dx/d*0.6,FP.p.y+dy/d*0.6,FK.Z+0.11];FK.h=0.25+((FK.shots*37)%10)/10*1.25;FK.Bp=[tx,FK.GY,FK.Z+FK.h];FK.T=Math.max(0.28,Math.min(1.2,d/17));FK.t=0;FK.st='fly';FK.shots++;
+ FK.k0=FK.kx;const reach=2*Math.max(0,FK.T-0.2);FK.ktx=wide?FK.kx:FK.kx+Math.max(-reach,Math.min(reach,tx-FK.kx));FK.res=wide?'out':Math.abs(FK.ktx-tx)<0.55?'save':'goal';if(FK.res==='goal')FK.goals++;FK.after=0}
+function fkTick(dt){const inZ=fkIn(),row=document.getElementById('kickrow');row.hidden=!inZ;if(!FK.kp)return;const K=FK.kp,ar=K.userData.ar;
+ if(FK.st==='idle'){FK.kx=FK.GX+0.95*Math.sin(performance.now()/1000*1.25);K.rotation.y=0;ar[0].rotation.y=-0.5;ar[1].rotation.y=0.5;K.position.z=FK.Z;
+  if(FK.chg){FK.ph+=dt/0.75;const u=FK.ph%2;FK.aim=(u<1?u:2-u)*2-1}document.getElementById('kwv').style.left='calc('+((FK.aim+1)/2*100)+'% - 1px)';
+  const dx=FK.GX-FP.p.x,dy=FK.GY-FP.p.y,d=Math.hypot(dx,dy)||1;FK.ball.visible=FP.on&&inZ;FK.ball.position.set(FP.p.x+dx/d*0.6,FP.p.y+dy/d*0.6,FK.Z+0.11)}
+ else{FK.t+=dt;const k=Math.min(1,FK.t/FK.T),A=FK.A,Bp=FK.Bp,H=0.25+FK.T*0.5;FK.kx=FK.k0+(FK.ktx-FK.k0)*Math.min(1,Math.max(0,(FK.t-0.2)/Math.max(0.05,FK.T-0.2)));
+  const lean=Math.max(-1,Math.min(1,(FK.ktx-FK.k0)/1.2))*Math.min(1,FK.t/FK.T);K.rotation.y=lean*0.9;K.position.z=FK.Z+0.25*Math.abs(lean);ar[0].rotation.y=-2.6;ar[1].rotation.y=2.6;
+  if(k<1)FK.ball.position.set(A[0]+(Bp[0]-A[0])*k,A[1]+(Bp[1]-A[1])*k,A[2]+(Bp[2]-A[2])*k+4*H*k*(1-k));
+  else{if(!FK.after){fpToast(FK.res==='goal'?'Gol! '+FK.goals+' em '+FK.shots:FK.res==='save'?'Defendeu o goleiro!':'Para fora!');document.getElementById('kpts').textContent=FK.goals+'/'+FK.shots}
+   FK.after+=dt;const q=Math.min(1,FK.after/0.6),b=FK.ball.position;
+   if(FK.res==='goal')b.set(Bp[0],FK.GY+0.75*q,Math.max(FK.Z+0.11,Bp[2]-(Bp[2]-FK.Z-0.11)*q*q));
+   else if(FK.res==='save')b.set(Bp[0]+(A[0]-Bp[0])*0.12*q,FK.GY-0.4-1.8*q,Math.max(FK.Z+0.11,Bp[2]-(Bp[2]-FK.Z-0.11)*q));
+   else b.set(Bp[0]+(Bp[0]-A[0])*0.15*q,FK.GY+2.2*q,Math.max(FK.Z+0.11,Bp[2]-(Bp[2]-FK.Z-0.11)*q*q));
+   if(FK.after>1.3){FK.st='idle';FK.aim=0}}}
+ K.position.x=FK.kx}
+(()=>{const b=document.getElementById('kick');b.addEventListener('pointerdown',e=>{e.preventDefault();fkDown()});for(const ev of ['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,fkUp);
+ addEventListener('keydown',e=>{if(FP.on&&e.code==='Space'&&fkIn()){e.preventDefault();if(!e.repeat)fkDown()}});addEventListener('keyup',e=>{if(e.code==='Space')fkUp()})})();
+function fpTick(dt){if(!SEC.g.length)fpGuards();fpBeerTick(dt);bkTick(dt);shopTick();fkTick(dt);const esc=fpSec(dt),k=esc?{}:FP.k,J=esc||!FP.joy?[0,0]:FP.joy,jm=Math.hypot(J[0],J[1]),sp=(k.run||jm>0.94?11:5.5)*dt,tr=1.9*dt;
  if(k.l)FP.yaw+=tr;if(k.r)FP.yaw-=tr;if(Math.abs(J[0])>0.18)FP.yaw-=J[0]*tr*1.25;const mv=(k.f?1:0)-(k.b?1:0)+(Math.abs(J[1])>0.18?-J[1]:0);   // manípulo: para a frente e para trás anda, para os lados vira; no fim do curso corre
  if(mv){FP.p.x+=Math.cos(FP.yaw)*sp*mv;FP.p.y+=Math.sin(FP.yaw)*sp*mv}
  if(k.sl||k.sr){const s_=(k.sl?1:0)-(k.sr?1:0);FP.p.x+=-Math.sin(FP.yaw)*sp*s_;FP.p.y+=Math.cos(FP.yaw)*sp*s_}
@@ -710,13 +886,14 @@ function fpTick(dt){if(!SEC.g.length)fpGuards();fpBeerTick(dt);bkTick(dt);const 
  fpCam()}
 function fpSet(v){FP.on=v;document.body.classList.toggle('fpon',v);FP.joy=null;document.getElementById('fpx').hidden=!v;document.getElementById('joy').hidden=!v;const b=document.getElementById('fp');b.setAttribute('aria-pressed',v);b.textContent=v?'✕ Sair da 1.ª pessoa':'🚶 Primeira pessoa';document.getElementById('pad').hidden=!v;ctl.enabled=!v;if(!FP.av)fpAvatar();FP.av.visible=v;
  if(!v&&BK.ball){BK.ball.visible=false;BK.hand.visible=false;BK.st='hand';BK.chg=false}
+ if(!v){document.getElementById('shopq').hidden=true;if(SHOP.hand)SHOP.hand.visible=false;FK.ball.visible=false;FK.chg=false}
  if(!v){document.getElementById('fptoast').hidden=true;if(BEER.cup)BEER.cup.visible=false;}else if(BEER.cup&&BEER.sips)BEER.cup.visible=true;
  if(!v){SEC.st='idle';SEC.T=null;document.getElementById('fpmsg').hidden=true;for(const g of SEC.g){g.visible=false;g.userData.x=g.userData.h[0];g.userData.y=g.userData.h[1]}}
  if(v){FP.sv=[cam.position.clone(),ctl.target.clone()];FP.p.set(-47.2,-12,7);FP.yaw=1.2;FP.pit=-0.1;FP.k={};FP.cd=undefined;cam.near=0.15;cam.fov=58;cam.updateProjectionMatrix();const g=fpGround(8.6);   // começa na bancada do Palácio, andar de cima, primeiras filas, virado para o gol do lado Sul
  if(g!==null)FP.p.z=g;fpGo('estadio')}
  else{cam.near=0.5;cam.fov=45;cam.updateProjectionMatrix();if(FP.sv){cam.position.copy(FP.sv[0]);ctl.target.copy(FP.sv[1]);ctl.update()}}
  draw()}
-const SPAWN={estadio:[-47.2,-12,8.6,1.2,-0.1],bar:[18,-60.6,-1.4,1.57,0],sede:[-14,128.5,8,1.57,-0.05]};   // x, y, altura de onde se procura o chão, direção, inclinação do olhar
+const SPAWN={barsul:[15.6,80.3,1.5,1.57,0],estadio:[-47.2,-12,8.6,1.2,-0.1],bar:[18,-60.6,-1.4,1.57,0],sede:[-14,128.5,8,1.57,-0.05]};   // x, y, altura de onde se procura o chão, direção, inclinação do olhar
 function fpGo(k){const [x,y,z0,yaw,pit]=SPAWN[k];FP.p.set(x,y,z0-1.5);FP.yaw=yaw;FP.pit=pit;FP.k={};FP.joy=null;FP.cd=undefined;FP.drop=0;const g=fpGround(z0);if(g!==null)FP.p.z=g;SEC.st='idle';SEC.T=null;
  document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));fpCam();draw()}
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(FP.on)fpGo(b.dataset.s)});
@@ -787,7 +964,7 @@ function tickKids(dt){if(!KD.k.length)return;const K=KD.k,hd=K[KD.hold].userData
  cv.addEventListener('pointerup',e=>{if(dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<6){const D=hit(e);if(D)open(D)}dn=null});
  document.getElementById('docx').onclick=close;dv.addEventListener('click',e=>{if(e.target===dv||e.target===dp)close()});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!dv.hidden){close();e.stopImmediatePropagation()}},true)})();
-let last=0;function loop(ms){const dt=Math.min(0.05,(ms-last)/1000||0);last=ms;if(FP.on)fpTick(dt);if(anim){tickSky(dt);tickKids(dt)}if(anim){U.t.value=ms/1000;tickDiver(ms/1000);tickBar(ms/1000);tickMatch(ms/1000)}draw();requestAnimationFrame(loop)}
+let last=0;function loop(ms){const dt=Math.min(0.05,(ms-last)/1000||0);last=ms;if(FP.on)fpTick(dt);if(anim){tickSky(dt);tickKids(dt)}if(anim){U.t.value=ms/1000;tickDiver(ms/1000);tickBar(ms/1000);tickVint(ms/1000);tickEsp(ms/1000);tickMatch(ms/1000)}draw();requestAnimationFrame(loop)}
 const bc=document.getElementById('b-com'),bs=document.getElementById('b-sem');let torc=true;
 function setTorc(v){torc=v;if(SCB)SCB.g.visible=v;bc.setAttribute('aria-pressed',v);bs.setAttribute('aria-pressed',!v);for(const n in models)models[n].userData.crowd.visible=v;if(MT)MT.G.visible=v;draw()}
 bc.onclick=()=>setTorc(true);bs.onclick=()=>setTorc(false);
@@ -815,7 +992,7 @@ document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{if(FP.on)fpSet(f
  b.onclick=()=>{try{const p=on()?ex.call(document):req.call(el);if(p&&p.catch)p.catch(()=>{b.textContent='Tela cheia indisponível aqui';b.disabled=true})}catch(e){b.textContent='Tela cheia indisponível aqui';b.disabled=true}};
  document.addEventListener('fullscreenchange',upd);document.addEventListener('webkitfullscreenchange',upd)})();
 fetch('scene.json').then(r=>r.json()).then(d=>{
- for(const k of ['ouc','reb']){models[k]=build(d[k]);if(d.g&&d.g.length)models[k].userData.crowd.add(people(d.g));S.add(models[k])}addTxt(d.reb.t);diver();barScene();match();scoreboard();kids();tickKids(0.01);
+ for(const k of ['ouc','reb']){models[k]=build(d[k]);if(d.g&&d.g.length)models[k].userData.crowd.add(people(d.g));S.add(models[k])}addTxt(d.reb.t);diver();barScene();match();scoreboard();kids();sedeShop();vintPeople();espPeople();fkBuild();tickKids(0.01);
  document.getElementById('load').remove();size();show('reb');view('fachada');setAnim(anim);requestAnimationFrame(loop);
 }).catch(e=>{document.getElementById('load').textContent='Não foi possível carregar o modelo.'});
 </script>
